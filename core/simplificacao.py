@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Any, Callable, cast
 from uuid import UUID, uuid4
 
@@ -14,11 +13,13 @@ from pydantic import BaseModel, ValidationError
 from .schemas import (
     AnalysisResult,
     AttemptResult,
+    BranchConfig,
     BranchId,
     BranchResult,
     DocumentInput,
     EvaluationResult,
     ExecutionStatus,
+    ModelRole,
     QualityVerdict,
     RunConfig,
     SCHEMA_VERSION,
@@ -27,7 +28,9 @@ from .schemas import (
     WorkflowResult,
 )
 from .providers import (
+    ConfigurationError,
     InvalidResponseError,
+    ModelClient,
     ModelClientError,
     ModelClients,
     ModelResponse,
@@ -145,15 +148,38 @@ class LinguagemSimplesGraph:
         )
         current_run_id = run_id or uuid4()
         started_at = datetime.now(timezone.utc)
+        analyzer_enabled = ModelRole.ANALYZER in validated_config.active_roles
+        evaluator_enabled = ModelRole.EVALUATOR in validated_config.active_roles
+        active_clients: dict[ModelRole, ModelClient] = {}
+        for role in validated_config.active_roles:
+            client = clients.for_role(role)
+            if client is None:
+                raise ConfigurationError(
+                    f"O papel {role.value} está ativo, mas não possui cliente."
+                )
+            active_clients[role] = client
 
+        def branch_request(state: WorkflowState, branch: BranchConfig) -> str:
+            analysis_context = (
+                "Análise do texto original: "
+                f"{json.dumps(state['analysis'], ensure_ascii=False)}\n"
+                if analyzer_enabled
+                else ""
+            )
+            return (
+                f"\n{analysis_context}"
+                f"Público-alvo: {branch.target_audience.value}\n"
+                f"Intensidade da simplificação: {branch.intensity.value}\n"
+                f"Texto original: {state['text']}\n"
+            )
 
         def llm_analisador_node(state: WorkflowState) -> dict[str, Any]:
             prompt = LinguagemSimplesGraph._load_prompt(
-                validated_config.prompts.analyzer
+                validated_config.prompts.for_role(ModelRole.ANALYZER)
             )
             analysis_call_id = uuid4()
             try:
-                response = clients.analyzer.invoke(
+                response = active_clients[ModelRole.ANALYZER].invoke(
                     [
                         SystemMessage(content=prompt),
                         HumanMessage(content=state["text"]),
@@ -195,47 +221,44 @@ class LinguagemSimplesGraph:
             }
 
         def make_simplifier(
-            branch_id: BranchId,
+            branch_config: BranchConfig,
         ) -> Callable[[WorkflowState], dict[str, Any]]:
+            branch_id = branch_config.branch_id
             prefix = BRANCH_PREFIX[branch_id]
-            branch_config = validated_config.branch(branch_id)
-            attempts_key = f"{prefix}_attempts"
             records_key = f"{prefix}_attempt_records"
             text_key = f"{prefix}_simplification"
             feedback_key = f"{prefix}_simplification_feedback"
 
             def simplifier(state: WorkflowState) -> dict[str, Any]:
-                if "analysis_error" in state:
-                    return {
-                        f"{prefix}_execution_status": ExecutionStatus.FAILED,
-                        f"{prefix}_quality_verdict": QualityVerdict.NOT_EVALUATED,
-                        f"{prefix}_termination_reason": state.get(
-                            "analysis_termination_reason",
-                            TerminationReason.TECHNICAL_ERROR,
-                        ),
-                        f"{prefix}_error": state["analysis_error"],
-                    }
+                if analyzer_enabled:
+                    if "analysis_error" in state:
+                        return {
+                            f"{prefix}_execution_status": ExecutionStatus.FAILED,
+                            f"{prefix}_quality_verdict": QualityVerdict.NOT_EVALUATED,
+                            f"{prefix}_termination_reason": state.get(
+                                "analysis_termination_reason",
+                                TerminationReason.TECHNICAL_ERROR,
+                            ),
+                            f"{prefix}_error": state["analysis_error"],
+                        }
 
-                analysis = AnalysisResult.model_validate(state.get("analysis"))
-                if analysis.blocked:
-                    return {
-                        f"{prefix}_execution_status": ExecutionStatus.COMPLETED,
-                        f"{prefix}_quality_verdict": QualityVerdict.NOT_EVALUATED,
-                        f"{prefix}_termination_reason": TerminationReason.CONTENT_POLICY,
-                    }
+                    analysis = AnalysisResult.model_validate(state["analysis"])
+                    if analysis.blocked:
+                        return {
+                            f"{prefix}_execution_status": ExecutionStatus.COMPLETED,
+                            f"{prefix}_quality_verdict": QualityVerdict.NOT_EVALUATED,
+                            f"{prefix}_termination_reason": TerminationReason.CONTENT_POLICY,
+                        }
 
-                attempt_number = state.get(attempts_key, 0) + 1
+                records = state.get(records_key, [])
+                attempt_number = len(records) + 1
                 prompt = LinguagemSimplesGraph._load_prompt(
                     validated_config.prompts.simplifier
                 )
-                messages: list[Any] = [SystemMessage(content=prompt)]
-                request = f"""
-Análise do texto original: {json.dumps(state.get('analysis'), ensure_ascii=False)}
-Público-alvo: {branch_config.target_audience.value}
-Intensidade da simplificação: {branch_config.intensity.value}
-Texto original: {state['text']}
-"""
-                messages.append(HumanMessage(content=request))
+                messages: list[Any] = [
+                    SystemMessage(content=prompt),
+                    HumanMessage(content=branch_request(state, branch_config)),
+                ]
 
                 previous_feedback = state.get(feedback_key)
                 previous_text = state.get(text_key)
@@ -256,7 +279,7 @@ Texto original: {state['text']}
                     )
 
                 try:
-                    response = clients.simplifier.invoke(messages)
+                    response = active_clients[ModelRole.SIMPLIFIER].invoke(messages)
                     simplified_text = response.content.strip()
                     if not simplified_text:
                         raise InvalidResponseError(
@@ -272,11 +295,7 @@ Texto original: {state['text']}
                         usage=TokenUsage(llm_calls=1),
                     )
                     return {
-                        attempts_key: 1,
-                        records_key: [
-                            *state.get(records_key, []),
-                            attempt.model_dump(mode="json"),
-                        ],
+                        records_key: [*records, attempt.model_dump(mode="json")],
                         f"{prefix}_execution_status": ExecutionStatus.FAILED,
                         f"{prefix}_quality_verdict": QualityVerdict.NOT_EVALUATED,
                         f"{prefix}_termination_reason": TerminationReason.INVALID_RESPONSE,
@@ -293,11 +312,7 @@ Texto original: {state['text']}
                         usage=TokenUsage(llm_calls=1),
                     )
                     return {
-                        attempts_key: 1,
-                        records_key: [
-                            *state.get(records_key, []),
-                            attempt.model_dump(mode="json"),
-                        ],
+                        records_key: [*records, attempt.model_dump(mode="json")],
                         f"{prefix}_execution_status": ExecutionStatus.FAILED,
                         f"{prefix}_quality_verdict": QualityVerdict.NOT_EVALUATED,
                         f"{prefix}_termination_reason": TerminationReason.TECHNICAL_ERROR,
@@ -305,53 +320,54 @@ Texto original: {state['text']}
                         **_unknown_usage_updates(),
                     }
 
+                status = (
+                    ExecutionStatus.RUNNING
+                    if evaluator_enabled
+                    else ExecutionStatus.COMPLETED
+                )
+                reason = None if evaluator_enabled else TerminationReason.NO_EVALUATION
                 attempt = AttemptResult(
                     branch_id=branch_id,
                     attempt_number=attempt_number,
                     simplification_request_id=response.request_id,
                     simplification_finish_reason=response.finish_reason,
-                    execution_status=ExecutionStatus.RUNNING,
+                    execution_status=status,
                     simplified_text=simplified_text,
+                    termination_reason=reason,
                     usage=_token_usage(response),
                 )
-                return {
-                    attempts_key: 1,
-                    records_key: [
-                        *state.get(records_key, []),
-                        attempt.model_dump(mode="json"),
-                    ],
+                updates: dict[str, Any] = {
+                    records_key: [*records, attempt.model_dump(mode="json")],
                     text_key: simplified_text,
-                    f"{prefix}_execution_status": ExecutionStatus.RUNNING,
+                    f"{prefix}_execution_status": status,
                     f"{prefix}_quality_verdict": QualityVerdict.NOT_EVALUATED,
                     **_usage_updates(response),
                 }
+                if reason is not None:
+                    updates[f"{prefix}_termination_reason"] = reason
+                return updates
 
             return simplifier
 
         def make_evaluator(
-            branch_id: BranchId,
+            branch_config: BranchConfig,
         ) -> Callable[[WorkflowState], dict[str, Any]]:
-            prefix = BRANCH_PREFIX[branch_id]
-            branch_config = validated_config.branch(branch_id)
-            attempts_key = f"{prefix}_attempts"
+            prefix = BRANCH_PREFIX[branch_config.branch_id]
             records_key = f"{prefix}_attempt_records"
             text_key = f"{prefix}_simplification"
             feedback_key = f"{prefix}_simplification_feedback"
 
             def evaluator(state: WorkflowState) -> dict[str, Any]:
                 prompt = LinguagemSimplesGraph._load_prompt(
-                    validated_config.prompts.evaluator
+                    validated_config.prompts.for_role(ModelRole.EVALUATOR)
                 )
-                request = f"""
-Análise do texto original: {json.dumps(state.get('analysis'), ensure_ascii=False)}
-Público-alvo: {branch_config.target_audience.value}
-Intensidade da simplificação: {branch_config.intensity.value}
-Texto original: {state['text']}
-Texto simplificado: {state.get(text_key, '')}
-"""
+                request = (
+                    branch_request(state, branch_config)
+                    + f"Texto simplificado: {state[text_key]}\n"
+                )
                 evaluation_call_id = uuid4()
                 try:
-                    response = clients.evaluator.invoke(
+                    response = active_clients[ModelRole.EVALUATOR].invoke(
                         [
                             SystemMessage(content=prompt),
                             HumanMessage(content=request),
@@ -365,7 +381,6 @@ Texto simplificado: {state.get(text_key, '')}
                 except InvalidResponseError as exc:
                     return finish_failed_evaluation(
                         state,
-                        branch_id,
                         prefix,
                         records_key,
                         evaluation_call_id,
@@ -375,7 +390,6 @@ Texto simplificado: {state.get(text_key, '')}
                 except Exception as exc:
                     return finish_failed_evaluation(
                         state,
-                        branch_id,
                         prefix,
                         records_key,
                         evaluation_call_id,
@@ -409,7 +423,7 @@ Texto simplificado: {state.get(text_key, '')}
                 if evaluation.verdict == QualityVerdict.APPROVED:
                     reason = TerminationReason.APPROVAL
                     attempt.termination_reason = reason
-                elif state.get(attempts_key, 0) >= validated_config.max_revisions:
+                elif attempt.attempt_number >= validated_config.max_revisions:
                     reason = TerminationReason.REVISION_LIMIT
                     attempt.termination_reason = reason
                 else:
@@ -431,7 +445,6 @@ Texto simplificado: {state.get(text_key, '')}
 
         def finish_failed_evaluation(
             state: WorkflowState,
-            branch_id: BranchId,
             prefix: str,
             records_key: str,
             evaluation_call_id: UUID,
@@ -476,13 +489,9 @@ Texto simplificado: {state.get(text_key, '')}
             prefix = BRANCH_PREFIX[branch_id]
 
             def route(state: WorkflowState) -> str:
-                if state[f"{prefix}_execution_status"] == ExecutionStatus.FAILED:
+                if f"{prefix}_termination_reason" in state:
                     return "finished"
-                if state[f"{prefix}_quality_verdict"] == QualityVerdict.APPROVED:
-                    return "finished"
-                if state.get(f"{prefix}_attempts", 0) < validated_config.max_revisions:
-                    return "revise"
-                return "finished"
+                return "revise"
 
             return route
 
@@ -493,53 +502,55 @@ Texto simplificado: {state.get(text_key, '')}
             return {}
 
         builder = StateGraph(WorkflowState)
-        builder.add_node("llm_analisador", cast(Any, llm_analisador_node))
+        entry_node = START
+        if analyzer_enabled:
+            entry_node = "llm_analisador"
+            builder.add_node(entry_node, cast(Any, llm_analisador_node))
+            builder.add_edge(START, entry_node)
         builder.add_node("aggregator", cast(Any, aggregator))
 
         finished_nodes: list[str] = []
-        for branch_id in BranchId:
+        for branch_config in validated_config.branches:
+            branch_id = branch_config.branch_id
             prefix = BRANCH_PREFIX[branch_id]
             simplifier_node = f"llm_{prefix}_simplificator"
-            evaluator_node = f"llm_{prefix}_avaliator"
             finished_node = f"{prefix}_finished"
             finished_nodes.append(finished_node)
 
             builder.add_node(
                 simplifier_node,
-                cast(Any, make_simplifier(branch_id)),
-            )
-            builder.add_node(
-                evaluator_node,
-                cast(Any, make_evaluator(branch_id)),
+                cast(Any, make_simplifier(branch_config)),
             )
             builder.add_node(finished_node, cast(Any, branch_finished))
-            builder.add_edge("llm_analisador", simplifier_node)
-            builder.add_conditional_edges(
-                simplifier_node,
-                make_post_simplifier_router(branch_id),
-                {
-                    "evaluate": evaluator_node,
-                    "finished": finished_node,
-                },
-            )
-            builder.add_conditional_edges(
-                evaluator_node,
-                make_feedback_router(branch_id),
-                {
-                    "revise": simplifier_node,
-                    "finished": finished_node,
-                },
-            )
+            builder.add_edge(entry_node, simplifier_node)
+            if evaluator_enabled:
+                evaluator_node = f"llm_{prefix}_avaliator"
+                builder.add_node(
+                    evaluator_node,
+                    cast(Any, make_evaluator(branch_config)),
+                )
+                builder.add_conditional_edges(
+                    simplifier_node,
+                    make_post_simplifier_router(branch_id),
+                    {
+                        "evaluate": evaluator_node,
+                        "finished": finished_node,
+                    },
+                )
+                builder.add_conditional_edges(
+                    evaluator_node,
+                    make_feedback_router(branch_id),
+                    {
+                        "revise": simplifier_node,
+                        "finished": finished_node,
+                    },
+                )
+            else:
+                builder.add_edge(simplifier_node, finished_node)
 
-        builder.add_edge(START, "llm_analisador")
         builder.add_edge(finished_nodes, "aggregator")
         builder.add_edge("aggregator", END)
         workflow = builder.compile()
-
-        graph_path = Path(__file__).resolve().parent / "graph.png"
-        if not graph_path.exists():
-            graph_image = workflow.get_graph().draw_mermaid_png()
-            graph_path.write_bytes(graph_image)
 
         content_hash = validated_document.content_hash
         if content_hash is None:
@@ -584,16 +595,16 @@ Texto simplificado: {state.get(text_key, '')}
             else None
         )
         analysis_call_id = state.get("analysis_call_id")
-        if analysis_call_id is None:
+        if config.analyzer_enabled and analysis_call_id is None:
             raise RuntimeError("Workflow concluído sem analysis_call_id.")
         content_hash = document.content_hash
         if content_hash is None:
             raise RuntimeError("Documento validado sem content_hash.")
         branches: list[BranchResult] = []
 
-        for branch_id in BranchId:
+        for branch_config in config.branches:
+            branch_id = branch_config.branch_id
             prefix = BRANCH_PREFIX[branch_id]
-            branch_config = config.branch(branch_id)
             execution_status = ExecutionStatus(
                 state.get(f"{prefix}_execution_status", ExecutionStatus.FAILED)
             )
@@ -673,7 +684,7 @@ Texto simplificado: {state.get(text_key, '')}
             original_text=document.text,
             execution_status=execution_status,
             termination_reason=termination_reason,
-            analysis_call_id=UUID(analysis_call_id),
+            analysis_call_id=UUID(analysis_call_id) if analysis_call_id is not None else None,
             analysis_request_id=state.get("analysis_request_id"),
             analysis_finish_reason=state.get("analysis_finish_reason"),
             analysis=analysis,

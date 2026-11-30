@@ -13,6 +13,8 @@ from typing import Literal, overload
 
 import pandas as pd
 
+from metrics.workflow_metadata import configured_branches, workflow_metadata
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 COLUMNS = ["run_id", "run_name", "document_id", "version", "metric", "value"]
 NILC_METRICS = (
@@ -153,8 +155,10 @@ def load_analysis_data(
         name = name or run_id
         result_path = directory / _basename(config["execution"]["results_filename"])
         results = _records(read(result_path), result_path)
+        workflow = workflow_metadata(manifest)
         runs.append({"run_id": run_id, "run_name": name, "directory": str(directory),
-                     "models": models, "config": config, "results": results})
+                     "models": models, "config": config, "results": results,
+                     "workflow": workflow, "branches": configured_branches(workflow)})
 
     assert compatibility is not None and corpus_path is not None
     corpus_hash, id_field, _ = compatibility
@@ -276,7 +280,9 @@ def load_analysis_data(
     for run in runs:
         run_id, name = run["run_id"], run["run_name"]
         directory = Path(run["directory"])
-        provenance["runs"].append({key: run[key] for key in ("run_id", "run_name", "directory", "models")})
+        provenance["runs"].append({key: run[key] for key in (
+            "run_id", "run_name", "directory", "models", "workflow", "branches")})
+        expected = run["branches"]
         all_texts, selected = {}, {}
         for row in run["results"]:
             ident = _identifier(row.get("document_id"))
@@ -296,6 +302,8 @@ def load_analysis_data(
                 version = _identifier(branch.get("branch_id"))
                 if version == "execution" or version in all_texts[ident]:
                     raise ValueError(f"branch_id duplicado ou reservado: {version}")
+                if expected is not None and version not in expected:
+                    raise ValueError(f"branch_id não configurado: {run_id}/{ident}/{version}")
                 validate_identity(branch, ident, run_id)
                 if "document_id" in branch and _identifier(branch["document_id"]) != ident:
                     raise ValueError(f"document_id divergente no ramo: {ident}")
@@ -327,4 +335,6 @@ def load_analysis_data(
                 if metric in row:
                     add(run_id, name, ident, "execution", metric, row[metric])
 
-    return pd.DataFrame(observations, columns=COLUMNS), provenance
+    values = pd.DataFrame(observations, columns=COLUMNS)
+    values.attrs["configured_branches"] = {run["run_id"]: run["branches"] for run in runs}
+    return values, provenance

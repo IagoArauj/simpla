@@ -1,0 +1,35 @@
+schema_version: "1.0"
+
+corpus:
+  path: input/PorSimplesSent/corpus.jsonl
+  id_field: production_id
+  text_field: original_text
+
+execution:
+  directory: output/porsimplessent-baseline-qwen-runs
+  results_filename: results.jsonl
+  metadata_filename: metadata_per_text.csv
+
+workflow:
+  type: singleagent
+  branches:
+    - branch_id: aggressive
+      target_audience: "Público geral"
+      intensity: strong
+
+prompts:
+  simplifier: prompts/simplificador_single_agent.txt
+
+models:
+  simplifier:
+    name: qwen/qwen3-32b
+    provider: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    request_timeout_seconds: 60
+    technical_retries: 2
+    retry_backoff_seconds: 0.5
+    temperature: 0.3
+    max_tokens: 4096
+    top_p: 1.0
+    supports_structured_output: false

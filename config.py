@@ -23,6 +23,7 @@ from core.schemas import (
     RoleModels,
     RunConfig,
     SCHEMA_VERSION,
+    WorkflowType,
 )
 
 CONFIG_SCHEMA_VERSION = "1.0"
@@ -58,6 +59,9 @@ class ExecutionSettings(ConfigModel):
 
 
 class WorkflowSettings(ConfigModel):
+    type: WorkflowType = WorkflowType.MULTIAGENT
+    analyzer_enabled: bool | None = None
+    evaluator_enabled: bool | None = None
     max_revisions: PositiveInt = 3
     branches: tuple[BranchConfig, ...]
 
@@ -73,8 +77,16 @@ class EffectiveConfig(ConfigModel):
     prompts: PromptPaths
     models: RoleModels
 
+    @model_validator(mode="after")
+    def validate_workflow(self) -> Self:
+        self.to_run_config()
+        return self
+
     def to_run_config(self) -> RunConfig:
         return RunConfig(
+            type=self.workflow.type,
+            analyzer_enabled=self.workflow.analyzer_enabled,
+            evaluator_enabled=self.workflow.evaluator_enabled,
             models=self.models,
             prompts=self.prompts,
             max_revisions=self.workflow.max_revisions,
@@ -111,7 +123,9 @@ def _set_nested(data: dict[str, Any], path: tuple[str, ...], value: Any) -> None
     target[path[-1]] = value
 
 
-def _environment_overrides(environ: Mapping[str, str]) -> list[tuple[tuple[str, ...], Any]]:
+def _environment_overrides(
+    environ: Mapping[str, str], roles: tuple[str, ...]
+) -> list[tuple[tuple[str, ...], Any]]:
     overrides: list[tuple[tuple[str, ...], Any]] = []
 
     direct: dict[str, tuple[str, ...]] = {
@@ -123,7 +137,7 @@ def _environment_overrides(environ: Mapping[str, str]) -> list[tuple[tuple[str, 
         "LSG_EVALUATOR_PROMPT": ("prompts", "evaluator"),
     }
     for variable, path in direct.items():
-        if variable in environ:
+        if variable in environ and (path[0] != "prompts" or path[1] in roles):
             value: Any = environ[variable]
             if variable == "LSG_MAX_REVISIONS":
                 value = int(value)
@@ -131,10 +145,10 @@ def _environment_overrides(environ: Mapping[str, str]) -> list[tuple[tuple[str, 
 
     # O modelo geral é aplicado antes dos modelos específicos por papel.
     if "LSG_MODEL" in environ:
-        for role in ("analyzer", "simplifier", "evaluator"):
+        for role in roles:
             overrides.append((("models", role, "name"), environ["LSG_MODEL"]))
 
-    for role in ("analyzer", "simplifier", "evaluator"):
+    for role in roles:
         prefix = f"LSG_{role.upper()}"
         role_fields: dict[str, tuple[str, object]] = {
             "MODEL": ("name", str),
@@ -213,9 +227,15 @@ def load_effective_config(
     # Valida o arquivo antes de aplicar overrides, rejeitando chaves desconhecidas.
     file_config = EffectiveConfig.model_validate(raw)
     data = file_config.model_dump(mode="python")
+    roles = tuple(role.value for role in file_config.to_run_config().active_roles)
+    for role in ("analyzer", "evaluator"):
+        data["workflow"][f"{role}_enabled"] = role in roles
+        if role not in roles:
+            data["models"][role] = None
+            data["prompts"][role] = None
 
     branch_audiences: dict[str, str] = {}
-    for path, value in _environment_overrides(environ or os.environ):
+    for path, value in _environment_overrides(os.environ if environ is None else environ, roles):
         if path[0] == "branch_audiences":
             branch_audiences[path[1]] = str(value)
         else:
@@ -224,7 +244,7 @@ def load_effective_config(
 
     if cli is not None:
         if cli.model is not None:
-            for role in ("analyzer", "simplifier", "evaluator"):
+            for role in roles:
                 _set_nested(data, ("models", role, "name"), cli.model)
         if cli.corpus_path is not None:
             _set_nested(data, ("corpus", "path"), cli.corpus_path)
@@ -239,16 +259,14 @@ def load_effective_config(
     resolved_data["execution"]["directory"] = resolve_project_path(
         effective.execution.directory
     )
-    for role in ("analyzer", "simplifier", "evaluator"):
-        resolved_data["prompts"][role] = resolve_project_path(
-            getattr(effective.prompts, role)
-        )
+    for role in roles:
+        resolved_data["prompts"][role] = resolve_project_path(resolved_data["prompts"][role])
     effective = EffectiveConfig.model_validate(resolved_data)
 
     if not effective.corpus.path.is_file():
         raise FileNotFoundError(f"Corpus não encontrado: {effective.corpus.path}")
-    for role in ("analyzer", "simplifier", "evaluator"):
-        prompt_path = getattr(effective.prompts, role)
+    for role in roles:
+        prompt_path = resolved_data["prompts"][role]
         if not prompt_path.is_file():
             raise FileNotFoundError(f"Prompt de {role} não encontrado: {prompt_path}")
 
@@ -313,8 +331,8 @@ def build_manifest(
 ) -> dict[str, Any]:
     corpus_hash = sha256_file(config.corpus.path)
     prompt_hashes = {
-        role: sha256_file(getattr(config.prompts, role))
-        for role in ("analyzer", "simplifier", "evaluator")
+        role.value: sha256_file(config.prompts.for_role(role))
+        for role in config.to_run_config().active_roles
     }
     effective_config = config.model_dump(mode="json")
     compatibility_data = {
@@ -326,14 +344,7 @@ def build_manifest(
             "contracts": SCHEMA_VERSION,
         },
     }
-    compatibility_hash = sha256(
-        json.dumps(
-            compatibility_data,
-            sort_keys=True,
-            ensure_ascii=False,
-            separators=(",", ":"),
-        ).encode("utf-8")
-    ).hexdigest()
+    compatibility_hash = _compatibility_hash(compatibility_data)
 
     return {
         "manifest_version": "1.0",
@@ -345,6 +356,28 @@ def build_manifest(
         "git": _git_metadata(),
         "dependencies": _dependency_versions(),
     }
+
+
+def _compatibility_hash(data: dict[str, Any]) -> str:
+    return sha256(json.dumps(data, sort_keys=True, ensure_ascii=False,
+                             separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _matches_legacy_workflow(previous: dict[str, Any], manifest: dict[str, Any]) -> bool:
+    """O formato anterior representava implicitamente apenas o SIMPLA completo."""
+    current = manifest["effective_config"]
+    workflow = current["workflow"]
+    defaults = {"type": "multiagent", "analyzer_enabled": True, "evaluator_enabled": True}
+    if any(workflow.get(key) != value for key, value in defaults.items()):
+        return False
+    if {branch["branch_id"] for branch in workflow["branches"]} != {role.value for role in BranchId}:
+        return False
+    legacy_workflow = {key: value for key, value in workflow.items() if key not in defaults}
+    legacy_data = {
+        "effective_config": {**current, "workflow": legacy_workflow},
+        **{key: manifest[key] for key in ("corpus_hash", "prompt_hashes", "schema_versions")},
+    }
+    return previous.get("compatibility_hash") == _compatibility_hash(legacy_data)
 
 
 def prepare_run_directory(
@@ -363,7 +396,7 @@ def prepare_run_directory(
             )
         with manifest_path.open("r", encoding="utf-8") as file:
             previous = json.load(file)
-        if previous.get("compatibility_hash") != manifest["compatibility_hash"]:
+        if previous.get("compatibility_hash") != manifest["compatibility_hash"] and not _matches_legacy_workflow(previous, manifest):
             raise ValueError(
                 "Retomada recusada: configuração, corpus, prompts ou schemas "
                 "diferem da execução original."

@@ -8,9 +8,10 @@ são rejeitadas (não se faz média silenciosa). NaN e infinitos são ausências
 ``generate_plots(values, output_dir)`` requer uma pasta existente e retorna os
 caminhos dos PNGs efetivamente escritos, como strings. Usa Agg; não escreve CSV.
 Distribuições e radares usam os valores disponíveis, sem replicar o corpus por
-modelo. Trajetórias usam, por métrica/run, somente documentos com as quatro
-versões original/simple/moderate/aggressive; deltas usam pares disponíveis por
-ID. O original compartilhado tem prioridade sobre o local para a mesma chave.
+modelo. Trajetórias usam documentos completos no original e nos níveis
+configurados da run; deltas usam pares disponíveis por ID. Sem configuração
+conhecida, preserva-se a coorte legada de quatro versões. O original
+compartilhado tem prioridade sobre o local para a mesma chave.
 Dispersões juntam deltas pelo ID, run e versão, nunca pela posição das linhas.
 
 Radares: escala conjunta por métrica (p5/p95 de todas as runs/versões), recortada
@@ -22,9 +23,9 @@ NILC, semânticas/outras e comprimento; painéis têm até seis métricas.
 
 ``statistical_tests`` retorna (Friedman, Wilcoxon), DataFrames com colunas fixas
 mesmo vazios, prontos para ``to_csv(index=False)``. Para flesch e gunning_fox,
-Friedman exige >=3 IDs completos nas quatro versões, com Kendall W corrigido
-pelos empates via estatística de Friedman / (n * (k - 1)). Se p < .05, testa
-os seis pares nessa mesma coorte, Wilcoxon bilateral (zero_method='wilcox',
+Friedman exige >=3 IDs completos e >=3 versões (original + níveis configurados),
+com Kendall W calculado por estatística de Friedman / (n * (k - 1)). Se p < .05,
+testa todos os pares dessa coorte por Wilcoxon bilateral (zero_method='wilcox',
 method='auto'), e aplica Holm separadamente por run/métrica. Sem diferenças,
 registra p=1, estatística=0 e status='all_equal'; insuficiência/indefinição têm
 status explícito e resultados NaN. O portão de Friedman não é corrigido entre
@@ -40,8 +41,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-VERSIONS = ("original", "natural", "strong", "simple", "moderate", "aggressive")
-PAIRED_VERSIONS = ("original", "simple", "moderate", "aggressive")
+from metrics.workflow_metadata import LEVELS
+
+VERSIONS = ("original", "natural", "strong", *LEVELS)
+PAIRED_VERSIONS = ("original", *LEVELS)
 NILC_METRICS = (
     "hard_conjunctions_ratio", "long_sentence_ratio", "medium_long_sentence_ratio",
     "simple_word_ratio", "lsa_adj_mean", "lsa_adj_std", "lsa_givenness_mean",
@@ -96,11 +99,19 @@ def _run_values(data: pd.DataFrame, run_id) -> pd.DataFrame:
     return pd.concat([local.loc[local["version"] != "original", :], originals], ignore_index=True)
 
 
+def _paired_versions(data: pd.DataFrame, run_id) -> tuple[str, ...]:
+    configured = data.attrs.get("configured_branches", {}).get(run_id)
+    return PAIRED_VERSIONS if configured is None else (
+        "original", *(level for level in LEVELS if level in configured)
+    )
+
+
 def _complete(data: pd.DataFrame, run_id, metric: str) -> pd.DataFrame:
+    versions = _paired_versions(data, run_id)
     rows = _run_values(data, run_id)
-    rows = rows[(rows.metric == metric) & rows.version.isin(PAIRED_VERSIONS)]
+    rows = rows[(rows.metric == metric) & rows.version.isin(versions)]
     return rows.pivot(index="document_id", columns="version", values="value").reindex(
-        columns=PAIRED_VERSIONS
+        columns=versions
     ).dropna()
 
 
@@ -141,11 +152,14 @@ def statistical_tests(values: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]
         run_name = data.loc[data.run_id == run_id, "run_name"].iloc[0]
         for metric in ("flesch", "gunning_fox"):
             complete = _complete(data, run_id, metric)
-            n = len(complete)
+            n, k = complete.shape
             record = {"run_id": run_id, "run_name": run_name, "metric": metric,
-                      "n_documents": n, "n_versions": 4, "statistic": np.nan,
+                      "n_documents": n, "n_versions": k, "statistic": np.nan,
                       "p_value": np.nan, "kendall_w": np.nan, "status": "insufficient_data"}
             omnibus.append(record)
+            if k < 3:
+                record["status"] = "insufficient_versions"
+                continue
             if n < 3:
                 continue
             matrix = complete.to_numpy()
@@ -157,11 +171,11 @@ def statistical_tests(values: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]
                 record["status"] = "undefined"
                 continue
             record.update(statistic=float(statistic), p_value=float(p_value),
-                          kendall_w=float(statistic / (n * 3)), status="ok")
+                          kendall_w=float(statistic / (n * (k - 1))), status="ok")
             if p_value >= .05:
                 continue
             family = []
-            for a, b in combinations(PAIRED_VERSIONS, 2):
+            for a, b in combinations(complete.columns, 2):
                 differences = complete[a].to_numpy() - complete[b].to_numpy()
                 if np.all(differences == 0):
                     statistic, p_value, status = 0.0, 1.0, "all_equal"
@@ -271,19 +285,20 @@ def _distributions(data, output_dir, paths, prefix="values") -> None:
 def _trajectories(data, output_dir, paths) -> None:
     for group, metrics in _groups(data).items():
         paired = {m: {r: _complete(data, r, m) for r in _runs(data)} for m in metrics}
-        metrics = [m for m in metrics if any(not d.empty for d in paired[m].values())]
+        metrics = [m for m in metrics if any(not d.empty and len(d.columns) >= 2 for d in paired[m].values())]
         for start in range(0, len(metrics), 6):
             panel = metrics[start:start + 6]
             fig, axes = _panels(panel)
             for ax, metric in zip(axes, panel):
-                for run_id, complete in paired[metric].items():
-                    if complete.empty:
-                        continue
+                series = [(r, d) for r, d in paired[metric].items() if not d.empty and len(d.columns) >= 2]
+                levels = [v for v in PAIRED_VERSIONS if any(v in d.columns for _, d in series)]
+                for run_id, complete in series:
+                    x = [levels.index(v) for v in complete.columns]
                     q = complete.quantile([.25, .5, .75]).to_numpy()
-                    line, = ax.plot(range(4), q[1], marker="o",
+                    line, = ax.plot(x, q[1], marker="o",
                                     label=f"{_label(data, run_id)} (n={len(complete)})")
-                    ax.fill_between(range(4), q[0], q[2], alpha=.15, color=line.get_color())
-                ax.set_xticks(range(4), PAIRED_VERSIONS, rotation=25)
+                    ax.fill_between(x, q[0], q[2], alpha=.15, color=line.get_color())
+                ax.set_xticks(range(len(levels)), levels, rotation=25)
                 ax.set_title(metric)
                 ax.set_ylabel("Mediana / IQR — IDs completos")
                 ax.legend(fontsize=7)

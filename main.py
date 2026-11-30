@@ -18,11 +18,11 @@ from config import (
     prepare_run_directory,
 )
 from core.providers import ModelClientFactory
-from core.schemas import DocumentInput
+from core.schemas import DocumentInput, WorkflowType
 from core.simplificacao import LinguagemSimplesGraph
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser(*, default_config: str = "configs/openrouter.yaml") -> argparse.ArgumentParser:
     examples = """
 Exemplos:
   uv run --env-file .env main.py --model qwen/qwen3-32b
@@ -35,8 +35,8 @@ Precedência da configuração, da maior para a menor:
   2. variáveis de ambiente LSG_*;
   3. arquivo YAML informado por --config.
 
---model sobrescreve o modelo dos três papéis: analisador, simplificador e
-avaliador. Para modelos diferentes por papel, configure o YAML ou use
+--model sobrescreve o modelo dos papéis ativos (analisador, simplificador e
+avaliador no fluxo completo). Para modelos diferentes por papel, configure o YAML ou use
 LSG_ANALYZER_MODEL, LSG_SIMPLIFIER_MODEL e LSG_EVALUATOR_MODEL.
 
 Credenciais não são aceitas no YAML nem em opções da CLI. Forneça-as por
@@ -53,15 +53,12 @@ comando é iniciado em outro diretório.
     )
     parser.add_argument(
         "--config",
-        default="configs/openrouter.yaml",
-        help="Arquivo YAML de configuração. Padrão: configs/openrouter.yaml",
+        default=default_config,
+        help=f"Arquivo YAML de configuração. Padrão: {default_config}",
     )
     parser.add_argument(
         "--model",
-        help=(
-            "Sobrescreve o modelo dos três papéis. Mantido para compatibilidade "
-            "com o comando de execução atual."
-        ),
+        help="Sobrescreve o modelo dos papéis ativos.",
     )
     parser.add_argument(
         "--corpus",
@@ -237,9 +234,14 @@ def display_usage(value: int | None) -> str:
     return str(value) if value is not None else "desconhecido"
 
 
-def main() -> None:
-    parser = build_parser()
-    args = parser.parse_args()
+def main(
+    argv: list[str] | None = None,
+    *,
+    default_config: str = "configs/openrouter.yaml",
+    required_workflow: WorkflowType | None = None,
+) -> None:
+    parser = build_parser(default_config=default_config)
+    args = parser.parse_args() if argv is None else parser.parse_args(argv)
     if args.resume and args.run_id is None:
         parser.error("--resume exige --run-id.")
 
@@ -253,6 +255,8 @@ def main() -> None:
     )
     config, config_source = load_effective_config(args.config, cli=cli)
     run_config = config.to_run_config()
+    if required_workflow is not None and run_config.type != required_workflow:
+        parser.error(f"Este comando exige workflow.type: {required_workflow.value}.")
     run_id = args.run_id or uuid4()
     corpus = load_corpus(config)
 
@@ -263,6 +267,10 @@ def main() -> None:
         run_id=run_id,
     )
     clients = ModelClientFactory().create_all(run_config)
+    active_clients = tuple(
+        client for client in (clients.analyzer, clients.simplifier, clients.evaluator)
+        if client is not None
+    )
     run_directory = prepare_run_directory(
         config,
         manifest,
@@ -299,9 +307,7 @@ def main() -> None:
             f"[{index}/{len(pending)}]"
         )
         start_time = time.perf_counter()
-        with track_document_retries(
-            (clients.analyzer, clients.simplifier, clients.evaluator)
-        ) as timing:
+        with track_document_retries(active_clients) as timing:
             result = LinguagemSimplesGraph.run(
                 document,
                 config=run_config,

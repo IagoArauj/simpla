@@ -16,11 +16,13 @@ from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+from metrics.workflow_metadata import configured_branches, workflow_metadata
+
 RESOURCES = ("llm_calls", "input_tokens", "output_tokens", "total_tokens",
              "elapsed_time", "retry_wait_seconds", "elapsed_without_backoff")
 STATUSES = ("completed", "failed", "partial", "cancelled", "unknown")
 VERDICTS = ("approved", "rejected", "not_evaluated", "unknown")
-REASONS = ("approval", "revision_limit", "budget", "technical_error",
+REASONS = ("approval", "revision_limit", "no_evaluation", "budget", "technical_error",
            "invalid_response", "cancellation", "content_policy", "unknown")
 OPERATIONAL = {"technical_error", "invalid_response"}
 
@@ -167,15 +169,10 @@ def write_execution_report(run_dirs: list[Path], output_dir: Path) -> dict:
         models = config.get("models", {})
         model = models.get("simplifier", {})
         name = (model.get("name") if isinstance(model, dict) else model) or rid
-        workflow = config.get("workflow", {})
-        configured = workflow.get("branches")
-        expected = None if configured is None else [
-            _id(b.get("branch_id") if isinstance(b, dict) else b) for b in configured]
-        if expected is not None and len(expected) != len(set(expected)):
-            raise ValueError("branch_id duplicado na configuração")
+        workflow = workflow_metadata(manifest)
         run = {"run_id": rid, "run_name": name, "directory": str(directory),
-               "models": models, "branches": expected, "max_revisions": workflow.get("max_revisions"),
-                              "corpus_hash": manifest.get("corpus_hash")}
+               "models": models, "workflow": workflow, "branches": configured_branches(workflow),
+               "max_revisions": workflow.get("max_revisions"), "corpus_hash": manifest.get("corpus_hash")}
         provenance["runs"].append(run)
         text = read(directory / _basename(execution["results_filename"]))
         results = json.loads(text) if text.lstrip().startswith("[") else [
@@ -226,6 +223,8 @@ def write_execution_report(run_dirs: list[Path], output_dir: Path) -> dict:
     for run, manifest, results, metadata in loaded:
         rid = run["run_id"]
         base = {"run_id": rid, "run_name": run["run_name"]}
+        workflow = run["workflow"]
+        analyzer_possible = workflow.get("type") != "singleagent" and workflow.get("analyzer_enabled") is not False
         seen_docs = set()
         local_resources, local_docs, local_branches, local_failures = [], [], [], []
 
@@ -308,7 +307,7 @@ def write_execution_report(run_dirs: list[Path], output_dir: Path) -> dict:
             expected = run["branches"]
             if expected is not None and set(ids) - set(expected):
                 raise ValueError("branch_id não configurado")
-            propagated = (doc.get("analysis") is None and bool(observed)
+            propagated = (analyzer_possible and doc.get("analysis") is None and bool(observed)
                           and all(b.get("attempts") == [] for b in observed)
                           and _operational(doc) and all(_operational(b) for b in observed))
             if propagated:

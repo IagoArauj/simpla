@@ -1,13 +1,13 @@
 # Linguagem Simples Graph
 
-Workflow para analisar, simplificar e avaliar textos português brasileiro. O sistema gera três versões de cada documento, direcionadas a públicos diferentes, e revisa automaticamente versões rejeitadas por um avaliador, utilizando modelos de linguagem.
+Workflow para analisar, simplificar e avaliar textos em português brasileiro. O SIMPLA gera as versões configuradas para cada documento e revisa automaticamente versões rejeitadas pelo avaliador, quando ativo. O baseline single-agent reutiliza o nó de simplificação do mesmo grafo.
 
 ## Como o workflow funciona
 
 Para cada documento do corpus, o sistema executa estas etapas:
 
 1. **Análise linguística e de segurança**: identifica dificuldades de compreensão, informações que devem ser preservadas e conteúdo que não pode ser simplificado. Caso o texto de entrada não possa ser simplificado por conter um conteúdo com discurso de ódio, o sistema retornará o motivo.
-2. **Simplificação em paralelo**: gera três versões de simplificação para cada documento.
+2. **Simplificação em paralelo**: gera uma versão para cada ramo presente em `workflow.branches`.
 3. **Avaliação**: verifica preservação semântica, legibilidade, coerência e adequação ao público.
 4. **Revisão**: uma versão rejeitada volta ao simplificador com o feedback do avaliador, até atingir aprovação ou o limite configurado.
 5. **Persistência**: salva resultados, tentativas, uso de tokens, manifesto e metadados da execução.
@@ -46,7 +46,8 @@ core/
 config.py                    Carregamento YAML, manifesto e retomada
 configs/
   openrouter.yaml            Configuração para OpenRouter
-  openrouter_porsimplessent.yaml  OpenRouter com o corpus PorSimplesSent JSONL
+  baseline_porsimplessent.yaml   Baseline single-agent no PorSimplesSent
+  openrouter_porsimplessent_gptoss.yaml  SIMPLA no PorSimplesSent com GPT-OSS
   openrouter_porsimplessent_nemotron.yaml  PorSimplesSent com NVIDIA Nemotron 3 Nano
   openrouter_porsimplessent_mistral_nemo.yaml  PorSimplesSent com Mistral Nemo
   hpc.yaml                   Modelo de configuração para ambiente HPC
@@ -58,6 +59,7 @@ input/
   corpus.json
 tests/                       Testes sem consumo de API
 main.py                      Interface de linha de comando
+experiments/run_baseline.py  Entrada para o baseline single-agent
 compute_metrics.py           Cálculo de métricas sobre os resultados
 ```
 
@@ -228,6 +230,35 @@ Variáveis de público:
 - `LSG_AGGRESSIVE_TARGET_AUDIENCE`
 
 ## Execução
+
+### Baseline single-agent
+
+```sh
+uv run --env-file .env python -m experiments.run_baseline
+```
+
+O comando exige `workflow.type: singleagent` e usa `configs/baseline_porsimplessent.yaml` por padrão. Aceita `--config`, `--model`, `--corpus`, `--output-dir` e `--run-id ... --resume` como o executor principal. O YAML de exemplo usa GPT-OSS-120B pelo OpenRouter e grava em `output/porsimplessent-baseline-runs/<run_id>/`.
+
+Em `singleagent`, configure apenas `models.simplifier` e `prompts.simplifier: prompts/simplificador_single_agent.txt`. Cada ramo ativo recebe uma chamada lógica de geração com o texto original, o público-alvo e a intensidade; não há análise, feedback ou revisão. Retentativas técnicas do provider continuam possíveis. Uma saída válida é registrada como `completed`, `not_evaluated` e `no_evaluation`, não como aprovada.
+
+### Selecionar ramos e executar ablações
+
+Remova os ramos indesejados da lista `workflow.branches`, deixando pelo menos um. Por exemplo, para executar somente `aggressive` e sem avaliador, substitua o bloco `workflow` de um YAML do SIMPLA por:
+
+```yaml
+workflow:
+  type: multiagent
+  analyzer_enabled: true
+  evaluator_enabled: false
+  branches:
+    - branch_id: aggressive
+      target_audience: "Público geral"
+      intensity: strong
+```
+
+Em `multiagent`, ambos os papéis são habilitados por padrão; YAMLs antigos sem `type` continuam usando esse modo. Configure `analyzer_enabled: false` para remover o analisador, inclusive sua etapa de triagem de conteúdo. Configure `evaluator_enabled: false` para remover a avaliação e as revisões; nesse caso `max_revisions` não afeta o fluxo. Os modelos e prompts desativados podem ser omitidos. Em `singleagent`, os dois papéis ficam necessariamente desativados.
+
+Somente os ramos configurados são executados e registrados. `metrics.analyze` lê a seleção do manifesto, e `metrics.paired` aceita a pasta do novo baseline em `--single-results` e compara os mesmos níveis das duas arquiteturas. Baseline e ablações sem avaliador não entram no recorte `--approved-only`. Mudanças de arquitetura, ramos ou papéis ativos exigem uma nova run, não `--resume` da configuração anterior.
 
 ### Usar os modelos definidos no YAML
 

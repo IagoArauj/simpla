@@ -30,7 +30,7 @@ def test_paths_are_resolved_from_project_root() -> None:
 
 def test_porsimplessent_jsonl_configuration_loads_corpus() -> None:
     config, _ = load_effective_config(
-        "configs/openrouter_porsimplessent.yaml",
+        "configs/openrouter_porsimplessent_gptoss.yaml",
         environ={},
     )
 

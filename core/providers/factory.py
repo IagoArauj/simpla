@@ -7,7 +7,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from core.schemas import ModelRole
+from core.schemas import ModelRole, RunConfig
 
 from .base import ConfigurationError, ModelClient, SimulatedModelClient
 from .openai_compatible import OpenAICompatibleModelClient
@@ -16,11 +16,11 @@ from .openrouter import OpenRouterModelClient
 
 @dataclass(frozen=True, slots=True)
 class ModelClients:
-    analyzer: ModelClient
+    analyzer: ModelClient | None
     simplifier: ModelClient
-    evaluator: ModelClient
+    evaluator: ModelClient | None
 
-    def for_role(self, role: ModelRole) -> ModelClient:
+    def for_role(self, role: ModelRole) -> ModelClient | None:
         return getattr(self, role.value)
 
 
@@ -109,11 +109,12 @@ class ModelClientFactory:
             )
         raise ConfigurationError(f"Provider de modelo desconhecido: {provider!r}.")
 
-    def create_all(self, run_config: Any) -> ModelClients:
+    def create_all(self, run_config: RunConfig) -> ModelClients:
+        roles = run_config.active_roles
         return ModelClients(
-            analyzer=self.create(run_config, ModelRole.ANALYZER),
+            analyzer=self.create(run_config, ModelRole.ANALYZER) if ModelRole.ANALYZER in roles else None,
             simplifier=self.create(run_config, ModelRole.SIMPLIFIER),
-            evaluator=self.create(run_config, ModelRole.EVALUATOR),
+            evaluator=self.create(run_config, ModelRole.EVALUATOR) if ModelRole.EVALUATOR in roles else None,
         )
 
     def _api_key(self, settings: Any, *, required: bool) -> str | None:

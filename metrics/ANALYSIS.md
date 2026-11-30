@@ -12,7 +12,9 @@ uv run --extra analysis python -m metrics.paired \
   --multi-run-dir output/porsimplessent-liquid-runs/1b4433d4-5f73-465e-8050-a42f84bc51e2
 ```
 
-Para corrigir Holm entre os cinco modelos, passe os cinco arquivos de **geração** Single-Agent e as cinco pastas SIMPLA no **mesmo comando**. O modelo é identificado pelos registros e pelo manifesto, não pela ordem dos argumentos. Forneça uma execução por arquitetura/modelo; não misture repetições do mesmo modelo. Os arquivos Single-Agent irmãos `*_metrics.jsonl` e `*_semantic_metrics.csv` são descobertos automaticamente. O corpus padrão é PorSimplesSent; `--corpus` permite indicar outra cópia. `--no-plots` omite os PNGs.
+`--single-results` aceita uma pasta de run `singleagent` ou o arquivo de resultados indicado por seu manifesto. Nesses casos, lê `metrics.jsonl` e `semantic_metrics.csv` na pasta da run e pareia apenas níveis configurados em ambas as execuções, sempre no mesmo nível. O arquivo de **geração** Single-Agent legado continua aceito: os arquivos irmãos `*_metrics.jsonl` e `*_semantic_metrics.csv` são descobertos automaticamente, e uma só candidata é reutilizada em cada nível de Multi.
+
+Para corrigir Holm entre os cinco modelos, passe as cinco fontes Single-Agent e as cinco pastas SIMPLA no **mesmo comando**. O modelo é identificado pelos registros ou pelo manifesto, não pela ordem dos argumentos. Forneça uma execução por arquitetura/modelo; não misture repetições do mesmo modelo. O corpus padrão é PorSimplesSent; `--corpus` permite indicar outra cópia. `--no-plots` omite os PNGs.
 
 A saída em `output/analyses/paired_*` (ou `--output-dir`) contém `paired_summary.csv` com cobertura por métrica, `paired_deltas.csv` com os pares e diferenças brutas, `paired_excluded.csv` com IDs e motivos, `paired_tests.tex`, gráficos, notas metodológicas e manifesto com hashes das fontes. A análise principal e a condicionada à aprovação são separadas. O SARI corresponde a `sari_multi_reference`, com Natural e Strong juntas. Não roda inferência nem recalcula métricas; lacunas nas fontes permanecem sem pares.
 
@@ -153,7 +155,7 @@ Conforme as métricas disponíveis:
 
 - Boxplots de comprimento dos textos.
 - Boxplots e violinos de métricas NILC e semânticas.
-- Trajetórias original → simples → moderada → agressiva com mediana e intervalo interquartil.
+- Trajetórias do original aos níveis configurados de cada run, com mediana e intervalo interquartil.
 - Radar comparativo de medianas e radares individuais por run/versão com IQR.
 - Boxplots e violinos dos deltas em relação ao original.
 - Dispersões delta Flesch × delta LSA adjacente e delta Gunning-Fog × delta LSA adjacente.
@@ -163,8 +165,8 @@ As 13 métricas NILC selecionadas são as do notebook: `hard_conjunctions_ratio`
 ## Critérios de interpretação
 
 - As médias descritivas usam todos os valores finitos disponíveis por run/versão/métrica. **n pode variar entre modelos**: diferenças de médias não implicam comparação pareada ou superioridade estatística. Use `values.csv` para selecionar uma coorte comum quando necessário.
-- Os deltas usam pares por ID; trajetórias e Friedman exigem as quatro versões completas por métrica/run. Friedman exige pelo menos três documentos. Insuficiência ou ausência de variação é sinalizada, sem estatísticas inventadas.
-- Wilcoxon bilateral só é executado após Friedman com p < 0,05. Holm corrige os seis pares dentro de cada run/métrica; não há correção entre todas as runs/métricas, nem teste automático de superioridade entre modelos. Kendall W descreve o efeito global.
+- Os deltas usam pares por ID; trajetórias e Friedman usam documentos completos no original e nos níveis configurados por métrica/run. Sem lista de branches no manifesto, preserva-se a coorte legada de quatro versões. Friedman exige pelo menos três versões e três documentos; uma run com nível único pode ter trajetória, mas não Friedman. Insuficiência ou ausência de variação é sinalizada sem imputação.
+- Wilcoxon bilateral só é executado após Friedman com p < 0,05. Holm corrige os pares entre as versões testadas dentro de cada run/métrica; não há correção entre todas as runs/métricas, nem teste automático de superioridade entre modelos. Kendall W descreve o efeito global.
 - O radar usa normalização conjunta p5/p95 de cada conjunto, com recorte 0–1. Eixos constantes finitos recebem 0,5; ausentes permanecem ausentes. **Maior raio não significa melhor qualidade**. Compare modelos no radar combinado, não entre radares de pastas com escalas diferentes.
 - Direções como menor entropia/maior coesão são hipóteses exploratórias, não qualidade universal. Brunet não recebe direção automática. Os percentuais usam o total de pares válidos, não o número teórico de documentos × métricas.
 - Singleton/constante em violinplots vira ponto, evitando falhas de densidade.

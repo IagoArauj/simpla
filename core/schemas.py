@@ -39,6 +39,11 @@ class BranchId(StrEnum):
     AGGRESSIVE = "aggressive"
 
 
+class WorkflowType(StrEnum):
+    MULTIAGENT = "multiagent"
+    SINGLEAGENT = "singleagent"
+
+
 class ModelRole(StrEnum):
     ANALYZER = "analyzer"
     SIMPLIFIER = "simplifier"
@@ -90,6 +95,7 @@ class QualityVerdict(StrEnum):
 
 class TerminationReason(StrEnum):
     APPROVAL = "approval"
+    NO_EVALUATION = "no_evaluation"
     REVISION_LIMIT = "revision_limit"
     BUDGET = "budget"
     TECHNICAL_ERROR = "technical_error"
@@ -152,24 +158,33 @@ class ModelSettings(ContractModel):
 
 
 class RoleModels(ContractModel):
-    analyzer: ModelSettings
+    analyzer: ModelSettings | None = None
     simplifier: ModelSettings
-    evaluator: ModelSettings
+    evaluator: ModelSettings | None = None
 
-    def for_role(self, role: ModelRole) -> ModelSettings:
+    def for_role(self, role: ModelRole) -> ModelSettings | None:
         return getattr(self, role.value)
 
 
 class PromptPaths(ContractModel):
-    analyzer: Path = Path("prompts/analisador.txt")
+    analyzer: Path | None = Path("prompts/analisador.txt")
     simplifier: Path = Path("prompts/simplificador.txt")
-    evaluator: Path = Path("prompts/avaliador.txt")
+    evaluator: Path | None = Path("prompts/avaliador.txt")
+
+    def for_role(self, role: ModelRole) -> Path:
+        path = getattr(self, role.value)
+        if path is None:
+            raise ValueError(f"Prompt não configurado: {role.value}.")
+        return path
 
 
 class RunConfig(ContractModel):
     models: RoleModels | None = None
     prompts: PromptPaths = Field(default_factory=PromptPaths)
     max_revisions: PositiveInt = 3
+    type: WorkflowType = WorkflowType.MULTIAGENT
+    analyzer_enabled: bool | None = None
+    evaluator_enabled: bool | None = None
 
     # Compatibilidade para chamadas diretas antigas. A configuração externa
     # deve preferir `models`, que permite um modelo diferente por papel.
@@ -233,9 +248,27 @@ class RunConfig(ContractModel):
         branch_ids = [branch.branch_id for branch in self.branches]
         if len(branch_ids) != len(set(branch_ids)):
             raise ValueError("Cada ramo deve possuir um branch_id único.")
-        if set(branch_ids) != set(BranchId):
-            raise ValueError("A configuração deve definir simple, moderate e aggressive.")
+        if not branch_ids:
+            raise ValueError("Configure pelo menos um ramo.")
+        if self.type == WorkflowType.SINGLEAGENT and (self.analyzer_enabled or self.evaluator_enabled):
+            raise ValueError("singleagent não permite analisador nem avaliador.")
+        for role in self.active_roles:
+            if self.models.for_role(role) is None:
+                raise ValueError(f"Informe models.{role.value} para o papel ativo.")
+            if getattr(self.prompts, role.value) is None:
+                raise ValueError(f"Informe prompts.{role.value} para o papel ativo.")
         return self
+
+    @property
+    def active_roles(self) -> tuple[ModelRole, ...]:
+        default = self.type == WorkflowType.MULTIAGENT
+        analyzer = default if self.analyzer_enabled is None else self.analyzer_enabled
+        evaluator = default if self.evaluator_enabled is None else self.evaluator_enabled
+        return tuple(role for role, enabled in (
+            (ModelRole.ANALYZER, analyzer),
+            (ModelRole.SIMPLIFIER, True),
+            (ModelRole.EVALUATOR, evaluator),
+        ) if enabled)
 
     def branch(self, branch_id: BranchId) -> BranchConfig:
         return next(branch for branch in self.branches if branch.branch_id == branch_id)
@@ -243,7 +276,10 @@ class RunConfig(ContractModel):
     def model(self, role: ModelRole) -> ModelSettings:
         if self.models is None:
             raise RuntimeError("Configuração validada sem modelos por papel.")
-        return self.models.for_role(role)
+        model = self.models.for_role(role)
+        if model is None:
+            raise ValueError(f"Modelo não configurado: {role.value}.")
+        return model
 
 
 class DocumentInput(ContractModel):
@@ -411,11 +447,11 @@ class WorkflowResult(ContractModel):
     original_text: str = Field(min_length=1)
     execution_status: ExecutionStatus
     termination_reason: TerminationReason
-    analysis_call_id: UUID
+    analysis_call_id: UUID | None = None
     analysis_request_id: str | None = None
     analysis_finish_reason: str | None = None
     analysis: AnalysisResult | None = None
-    branches: list[BranchResult] = Field(min_length=3, max_length=3)
+    branches: list[BranchResult] = Field(min_length=1, max_length=3)
     usage: TokenUsage = Field(default_factory=TokenUsage)
     started_at: datetime
     finished_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -426,10 +462,9 @@ class WorkflowResult(ContractModel):
         if self.content_hash != expected_hash:
             raise ValueError("content_hash não corresponde ao texto original.")
 
-        expected_ids = set(BranchId)
         actual_ids = {branch.branch_id for branch in self.branches}
-        if actual_ids != expected_ids:
-            raise ValueError("O resultado deve conter exatamente os três ramos.")
+        if len(actual_ids) != len(self.branches):
+            raise ValueError("O resultado não pode conter ramos duplicados.")
         for branch in self.branches:
             if (
                 branch.run_id != self.run_id

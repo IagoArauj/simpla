@@ -9,11 +9,21 @@ import json
 import math
 from pathlib import Path
 
-LEVELS = ("simple", "moderate", "aggressive")
+from metrics.workflow_metadata import LEVELS, configured_branches, workflow_metadata
+
 NILC_METRICS = ("flesch", "gunning_fox", "dalechall_adapted", "simple_word_ratio", "long_sentence_ratio")
 SEMANTIC_METRICS = ("bertscore_f1", "sari_multi_reference")
 METRICS = NILC_METRICS + SEMANTIC_METRICS
 _USABLE = {"success", "partial"}
+_FINAL_CANDIDATE_REASONS = {"approval", "revision_limit", "no_evaluation"}
+
+
+class _SingleMetrics(dict):
+    """Métricas esparsas com os níveis comparáveis, mesmo sem medições."""
+
+    def __init__(self):
+        super().__init__()
+        self.levels_by_model: dict[str, list[str]] = {}
 
 
 def _digest(text: str) -> str:
@@ -200,11 +210,18 @@ def _single(sources, path, documents, corpus_hash, single):
     return model
 
 
-def _multi(sources, directory, documents, corpus_hash, multi, approved, run_ids):
-    path = directory / "manifest.json"
-    manifest = json.loads(sources.read(path))
+def _versioned(sources, path, manifest, documents, corpus_hash, metrics, approved, run_ids,
+               *, is_single=False):
+    directory = path.parent
     _check(manifest, "manifest_version", "1.0", path)
     _check(manifest, "corpus_hash", corpus_hash, path)
+    workflow = workflow_metadata(manifest)
+    workflow_type = workflow.get("type", "multiagent")
+    expected_type = "singleagent" if is_single else "multiagent"
+    if workflow_type != expected_type:
+        raise ValueError(f"workflow.type incompatível em {path}: esperado {expected_type!r}")
+    configured = configured_branches(workflow)
+    levels = LEVELS if configured is None else tuple(level for level in LEVELS if level in configured)
     run_id = _id(manifest.get("run_id"), path)
     _unique(run_ids, run_id, path)
     run_ids.add(run_id)
@@ -246,6 +263,8 @@ def _multi(sources, directory, documents, corpus_hash, multi, approved, run_ids)
             level = branch.get("branch_id")
             if level not in LEVELS:
                 raise ValueError(f"branch_id inválido em {where}: {level!r}")
+            if level not in levels:
+                raise ValueError(f"branch_id não configurado em {where}: {level!r}")
             _unique(by_level, level, where)
             identity(branch, ident, where)
             if _id(branch.get("document_id"), where) != ident:
@@ -256,9 +275,9 @@ def _multi(sources, directory, documents, corpus_hash, multi, approved, run_ids)
             _candidate_hash(branch, text, where)
             by_level[level] = branch
             reason = branch.get("termination_reason")
-            if branch.get("execution_status") == "completed" and reason in {"approval", "revision_limit"} and _text(text):
+            if branch.get("execution_status") == "completed" and reason in _FINAL_CANDIDATE_REASONS and _text(text):
                 eligible.add((ident, level))
-                if reason == "approval" and branch.get("quality_verdict") == "approved":
+                if not is_single and reason == "approval" and branch.get("quality_verdict") == "approved":
                     approved.add((model, level, ident))
 
     nilc_path = directory / "metrics.jsonl"
@@ -275,10 +294,10 @@ def _multi(sources, directory, documents, corpus_hash, multi, approved, run_ids)
                 sources.warnings.append(f"Retry NILC: último registro válido em {nilc_path}: {ident}")
             latest[ident] = row
     for ident, row in latest.items():
-        for level in LEVELS:
+        for level in levels:
             stage = row.get(f"{level}_simplification")
             if (ident, level) in eligible and isinstance(stage, dict):
-                _numbers(multi, (model, level, ident), stage, NILC_METRICS)
+                _numbers(metrics, (model, level, ident), stage, NILC_METRICS)
 
     seen = set()
     for row, where in sources.semantic(directory / "semantic_metrics.csv", "branch_id", corpus_hash):
@@ -297,21 +316,37 @@ def _multi(sources, directory, documents, corpus_hash, multi, approved, run_ids)
             if field in row:
                 _check(row, field, branch.get(field) or "", where)
         if (ident, level) in eligible and row["metric_status"] in _USABLE:
-            _numbers(multi, (model, level, ident), row, SEMANTIC_METRICS)
-    return model, run_id
+            _numbers(metrics, (model, level, ident), row, SEMANTIC_METRICS)
+    return model, {"directory": str(directory), "run_id": run_id, "workflow": workflow,
+                   "branches": configured}, levels
+
+
+def _single_manifest(sources, path):
+    if path.is_dir():
+        manifest_path = path / "manifest.json"
+        return manifest_path, json.loads(sources.read(manifest_path))
+    manifest_path = path.with_name("manifest.json")
+    if path == manifest_path or not manifest_path.is_file():
+        return None
+    manifest = json.loads(sources.read(manifest_path))
+    if manifest.get("effective_config", {}).get("execution", {}).get("results_filename") == path.name:
+        return manifest_path, manifest
+    return None
 
 
 def load_paired_data(
     single_results: list[Path], multi_runs: list[Path], corpus: Path,
 ) -> tuple[
-    list[str], list[str], dict[tuple[str, str, str], float],
+    list[str], list[str], dict[tuple[str, str, str] | tuple[str, str, str, str], float],
     dict[tuple[str, str, str, str], float], set[tuple[str, str, str]], dict,
 ]:
     """Retorna modelos ordenados, IDs na ordem do corpus e métricas esparsas.
 
     Deve haver exatamente uma fonte de cada método por modelo. A unidade de
-    elegibilidade multi é o ramo, mesmo quando o documento terminou parcial.
-    Métricas ausentes/não finitas não são imputadas nem removem outras métricas.
+    elegibilidade versionada é o ramo, mesmo quando o documento terminou parcial.
+    Chaves single legadas são (modelo, ID, métrica); chaves versionadas são
+    (modelo, nível, ID, métrica), como em multi. Métricas ausentes/não finitas
+    não são imputadas nem removem outras métricas.
     """
     if not single_results or not multi_runs:
         raise ValueError("Informe pelo menos um resultado single e uma run multi.")
@@ -328,24 +363,37 @@ def load_paired_data(
     if not documents:
         raise ValueError(f"Corpus vazio: {corpus}")
     corpus_hash = sources.hashes[corpus]
-    single, multi, approved = {}, {}, set()
-    singles, runs, run_ids = {}, {}, set()
+    single, multi, approved = _SingleMetrics(), {}, set()
+    singles, single_runs, runs, run_ids, single_levels = {}, {}, {}, set(), {}
     for path in map(Path, single_results):
         path = path.resolve()
-        model = _single(sources, path, documents, corpus_hash, single)
+        manifest = _single_manifest(sources, path)
+        if manifest is None:
+            model = _single(sources, path, documents, corpus_hash, single)
+            levels = LEVELS
+        else:
+            model, run, levels = _versioned(sources, *manifest, documents, corpus_hash,
+                                             single, approved, run_ids, is_single=True)
+            single_runs[model] = run
         _unique(singles, model, path)
         singles[model] = str(path)
+        single_levels[model] = levels
     for directory in map(Path, multi_runs):
-        directory = directory.resolve()
-        model, run_id = _multi(sources, directory, documents, corpus_hash, multi, approved, run_ids)
-        _unique(runs, model, directory)
-        runs[model] = {"directory": str(directory), "run_id": run_id}
+        path = directory.resolve() / "manifest.json"
+        manifest = json.loads(sources.read(path))
+        model, run, levels = _versioned(sources, path, manifest, documents, corpus_hash,
+                                        multi, approved, run_ids)
+        _unique(runs, model, path)
+        runs[model] = run
+        if model in single_levels:
+            single.levels_by_model[model] = [level for level in levels if level in single_levels[model]]
     if singles.keys() != runs.keys():
         raise ValueError(f"Modelos sem par: só single={sorted(singles.keys() - runs.keys())}; "
                          f"só multi={sorted(runs.keys() - singles.keys())}")
     provenance = {
         "corpus": {"path": str(corpus), "sha256": corpus_hash},
-        "single_results": singles, "multi_runs": runs,
+        "single_results": singles, "single_runs": single_runs, "multi_runs": runs,
+        "levels_by_model": single.levels_by_model,
         "source_files": [{"path": str(path), "sha256": digest} for path, digest in sources.hashes.items()],
         "scorer_config": sources.scorer, "warnings": sources.warnings,
     }

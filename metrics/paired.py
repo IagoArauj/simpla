@@ -16,24 +16,30 @@ from statsmodels.stats.multitest import multipletests
 
 from metrics.paired_data import load_paired_data
 from metrics.paired_plots import write_latex, write_visualizations
+from metrics.workflow_metadata import LEVELS
 
 ROOT = Path(__file__).resolve().parents[1]
-LEVELS = ('simple', 'moderate', 'aggressive')
 DIRECTIONS = dict(flesch='higher', gunning_fox='lower', dalechall_adapted='lower',
                   simple_word_ratio='higher', long_sentence_ratio='lower',
                   bertscore_f1='higher', sari_multi_reference='higher')
 SEED = 2026
 RESAMPLES = 10_000
+GROUP_COLUMNS = ('analysis', 'model', 'level', 'metric', 'direction')
+PAIR_COLUMNS = (*GROUP_COLUMNS, 'document_id', 'single', 'multi', 'multi_approved')
+OPTIONAL_STATS = ('mean_single mean_multi mean_delta median_delta std_delta q1 q3 '
+                  'ci_mean_low ci_mean_high ci_median_low ci_median_high '
+                  'wilcoxon_w p_raw p_holm significant rank_biserial improved_pct '
+                  'worsened_pct tied_pct bowley_skew p_sign_raw').split()
+SUMMARY_COLUMNS = (*GROUP_COLUMNS, 'n_corpus', 'n_single_valid', 'n_multi_valid', 'n_multi_eligible',
+                   *OPTIONAL_STATS, 'n_pairs', 'n_nonzero', 'n_zero', 'tied_absolute_ranks',
+                   'test_status', 'bootstrap_status', 'holm_family_n')
 
 
 def describe(x, y, rng):
     d = y - x
     n = len(d)
     nz = d[d != 0]
-    result = dict.fromkeys('mean_single mean_multi mean_delta median_delta std_delta q1 q3 '
-                           'ci_mean_low ci_mean_high ci_median_low ci_median_high '
-                           'wilcoxon_w p_raw p_holm significant rank_biserial improved_pct '
-                           'worsened_pct tied_pct bowley_skew p_sign_raw'.split())
+    result = dict.fromkeys(OPTIONAL_STATS)
     result.update(n_pairs=n, n_nonzero=len(nz), n_zero=n-len(nz),
                   tied_absolute_ranks=len(nz)-len(np.unique(abs(nz))),
                   test_status='no_pairs', bootstrap_status='no_pairs')
@@ -69,18 +75,23 @@ def describe(x, y, rng):
 
 
 def compare(models, ids, single, multi, approved):
+    """Compara cada nível comum, reutilizando a candidata single apenas no legado."""
     summary, pairs, excluded = [], [], []
+    levels_by_model = getattr(single, 'levels_by_model', {})
     for analysis in ('main', 'approved_only'):
         for level in LEVELS:
             for metric, direction in DIRECTIONS.items():
                 family = []
                 for model in sorted(models):
+                    if level not in levels_by_model.get(model, LEVELS):
+                        continue
                     group = dict(analysis=analysis, model=model, level=level, metric=metric, direction=direction)
                     x, y = [], []
                     n_single = n_multi = n_eligible = 0
                     for ident in ids:
-                        a = single.get((model, ident, metric))
-                        b = multi.get((model, level, ident, metric))
+                        key = (model, level, ident, metric)
+                        a = single.get(key, single.get((model, ident, metric)))
+                        b = multi.get(key)
                         eligible = (model, level, ident) in approved
                         n_single += a is not None
                         n_multi += b is not None
@@ -126,8 +137,11 @@ METHOD = """# Single-Agent × SIMPLA — comparação pareada
 “melhoria” significa maior similaridade ao original, não necessariamente melhor qualidade.
 SARI usa as referências Natural e Strong conjuntamente.
 
-- `main`: inclui ramos tecnicamente válidos encerrados por limite de revisão.
-  `approved_only`: condicionada à aprovação do avaliador, sujeita a viés de seleção.
+- Baseline versionado: pareamento no mesmo nível, apenas em níveis comuns às
+  duas runs. Baseline legado: reutiliza a mesma candidata em cada nível de Multi.
+- `main`: inclui ramos completos encerrados por limite de revisão ou sem avaliação.
+  `approved_only`: condicionada à aprovação em Multi, sujeita a viés de seleção;
+  não inclui ramos Multi sem avaliação.
 - `n_single_valid` e `n_multi_valid`: cobertura válida por métrica antes do filtro;
   `n_multi_eligible`: após o filtro; `n_pairs`: interseção. Sem imputação de falhas.
 - Wilcoxon bilateral (`wilcox`, `auto`): H0 de simetria dos deltas em torno de zero.
@@ -155,10 +169,9 @@ def create_analysis(single_results, multi_runs, corpus, *, output_dir=None, plot
     now = datetime.now(timezone.utc)
     output = Path(output_dir or ROOT / 'output/analyses' / f'paired_{now:%Y%m%dT%H%M%S}_{uuid4().hex[:8]}')
     output.mkdir(parents=True, exist_ok=False)
-    for name, rows, fallback in [('paired_summary', summary, ()), ('paired_deltas', pairs, ('delta',)),
-                                 ('paired_excluded', excluded, ('reason',))]:
-        fields = list(rows[0]) if rows else ['analysis', 'model', 'level', 'metric', 'direction',
-                                            'document_id', 'single', 'multi', 'multi_approved', *fallback]
+    for name, rows, fields in [('paired_summary', summary, SUMMARY_COLUMNS),
+                               ('paired_deltas', pairs, (*PAIR_COLUMNS, 'delta')),
+                               ('paired_excluded', excluded, (*PAIR_COLUMNS, 'reason'))]:
         with (output / f'{name}.csv').open('w', encoding='utf-8', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
@@ -171,7 +184,7 @@ def create_analysis(single_results, multi_runs, corpus, *, output_dir=None, plot
                     bootstrap_resamples=RESAMPLES, bootstrap_method='percentile', models=models,
                     plots=plots, dependencies={k: version(k) for k in ('numpy','scipy','statsmodels','matplotlib')},
                     code_sha256={name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                                 for name in ('paired.py','paired_data.py','paired_plots.py')},
+                                 for name in ('paired.py', 'paired_data.py', 'paired_plots.py', 'workflow_metadata.py')},
                     artifacts=sorted(str(p.relative_to(output)) for p in output.rglob('*') if p.is_file()))
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding='utf-8')
     for warning in provenance.get('warnings', []):
@@ -181,7 +194,8 @@ def create_analysis(single_results, multi_runs, corpus, *, output_dir=None, plot
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--single-results', type=Path, nargs='+', required=True)
+    parser.add_argument('--single-results', type=Path, nargs='+', required=True,
+                        help='Pasta da run singleagent, arquivo results da run ou arquivo single legado.')
     parser.add_argument('--multi-run-dir', type=Path, nargs='+', required=True)
     parser.add_argument('--corpus', type=Path, default=ROOT / 'input/PorSimplesSent/corpus.jsonl')
     parser.add_argument('--output-dir', type=Path)

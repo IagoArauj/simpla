@@ -15,8 +15,9 @@ from tqdm import tqdm
 
 from metrics.analysis_data import load_analysis_data
 from metrics.execution_report import write_execution_report
+from metrics.workflow_metadata import LEVELS
 
-VERSIONS = ("original", "natural", "strong", "simple", "moderate", "aggressive")
+VERSIONS = ("original", "natural", "strong", *LEVELS)
 
 
 def generate_plots(values, output_dir):
@@ -117,11 +118,11 @@ def create_analysis(run_dirs: list[Path], *, output_dir: Path | None = None,
         "options": {"approved_only": approved_only, "plots": plots,
                             "execution_report": True, "execution_all_outcomes": True},
         "aggregation": "available finite observations; means per run/version/metric; paired deltas by document_id",
-        "statistical_policy": "Friedman on complete IDs, flesch/gunning_fox; Wilcoxon after p<0.05; Holm per run/metric; exploratory",
+        "statistical_policy": "Friedman on complete IDs across original and configured levels (>=3 versions), flesch/gunning_fox; Wilcoxon after p<0.05; Holm per run/metric; exploratory",
         "direction_hypotheses": DIRECTION,
         "dependencies": {name: importlib.metadata.version(name) for name in ("pandas", "numpy", "matplotlib", "scipy")},
         "analysis_code": {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                          for name in ("analyze.py", "analysis_data.py", "analysis_plots.py", "execution_report.py")},
+                          for name in ("analyze.py", "analysis_data.py", "analysis_plots.py", "execution_report.py", "workflow_metadata.py")},
     }
 
     def save_manifest():

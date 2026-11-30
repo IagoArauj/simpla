@@ -55,7 +55,7 @@ def create_execution_analysis(
         "dependencies": {"python": platform.python_version()},
         "analysis_code": {
             name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            for name in ("analyze_execution.py", "execution_report.py")
+            for name in ("analyze_execution.py", "execution_report.py", "workflow_metadata.py")
         },
     }
 

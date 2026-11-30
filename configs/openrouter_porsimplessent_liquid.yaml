@@ -11,6 +11,7 @@ execution:
   metadata_filename: metadata_per_text.csv
 
 workflow:
+  type: multiagent
   max_revisions: 3
   branches:
     - branch_id: simple
