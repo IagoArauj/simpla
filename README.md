@@ -1,4 +1,4 @@
-# Linguagem Simples Graph
+# SIMPLA: Sistema Inteligente Multiagente para Linguagem Acessível
 
 Workflow para analisar, simplificar e avaliar textos em português brasileiro. O SIMPLA gera as versões configuradas para cada documento e revisa automaticamente versões rejeitadas pelo avaliador, quando ativo. O baseline single-agent reutiliza o nó de simplificação do mesmo grafo.
 
