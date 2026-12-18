@@ -1,0 +1,9 @@
+{
+  "run_id": "cacb6283-a8b6-4a40-83a3-72e61bc07de8",
+  "documents": 154,
+  "corpus_size": 154,
+  "session_elapsed_time": 2569.2204,
+  "input_tokens": null,
+  "output_tokens": null,
+  "llm_calls": 414
+}

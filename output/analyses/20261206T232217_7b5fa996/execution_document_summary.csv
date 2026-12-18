@@ -1,0 +1,4 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+c6cc4a3b-016a-4225-a066-027ad514865e,qwen/qwen3-32b,completed,approval,128,154,0.8311688311688312
+c6cc4a3b-016a-4225-a066-027ad514865e,qwen/qwen3-32b,completed,revision_limit,19,154,0.12337662337662338
+c6cc4a3b-016a-4225-a066-027ad514865e,qwen/qwen3-32b,failed,invalid_response,7,154,0.045454545454545456

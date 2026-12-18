@@ -1,0 +1,5 @@
+run_id,run_name,document_id,branch_id,attempt_number,scope,execution_status,termination_reason,stage,category,classification,analyzer_propagated,event_count,message_evidence
+cacb6283-a8b6-4a40-83a3-72e61bc07de8,openai/gpt-oss-120b,40,aggressive,1,attempt,failed,invalid_response,evaluator,invalid_response,heuristic,0,1,1
+cacb6283-a8b6-4a40-83a3-72e61bc07de8,openai/gpt-oss-120b,40,aggressive,,branch_final,failed,invalid_response,evaluator,invalid_response,heuristic,0,0,1
+cacb6283-a8b6-4a40-83a3-72e61bc07de8,openai/gpt-oss-120b,107,aggressive,2,attempt,failed,invalid_response,evaluator,invalid_response,heuristic,0,1,1
+cacb6283-a8b6-4a40-83a3-72e61bc07de8,openai/gpt-oss-120b,107,aggressive,,branch_final,failed,invalid_response,evaluator,invalid_response,heuristic,0,0,1

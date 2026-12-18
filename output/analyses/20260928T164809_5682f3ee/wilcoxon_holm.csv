@@ -1,0 +1,13 @@
+run_id,run_name,metric,version_a,version_b,n_documents,statistic,p_value,p_value_holm,reject_holm,status
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,flesch,original,simple,150,3277.0,7.613667137266481e-06,1.5227334274532962e-05,True,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,flesch,original,moderate,150,2690.0,2.4453059024255112e-08,7.335917707276534e-08,True,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,flesch,original,aggressive,150,2577.0,7.07490137060846e-09,2.829960548243384e-08,True,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,flesch,simple,moderate,150,5132.0,0.31956847743464334,0.31956847743464334,False,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,flesch,simple,aggressive,150,1092.0,9.878374470024337e-18,4.9391872350121687e-17,True,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,flesch,moderate,aggressive,150,743.0,2.702276522619601e-20,1.6213659135717604e-19,True,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,gunning_fox,original,simple,150,4605.0,0.04724205331812281,0.06782867224815292,False,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,gunning_fox,original,moderate,150,3579.0,9.262337664603714e-05,0.0002778701299381114,True,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,gunning_fox,original,aggressive,150,2400.0,9.285499904644334e-10,3.7141999618577336e-09,True,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,gunning_fox,simple,moderate,150,4532.0,0.03391433612407646,0.06782867224815292,False,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,gunning_fox,simple,aggressive,150,1462.0,3.2439737366303e-15,1.62198686831515e-14,True,ok
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,gunning_fox,moderate,aggressive,150,897.0,3.8489992083703675e-19,2.3093995250222204e-18,True,ok

@@ -1,0 +1,4 @@
+run_id,run_name,scope,stage,category,classification,events,total_documents
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,attempt,evaluator,invalid_response,heuristic,4,154
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,attempt,simplifier,invalid_response,heuristic,1,154
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,document,analyzer,invalid_response,heuristic,1,154

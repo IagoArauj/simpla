@@ -1,0 +1,4 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,completed,no_evaluation,148,154,0.961038961038961
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,failed,invalid_response,4,154,0.025974025974025976
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,failed,technical_error,2,154,0.012987012987012988

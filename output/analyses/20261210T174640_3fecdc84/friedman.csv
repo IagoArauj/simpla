@@ -1,0 +1,3 @@
+run_id,run_name,metric,n_documents,n_versions,statistic,p_value,kendall_w,status
+cbf1abb5-458d-4aec-baf8-5568c8137e28,mistralai/mistral-nemo,flesch,154,2,,,,insufficient_versions
+cbf1abb5-458d-4aec-baf8-5568c8137e28,mistralai/mistral-nemo,gunning_fox,154,2,,,,insufficient_versions

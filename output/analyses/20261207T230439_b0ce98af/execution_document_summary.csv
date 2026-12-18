@@ -1,0 +1,4 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,completed,content_policy,1,154,0.006493506493506494
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,completed,no_evaluation,150,154,0.974025974025974
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,failed,invalid_response,3,154,0.01948051948051948

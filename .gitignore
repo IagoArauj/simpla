@@ -17,4 +17,5 @@ wheels/
 .env.*
 
 # Output
-output/
+# output/
+*.zip

@@ -1,0 +1,16 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,completed,approval,89,154,0.577922077922078
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,completed,revision_limit,22,154,0.14285714285714285
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,failed,invalid_response,7,154,0.045454545454545456
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,partial,invalid_response,36,154,0.23376623376623376
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,completed,approval,18,154,0.11688311688311688
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,failed,invalid_response,42,154,0.2727272727272727
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,failed,technical_error,21,154,0.13636363636363635
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,partial,invalid_response,71,154,0.461038961038961
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,partial,technical_error,2,154,0.012987012987012988
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,completed,approval,90,154,0.5844155844155844
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,completed,revision_limit,60,154,0.38961038961038963
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,partial,invalid_response,4,154,0.025974025974025976
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,completed,approval,15,154,0.09740259740259741
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,completed,revision_limit,130,154,0.8441558441558441
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,failed,invalid_response,9,154,0.05844155844155844

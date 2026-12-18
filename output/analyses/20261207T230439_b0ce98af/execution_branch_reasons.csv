@@ -1,0 +1,10 @@
+run_id,run_name,branch_id,termination_reason,n,observed,known_reasons,coverage
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,approval,0,154,154,1.0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,revision_limit,0,154,154,1.0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,no_evaluation,150,154,154,1.0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,budget,0,154,154,1.0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,technical_error,0,154,154,1.0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,invalid_response,3,154,154,1.0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,cancellation,0,154,154,1.0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,content_policy,1,154,154,1.0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,aggressive,unknown,0,154,154,1.0

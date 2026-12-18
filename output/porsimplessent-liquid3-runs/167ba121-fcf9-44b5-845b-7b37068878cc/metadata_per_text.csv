@@ -1,0 +1,2 @@
+run_id,document_id,content_hash,execution_status,termination_reason,elapsed_time,input_tokens,output_tokens,llm_calls,retry_wait_seconds,elapsed_without_backoff
+167ba121-fcf9-44b5-845b-7b37068878cc,1,b9f97b264eb36725fbfd56f6fc1e531e2ea999878194898cfff444a9968d2d6b,failed,invalid_response,27.5901,,,1,0.0000,27.5901

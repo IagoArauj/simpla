@@ -1,0 +1,11 @@
+run_id,run_name,scope,stage,category,classification,events,total_documents
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,attempt,evaluator,invalid_response,heuristic,40,154
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,attempt,simplifier,invalid_response,heuristic,2,154
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,document,analyzer,invalid_response,heuristic,7,154
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,attempt,evaluator,invalid_response,heuristic,176,154
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,attempt,evaluator,rate_limit,heuristic,5,154
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,attempt,simplifier,invalid_response,heuristic,2,154
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,document,analyzer,invalid_response,heuristic,17,154
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,document,analyzer,rate_limit,heuristic,20,154
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,attempt,evaluator,invalid_response,heuristic,4,154
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,document,analyzer,invalid_response,heuristic,9,154

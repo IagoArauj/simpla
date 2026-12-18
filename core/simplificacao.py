@@ -26,6 +26,7 @@ from .schemas import (
     TerminationReason,
     TokenUsage,
     WorkflowResult,
+    WorkflowType,
 )
 from .providers import (
     ConfigurationError,
@@ -36,6 +37,15 @@ from .providers import (
     ModelResponse,
 )
 from .workflow.state import WorkflowState
+
+
+SELF_REVISION_REQUEST = (
+    "Revise sua versão anterior comparando-a com o texto original. "
+    "Melhore a clareza para o mesmo público-alvo e a mesma intensidade. "
+    "Corrija perdas ou alterações de sentido sem adicionar informações. "
+    "Se não houver uma melhoria segura, repita a versão anterior. "
+    "Retorne apenas o texto simplificado, sem comentários sobre a revisão."
+)
 
 
 BRANCH_PREFIX = {
@@ -150,6 +160,7 @@ class LinguagemSimplesGraph:
         started_at = datetime.now(timezone.utc)
         analyzer_enabled = ModelRole.ANALYZER in validated_config.active_roles
         evaluator_enabled = ModelRole.EVALUATOR in validated_config.active_roles
+        self_revision = validated_config.type == WorkflowType.SINGLEAGENT_ITERATIVE
         active_clients: dict[ModelRole, ModelClient] = {}
         for role in validated_config.active_roles:
             client = clients.for_role(role)
@@ -262,7 +273,12 @@ class LinguagemSimplesGraph:
 
                 previous_feedback = state.get(feedback_key)
                 previous_text = state.get(text_key)
-                if previous_feedback is not None and previous_text is not None:
+                if self_revision and previous_text is not None:
+                    messages.extend([
+                        AIMessage(content=previous_text),
+                        HumanMessage(content=SELF_REVISION_REQUEST),
+                    ])
+                elif previous_feedback is not None and previous_text is not None:
                     messages.extend(
                         [
                             AIMessage(
@@ -325,7 +341,16 @@ class LinguagemSimplesGraph:
                     if evaluator_enabled
                     else ExecutionStatus.COMPLETED
                 )
-                reason = None if evaluator_enabled else TerminationReason.NO_EVALUATION
+                if evaluator_enabled:
+                    reason = None
+                elif self_revision:
+                    reason = (
+                        TerminationReason.REVISION_LIMIT
+                        if attempt_number >= validated_config.max_revisions
+                        else None
+                    )
+                else:
+                    reason = TerminationReason.NO_EVALUATION
                 attempt = AttemptResult(
                     branch_id=branch_id,
                     attempt_number=attempt_number,
@@ -483,7 +508,7 @@ class LinguagemSimplesGraph:
 
             return route
 
-        def make_feedback_router(
+        def make_revision_router(
             branch_id: BranchId,
         ) -> Callable[[WorkflowState], str]:
             prefix = BRANCH_PREFIX[branch_id]
@@ -539,11 +564,17 @@ class LinguagemSimplesGraph:
                 )
                 builder.add_conditional_edges(
                     evaluator_node,
-                    make_feedback_router(branch_id),
+                    make_revision_router(branch_id),
                     {
                         "revise": simplifier_node,
                         "finished": finished_node,
                     },
+                )
+            elif self_revision:
+                builder.add_conditional_edges(
+                    simplifier_node,
+                    make_revision_router(branch_id),
+                    {"revise": simplifier_node, "finished": finished_node},
                 )
             else:
                 builder.add_edge(simplifier_node, finished_node)
@@ -571,7 +602,11 @@ class LinguagemSimplesGraph:
                 "usage_unknown_calls": 0,
             }),
         )
-        state = cast(WorkflowState, workflow.invoke(initial_state))
+        invocation_config = (
+            {"recursion_limit": validated_config.max_revisions + 3}
+            if self_revision else None
+        )
+        state = cast(WorkflowState, workflow.invoke(initial_state, config=invocation_config))
         result = LinguagemSimplesGraph._build_result(
             state,
             validated_document,
@@ -635,7 +670,12 @@ class LinguagemSimplesGraph:
                     execution_status=execution_status,
                     quality_verdict=quality_verdict,
                     termination_reason=termination_reason,
-                    final_text=state.get(f"{prefix}_simplification"),
+                    final_text=(
+                        None
+                        if config.type == WorkflowType.SINGLEAGENT_ITERATIVE
+                        and execution_status != ExecutionStatus.COMPLETED
+                        else state.get(f"{prefix}_simplification")
+                    ),
                     attempts=[
                         AttemptResult.model_validate(attempt)
                         for attempt in state.get(

@@ -1,0 +1,2 @@
+run_id,run_name,branch_id,observed,expected,missing,completed,failed,partial,cancelled,unknown,quality_approved,quality_rejected,quality_not_evaluated,quality_unknown,revision_limit,own_errors,own_error_rate,propagated_errors,propagated_error_rate,attempt_failures,final_operational_errors
+cacb6283-a8b6-4a40-83a3-72e61bc07de8,openai/gpt-oss-120b,aggressive,154,154,0,152,2,0,0,0,149,3,2,0,3,2,0.012987012987012988,0,0.0,2,2

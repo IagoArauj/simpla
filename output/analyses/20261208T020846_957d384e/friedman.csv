@@ -1,0 +1,3 @@
+run_id,run_name,metric,n_documents,n_versions,statistic,p_value,kendall_w,status
+76fba84d-c06c-47f3-9688-6b978284b3bc,openai/gpt-oss-120b,flesch,154,2,,,,insufficient_versions
+76fba84d-c06c-47f3-9688-6b978284b3bc,openai/gpt-oss-120b,gunning_fox,154,2,,,,insufficient_versions

@@ -1,0 +1,3 @@
+run_id,run_name,metric,n_documents,n_versions,statistic,p_value,kendall_w,status
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,flesch,154,2,,,,insufficient_versions
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,gunning_fox,154,2,,,,insufficient_versions

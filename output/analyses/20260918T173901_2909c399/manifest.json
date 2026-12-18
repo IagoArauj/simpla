@@ -1,0 +1,139 @@
+{
+  "analysis_schema_version": "1.0",
+  "created_at": "2026-09-18T17:39:01.566119+00:00",
+  "status": "running",
+  "runs": [
+    {
+      "run_id": "73734703-0884-4d5f-9a9e-7f29e07ad877",
+      "run_name": "qwen/qwen3-32b",
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877",
+      "models": {
+        "schema_version": "1.0",
+        "analyzer": {
+          "schema_version": "1.0",
+          "name": "qwen/qwen3-32b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.1,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "supports_structured_output": false
+        },
+        "simplifier": {
+          "schema_version": "1.0",
+          "name": "qwen/qwen3-32b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "supports_structured_output": false
+        },
+        "evaluator": {
+          "schema_version": "1.0",
+          "name": "qwen/qwen3-32b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.0,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "supports_structured_output": false
+        }
+      }
+    }
+  ],
+  "corpus": {
+    "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+    "hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+  },
+  "source_files": [
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/manifest.json",
+      "sha256": "687252675ff3f6a3a5a40e4c4ca1af4d83b6b418559b3bd74152bf104bada39c"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+      "sha256": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/results.jsonl",
+      "sha256": "114ea37a19ee2a5a4e535c52bc3ae5f4ef04fbb938782d7aa6f59f32e2fd4e51"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/metrics.jsonl",
+      "sha256": "c9b3d59d3be18a56654482544b6c7d7e43a699c0ba8c63f4452cd4bb32befd53"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/human_bertscore.csv",
+      "sha256": "dd931261431120c651d1166929317b3c9b3c572c8f1e574b336467817ecbf77c"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/metrics.jsonl",
+      "sha256": "2ec8dbf48d6ccca36cb95ff488e9736a81108979df2b0d573c46dc0807e017d0"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/semantic_metrics.csv",
+      "sha256": "3188901d16636f63757f7561ca4a713245fb57b4dc109fe219b953ad8182aaa9"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/metadata_per_text.csv",
+      "sha256": "2101e367e566ef7b36e9802288208963ec100b8d40bd53c48456d038f510b0de"
+    }
+  ],
+  "warnings": [],
+  "scorer_config": {
+    "bert_score_version": "0.3.13",
+    "device": "cpu",
+    "idf": false,
+    "lang": "pt",
+    "metrics_version": "1.0",
+    "model": "xlm-roberta-base",
+    "num_layers": 9,
+    "rescale_with_baseline": false,
+    "torch_version": "2.2.2",
+    "transformers_version": "4.44.2"
+  },
+  "options": {
+    "approved_only": false,
+    "plots": true
+  },
+  "aggregation": "available finite observations; means per run/version/metric; paired deltas by document_id",
+  "statistical_policy": "Friedman on complete IDs, flesch/gunning_fox; Wilcoxon after p<0.05; Holm per run/metric; exploratory",
+  "direction_hypotheses": {
+    "simple_word_ratio": 1,
+    "flesch": 1,
+    "lsa_adj_mean": 1,
+    "lsa_givenness_mean": 1,
+    "hard_conjunctions_ratio": -1,
+    "long_sentence_ratio": -1,
+    "medium_long_sentence_ratio": -1,
+    "lsa_adj_std": -1,
+    "lsa_givenness_std": -1,
+    "cross_entropy": -1,
+    "dalechall_adapted": -1,
+    "gunning_fox": -1
+  },
+  "dependencies": {
+    "pandas": "3.0.5",
+    "numpy": "1.26.4",
+    "matplotlib": "3.11.2",
+    "scipy": "1.16.3"
+  },
+  "analysis_code": {
+    "analyze.py": "314d157423ca8999dae43dd753e25d1b840d085ab1bf8828256f3270e6b61aec",
+    "analysis_data.py": "693951220aa0194081a99aeefe3e9e3c1d8ae723bfa5d60e9bd148ae2c536f5e",
+    "analysis_plots.py": "b1e765e632fe80e87286fc88caa3fcc3cf542ff431fbe9742b3c05042c95ec96"
+  }
+}

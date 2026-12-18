@@ -1,0 +1,3 @@
+run_id,run_name,scope,stage,category,classification,events,total_documents
+9b9ecf95-f926-466d-8908-f16f1f709da7,liquid/lfm-2.5-2.6b:free,attempt,evaluator,invalid_response,heuristic,49,154
+9b9ecf95-f926-466d-8908-f16f1f709da7,liquid/lfm-2.5-2.6b:free,attempt,simplifier,invalid_response,heuristic,1,154

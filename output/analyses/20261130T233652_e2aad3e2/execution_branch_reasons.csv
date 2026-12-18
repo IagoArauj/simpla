@@ -1,0 +1,10 @@
+run_id,run_name,branch_id,termination_reason,n,observed,known_reasons,coverage
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,approval,0,154,154,1.0
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,revision_limit,0,154,154,1.0
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,no_evaluation,148,154,154,1.0
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,budget,0,154,154,1.0
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,technical_error,2,154,154,1.0
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,invalid_response,4,154,154,1.0
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,cancellation,0,154,154,1.0
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,content_policy,0,154,154,1.0
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,unknown,0,154,154,1.0

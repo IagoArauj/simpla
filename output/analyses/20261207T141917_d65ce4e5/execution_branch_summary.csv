@@ -1,0 +1,2 @@
+run_id,run_name,branch_id,observed,expected,missing,completed,failed,partial,cancelled,unknown,quality_approved,quality_rejected,quality_not_evaluated,quality_unknown,revision_limit,own_errors,own_error_rate,propagated_errors,propagated_error_rate,attempt_failures,final_operational_errors
+c6cc4a3b-016a-4225-a066-027ad514865e,qwen/qwen3-32b,aggressive,154,154,0,147,7,0,0,0,128,19,7,0,19,7,0.045454545454545456,0,0.0,7,7

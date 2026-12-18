@@ -1,0 +1,3 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,completed,approval,151,154,0.9805194805194806
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,completed,revision_limit,3,154,0.01948051948051948

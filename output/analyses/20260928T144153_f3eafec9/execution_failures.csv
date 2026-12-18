@@ -1,0 +1,15 @@
+run_id,run_name,document_id,branch_id,attempt_number,scope,execution_status,termination_reason,stage,category,classification,analyzer_propagated,event_count,message_evidence
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,31,simple,2,attempt,failed,invalid_response,evaluator,invalid_response,heuristic,0,1,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,31,simple,,branch_final,failed,invalid_response,evaluator,invalid_response,heuristic,0,0,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,37,aggressive,1,attempt,failed,invalid_response,evaluator,invalid_response,heuristic,0,1,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,37,aggressive,,branch_final,failed,invalid_response,evaluator,invalid_response,heuristic,0,0,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,42,aggressive,1,attempt,failed,invalid_response,evaluator,invalid_response,heuristic,0,1,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,42,aggressive,,branch_final,failed,invalid_response,evaluator,invalid_response,heuristic,0,0,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,54,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,54,simple,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,54,moderate,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,54,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,111,aggressive,2,attempt,failed,invalid_response,evaluator,invalid_response,heuristic,0,1,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,111,aggressive,,branch_final,failed,invalid_response,evaluator,invalid_response,heuristic,0,0,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,143,simple,1,attempt,failed,invalid_response,simplifier,invalid_response,heuristic,0,1,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,143,simple,,branch_final,failed,invalid_response,simplifier,invalid_response,heuristic,0,0,1

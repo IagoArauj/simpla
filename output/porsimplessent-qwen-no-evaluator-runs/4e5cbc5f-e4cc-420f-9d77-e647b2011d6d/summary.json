@@ -1,0 +1,9 @@
+{
+  "run_id": "4e5cbc5f-e4cc-420f-9d77-e647b2011d6d",
+  "documents": 154,
+  "corpus_size": 154,
+  "session_elapsed_time": 14946.1743,
+  "input_tokens": 645900,
+  "output_tokens": 494428,
+  "llm_calls": 308
+}

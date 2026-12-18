@@ -1,0 +1,3 @@
+run_id,run_name,scope,stage,category,classification,events,total_documents
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,attempt,simplifier,invalid_response,heuristic,4,154
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,attempt,simplifier,rate_limit,heuristic,2,154

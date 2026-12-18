@@ -1,0 +1,2 @@
+run_id,run_name,scope,stage,category,classification,events,total_documents
+0e156ddb-926e-47b0-aabe-f330b19e94b2,qwen/qwen3-32b,attempt,simplifier,invalid_response,heuristic,1,154

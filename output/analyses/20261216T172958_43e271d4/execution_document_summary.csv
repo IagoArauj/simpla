@@ -1,0 +1,7 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+893e6690-5a8f-49a1-a9eb-5b6c83309442,nvidia/nemotron-3-nano-30b-a3b [893e6690-5a8f-49a1-a9eb-5b6c83309442],completed,no_evaluation,154,154,1.0
+796be74a-fbd6-4daf-9e4f-a0ec8185da19,nvidia/nemotron-3-nano-30b-a3b [796be74a-fbd6-4daf-9e4f-a0ec8185da19],completed,revision_limit,154,154,1.0
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],completed,no_evaluation,149,154,0.9675324675324676
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],failed,invalid_response,5,154,0.032467532467532464
+de32df6b-3a3b-41a8-934f-944318f85842,nvidia/nemotron-3-nano-30b-a3b [de32df6b-3a3b-41a8-934f-944318f85842],completed,approval,88,154,0.5714285714285714
+de32df6b-3a3b-41a8-934f-944318f85842,nvidia/nemotron-3-nano-30b-a3b [de32df6b-3a3b-41a8-934f-944318f85842],completed,revision_limit,66,154,0.42857142857142855

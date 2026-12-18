@@ -1,0 +1,2 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+cbf1abb5-458d-4aec-baf8-5568c8137e28,mistralai/mistral-nemo,completed,no_evaluation,154,154,1.0

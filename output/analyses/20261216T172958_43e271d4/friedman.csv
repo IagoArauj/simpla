@@ -1,0 +1,9 @@
+run_id,run_name,metric,n_documents,n_versions,statistic,p_value,kendall_w,status
+796be74a-fbd6-4daf-9e4f-a0ec8185da19,nvidia/nemotron-3-nano-30b-a3b [796be74a-fbd6-4daf-9e4f-a0ec8185da19],flesch,154,2,,,,insufficient_versions
+796be74a-fbd6-4daf-9e4f-a0ec8185da19,nvidia/nemotron-3-nano-30b-a3b [796be74a-fbd6-4daf-9e4f-a0ec8185da19],gunning_fox,154,2,,,,insufficient_versions
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],flesch,149,2,,,,insufficient_versions
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],gunning_fox,149,2,,,,insufficient_versions
+893e6690-5a8f-49a1-a9eb-5b6c83309442,nvidia/nemotron-3-nano-30b-a3b [893e6690-5a8f-49a1-a9eb-5b6c83309442],flesch,154,2,,,,insufficient_versions
+893e6690-5a8f-49a1-a9eb-5b6c83309442,nvidia/nemotron-3-nano-30b-a3b [893e6690-5a8f-49a1-a9eb-5b6c83309442],gunning_fox,154,2,,,,insufficient_versions
+de32df6b-3a3b-41a8-934f-944318f85842,nvidia/nemotron-3-nano-30b-a3b [de32df6b-3a3b-41a8-934f-944318f85842],flesch,154,2,,,,insufficient_versions
+de32df6b-3a3b-41a8-934f-944318f85842,nvidia/nemotron-3-nano-30b-a3b [de32df6b-3a3b-41a8-934f-944318f85842],gunning_fox,154,2,,,,insufficient_versions

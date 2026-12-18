@@ -1,0 +1,7 @@
+run_id,run_name,document_id,branch_id,attempt_number,scope,execution_status,termination_reason,stage,category,classification,analyzer_propagated,event_count,message_evidence
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,70,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,70,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,92,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,92,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,122,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,122,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1

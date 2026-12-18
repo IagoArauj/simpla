@@ -1,0 +1,11 @@
+run_id,run_name,document_id,branch_id,attempt_number,scope,execution_status,termination_reason,stage,category,classification,analyzer_propagated,event_count,message_evidence
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],4,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],4,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],48,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],48,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],99,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],99,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],102,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],102,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],125,,,document,failed,invalid_response,analyzer,invalid_response,heuristic,1,1,1
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],125,aggressive,,branch_final,failed,invalid_response,analyzer,invalid_response,heuristic,1,0,1

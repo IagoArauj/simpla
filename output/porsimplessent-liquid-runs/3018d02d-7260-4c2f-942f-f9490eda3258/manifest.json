@@ -1,0 +1,146 @@
+{
+  "manifest_version": "1.0",
+  "run_id": "3018d02d-7260-4c2f-942f-f9490eda3258",
+  "created_at": "2026-09-26T20:26:10.828499+00:00",
+  "config_source": "/Users/iagoao/projects/linguagem-simples-graph/configs/openrouter_porsimplessent_liquid.yaml",
+  "effective_config": {
+    "schema_version": "1.0",
+    "corpus": {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+      "id_field": "production_id",
+      "text_field": "original_text"
+    },
+    "execution": {
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs",
+      "results_filename": "results.jsonl",
+      "metadata_filename": "metadata_per_text.csv"
+    },
+    "workflow": {
+      "max_revisions": 3,
+      "branches": [
+        {
+          "schema_version": "1.0",
+          "branch_id": "simple",
+          "target_audience": "Estudantes, acadêmicos e profissionais da área.",
+          "intensity": "light"
+        },
+        {
+          "schema_version": "1.0",
+          "branch_id": "moderate",
+          "target_audience": "Jornalistas e profissionais de comunicação.",
+          "intensity": "moderate"
+        },
+        {
+          "schema_version": "1.0",
+          "branch_id": "aggressive",
+          "target_audience": "Público geral",
+          "intensity": "strong"
+        }
+      ]
+    },
+    "prompts": {
+      "schema_version": "1.0",
+      "analyzer": "/Users/iagoao/projects/linguagem-simples-graph/prompts/analisador.txt",
+      "simplifier": "/Users/iagoao/projects/linguagem-simples-graph/prompts/simplificador.txt",
+      "evaluator": "/Users/iagoao/projects/linguagem-simples-graph/prompts/avaliador.txt"
+    },
+    "models": {
+      "schema_version": "1.0",
+      "analyzer": {
+        "schema_version": "1.0",
+        "name": "liquid/lfm-2.5-2.6b:free",
+        "provider": "openrouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "request_timeout_seconds": 60.0,
+        "technical_retries": 2,
+        "retry_backoff_seconds": 60.0,
+        "temperature": 0.1,
+        "max_tokens": 4096,
+        "top_p": null,
+        "reasoning_effort": null,
+        "supports_structured_output": true
+      },
+      "simplifier": {
+        "schema_version": "1.0",
+        "name": "liquid/lfm-2.5-2.6b:free",
+        "provider": "openrouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "request_timeout_seconds": 60.0,
+        "technical_retries": 2,
+        "retry_backoff_seconds": 60.0,
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "top_p": null,
+        "reasoning_effort": null,
+        "supports_structured_output": false
+      },
+      "evaluator": {
+        "schema_version": "1.0",
+        "name": "liquid/lfm-2.5-2.6b:free",
+        "provider": "openrouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "request_timeout_seconds": 60.0,
+        "technical_retries": 2,
+        "retry_backoff_seconds": 60.0,
+        "temperature": 0.0,
+        "max_tokens": 4096,
+        "top_p": null,
+        "reasoning_effort": null,
+        "supports_structured_output": true
+      }
+    }
+  },
+  "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a",
+  "prompt_hashes": {
+    "analyzer": "d4cdf130bf05530ce0100210a0beb0d27b5d483ad23f9d953f05019f2023f559",
+    "simplifier": "9ceb8fa701270d7c99dded2d3a12a85aa1f4ceb101a235be01a83c2fa7dbc0da",
+    "evaluator": "b560016e3f5728b3f768a487bde95d41440aa72c0ed104b9b38c51c88a3840b2"
+  },
+  "schema_versions": {
+    "config": "1.0",
+    "contracts": "1.0"
+  },
+  "compatibility_hash": "d9bf48858659eb27f72fc465c0b24998e22a4b6fcccdba51c0d4a873bd245237",
+  "git": {
+    "commit": "6395872bce306c89676f3936322889eb5ad2b955",
+    "dirty": true,
+    "changed_files": [
+      " M .DS_Store",
+      " M README.md",
+      " D configs/openrouter_porsimplessent.yaml",
+      " M core/providers/base.py",
+      " M core/providers/openai_compatible.py",
+      " M main.py",
+      " M pyproject.toml",
+      " M tests/test_providers.py",
+      " M uv.lock",
+      "?? configs/openrouter_porsimplessent_liquid.yaml",
+      "?? configs/openrouter_porsimplessent_qwen.yaml",
+      "?? core/timing.py",
+      "?? metrics/ANALYSIS.md",
+      "?? metrics/analysis_data.py",
+      "?? metrics/analysis_plots.py",
+      "?? metrics/analyze.py",
+      "?? tests/test_analysis_data.py",
+      "?? tests/test_analysis_plots.py",
+      "?? tests/test_analysis_report.py",
+      "?? tests/test_retry_metadata.py",
+      "?? tests/test_retry_timing.py"
+    ]
+  },
+  "dependencies": {
+    "python": "3.12.13",
+    "ipython": "9.15.0",
+    "langchain": "1.3.12",
+    "langchain-openai": "1.3.4",
+    "langchain-openrouter": "0.2.6",
+    "langgraph": "1.2.8",
+    "nltk": "3.10.0",
+    "pydantic": "2.12.5",
+    "PyYAML": "6.0.3",
+    "tqdm": "4.68.4"
+  }
+}

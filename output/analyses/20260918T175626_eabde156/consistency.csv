@@ -1,0 +1,431 @@
+run_id,run_name,version,metric,change,count,percentage
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,cross_entropy,mudanca_desfavoravel,97,66.89655172413794
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,cross_entropy,mudanca_favoravel,47,32.41379310344827
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,cross_entropy,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,dalechall_adapted,mudanca_desfavoravel,44,30.344827586206897
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,dalechall_adapted,mudanca_favoravel,100,68.96551724137932
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,dalechall_adapted,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,flesch,mudanca_desfavoravel,37,25.517241379310345
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,flesch,mudanca_favoravel,107,73.79310344827587
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,flesch,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,gunning_fox,mudanca_desfavoravel,25,17.24137931034483
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,gunning_fox,mudanca_favoravel,118,81.37931034482759
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,gunning_fox,sem_mudanca,2,1.3793103448275863
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,hard_conjunctions_ratio,mudanca_desfavoravel,62,42.758620689655174
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,hard_conjunctions_ratio,mudanca_favoravel,80,55.172413793103445
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,hard_conjunctions_ratio,sem_mudanca,3,2.0689655172413794
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,long_sentence_ratio,mudanca_desfavoravel,26,17.93103448275862
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,long_sentence_ratio,mudanca_favoravel,113,77.93103448275862
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,long_sentence_ratio,sem_mudanca,6,4.137931034482759
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_adj_mean,mudanca_desfavoravel,120,82.75862068965517
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_adj_mean,mudanca_favoravel,24,16.551724137931036
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_adj_mean,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_adj_std,mudanca_desfavoravel,85,58.620689655172406
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_adj_std,mudanca_favoravel,59,40.689655172413794
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_adj_std,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_givenness_mean,mudanca_desfavoravel,119,82.06896551724138
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_givenness_mean,mudanca_favoravel,25,17.24137931034483
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_givenness_mean,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_givenness_std,mudanca_desfavoravel,90,62.06896551724138
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_givenness_std,mudanca_favoravel,54,37.24137931034483
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,lsa_givenness_std,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,medium_long_sentence_ratio,mudanca_desfavoravel,83,57.24137931034483
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,medium_long_sentence_ratio,mudanca_favoravel,50,34.48275862068966
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,medium_long_sentence_ratio,sem_mudanca,12,8.275862068965518
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,simple_word_ratio,mudanca_desfavoravel,72,49.6551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,simple_word_ratio,mudanca_favoravel,70,48.275862068965516
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,aggressive,simple_word_ratio,sem_mudanca,3,2.0689655172413794
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,cross_entropy,mudanca_desfavoravel,96,66.20689655172414
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,cross_entropy,mudanca_favoravel,48,33.10344827586207
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,cross_entropy,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,dalechall_adapted,mudanca_desfavoravel,45,31.03448275862069
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,dalechall_adapted,mudanca_favoravel,99,68.27586206896552
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,dalechall_adapted,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,flesch,mudanca_desfavoravel,45,31.03448275862069
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,flesch,mudanca_favoravel,99,68.27586206896552
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,flesch,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,gunning_fox,mudanca_desfavoravel,34,23.448275862068964
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,gunning_fox,mudanca_favoravel,110,75.86206896551724
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,gunning_fox,sem_mudanca,1,0.6896551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,hard_conjunctions_ratio,mudanca_desfavoravel,74,51.03448275862069
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,hard_conjunctions_ratio,mudanca_favoravel,67,46.206896551724135
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,hard_conjunctions_ratio,sem_mudanca,4,2.7586206896551726
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,long_sentence_ratio,mudanca_desfavoravel,35,24.137931034482758
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,long_sentence_ratio,mudanca_favoravel,99,68.27586206896552
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,long_sentence_ratio,sem_mudanca,11,7.586206896551724
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,lsa_adj_mean,mudanca_desfavoravel,111,76.55172413793103
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,lsa_adj_mean,mudanca_favoravel,34,23.448275862068964
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,lsa_adj_std,mudanca_desfavoravel,74,51.03448275862069
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,lsa_adj_std,mudanca_favoravel,71,48.96551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,lsa_givenness_mean,mudanca_desfavoravel,116,80.0
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,lsa_givenness_mean,mudanca_favoravel,29,20.0
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,lsa_givenness_std,mudanca_desfavoravel,84,57.931034482758626
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,lsa_givenness_std,mudanca_favoravel,61,42.06896551724138
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,medium_long_sentence_ratio,mudanca_desfavoravel,76,52.41379310344828
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,medium_long_sentence_ratio,mudanca_favoravel,52,35.86206896551724
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,medium_long_sentence_ratio,sem_mudanca,17,11.724137931034482
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,simple_word_ratio,mudanca_desfavoravel,85,58.620689655172406
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,simple_word_ratio,mudanca_favoravel,58,40.0
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,moderate,simple_word_ratio,sem_mudanca,2,1.3793103448275863
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,cross_entropy,mudanca_desfavoravel,96,66.20689655172414
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,cross_entropy,mudanca_favoravel,47,32.41379310344827
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,cross_entropy,sem_mudanca,2,1.3793103448275863
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,dalechall_adapted,mudanca_desfavoravel,41,28.27586206896552
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,dalechall_adapted,mudanca_favoravel,101,69.6551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,dalechall_adapted,sem_mudanca,3,2.0689655172413794
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,flesch,mudanca_desfavoravel,53,36.55172413793103
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,flesch,mudanca_favoravel,89,61.37931034482759
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,flesch,sem_mudanca,3,2.0689655172413794
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,gunning_fox,mudanca_desfavoravel,41,28.27586206896552
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,gunning_fox,mudanca_favoravel,101,69.6551724137931
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,gunning_fox,sem_mudanca,3,2.0689655172413794
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,hard_conjunctions_ratio,mudanca_desfavoravel,58,40.0
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,hard_conjunctions_ratio,mudanca_favoravel,80,55.172413793103445
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,hard_conjunctions_ratio,sem_mudanca,7,4.827586206896552
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,long_sentence_ratio,mudanca_desfavoravel,30,20.689655172413794
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,long_sentence_ratio,mudanca_favoravel,92,63.44827586206897
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,long_sentence_ratio,sem_mudanca,23,15.862068965517242
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_adj_mean,mudanca_desfavoravel,112,77.24137931034483
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_adj_mean,mudanca_favoravel,31,21.379310344827587
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_adj_mean,sem_mudanca,2,1.3793103448275863
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_adj_std,mudanca_desfavoravel,75,51.724137931034484
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_adj_std,mudanca_favoravel,68,46.89655172413793
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_adj_std,sem_mudanca,2,1.3793103448275863
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_givenness_mean,mudanca_desfavoravel,117,80.6896551724138
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_givenness_mean,mudanca_favoravel,26,17.93103448275862
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_givenness_mean,sem_mudanca,2,1.3793103448275863
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_givenness_std,mudanca_desfavoravel,82,56.55172413793104
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_givenness_std,mudanca_favoravel,61,42.06896551724138
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,lsa_givenness_std,sem_mudanca,2,1.3793103448275863
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,medium_long_sentence_ratio,mudanca_desfavoravel,69,47.58620689655172
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,medium_long_sentence_ratio,mudanca_favoravel,45,31.03448275862069
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,medium_long_sentence_ratio,sem_mudanca,31,21.379310344827587
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,simple_word_ratio,mudanca_desfavoravel,73,50.3448275862069
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,simple_word_ratio,mudanca_favoravel,67,46.206896551724135
+1eb45cfe-bc14-4f39-a045-2694439e76f8,nvidia/nemotron-3-nano-30b-a3b,simple,simple_word_ratio,sem_mudanca,5,3.4482758620689653
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,cross_entropy,mudanca_desfavoravel,79,68.10344827586206
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,cross_entropy,mudanca_favoravel,37,31.896551724137932
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,dalechall_adapted,mudanca_desfavoravel,17,14.655172413793101
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,dalechall_adapted,mudanca_favoravel,99,85.34482758620689
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,flesch,mudanca_desfavoravel,21,18.103448275862068
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,flesch,mudanca_favoravel,95,81.89655172413794
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,gunning_fox,mudanca_desfavoravel,12,10.344827586206897
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,gunning_fox,mudanca_favoravel,104,89.65517241379311
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,hard_conjunctions_ratio,mudanca_desfavoravel,41,35.3448275862069
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,hard_conjunctions_ratio,mudanca_favoravel,73,62.93103448275862
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,hard_conjunctions_ratio,sem_mudanca,2,1.7241379310344827
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,long_sentence_ratio,mudanca_desfavoravel,16,13.793103448275861
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,long_sentence_ratio,mudanca_favoravel,96,82.75862068965517
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,long_sentence_ratio,sem_mudanca,4,3.4482758620689653
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_adj_mean,mudanca_desfavoravel,91,78.44827586206897
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_adj_mean,mudanca_favoravel,25,21.551724137931032
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_adj_std,mudanca_desfavoravel,59,50.86206896551724
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_adj_std,mudanca_favoravel,57,49.137931034482754
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_givenness_mean,mudanca_desfavoravel,93,80.17241379310344
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_givenness_mean,mudanca_favoravel,23,19.82758620689655
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_givenness_std,mudanca_desfavoravel,64,55.172413793103445
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_givenness_std,mudanca_favoravel,51,43.96551724137931
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,lsa_givenness_std,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,medium_long_sentence_ratio,mudanca_desfavoravel,69,59.48275862068966
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,medium_long_sentence_ratio,mudanca_favoravel,36,31.03448275862069
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,medium_long_sentence_ratio,sem_mudanca,11,9.482758620689655
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,simple_word_ratio,mudanca_desfavoravel,44,37.93103448275862
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,aggressive,simple_word_ratio,mudanca_favoravel,72,62.06896551724138
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,cross_entropy,mudanca_desfavoravel,80,68.37606837606837
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,cross_entropy,mudanca_favoravel,37,31.62393162393162
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,dalechall_adapted,mudanca_desfavoravel,26,22.22222222222222
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,dalechall_adapted,mudanca_favoravel,91,77.77777777777779
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,flesch,mudanca_desfavoravel,40,34.18803418803419
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,flesch,mudanca_favoravel,77,65.8119658119658
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,gunning_fox,mudanca_desfavoravel,23,19.65811965811966
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,gunning_fox,mudanca_favoravel,94,80.34188034188034
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,hard_conjunctions_ratio,mudanca_desfavoravel,38,32.47863247863248
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,hard_conjunctions_ratio,mudanca_favoravel,78,66.66666666666666
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,hard_conjunctions_ratio,sem_mudanca,1,0.8547008547008548
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,long_sentence_ratio,mudanca_desfavoravel,14,11.965811965811966
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,long_sentence_ratio,mudanca_favoravel,98,83.76068376068376
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,long_sentence_ratio,sem_mudanca,5,4.273504273504273
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,lsa_adj_mean,mudanca_desfavoravel,96,82.05128205128204
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,lsa_adj_mean,mudanca_favoravel,21,17.94871794871795
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,lsa_adj_std,mudanca_desfavoravel,68,58.119658119658126
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,lsa_adj_std,mudanca_favoravel,49,41.88034188034188
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,lsa_givenness_mean,mudanca_desfavoravel,105,89.74358974358975
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,lsa_givenness_mean,mudanca_favoravel,12,10.256410256410255
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,lsa_givenness_std,mudanca_desfavoravel,65,55.55555555555556
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,lsa_givenness_std,mudanca_favoravel,52,44.44444444444444
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,medium_long_sentence_ratio,mudanca_desfavoravel,77,65.8119658119658
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,medium_long_sentence_ratio,mudanca_favoravel,26,22.22222222222222
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,medium_long_sentence_ratio,sem_mudanca,14,11.965811965811966
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,simple_word_ratio,mudanca_desfavoravel,55,47.008547008547005
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,moderate,simple_word_ratio,mudanca_favoravel,62,52.991452991452995
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,cross_entropy,mudanca_desfavoravel,74,63.793103448275865
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,cross_entropy,mudanca_favoravel,41,35.3448275862069
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,cross_entropy,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,dalechall_adapted,mudanca_desfavoravel,26,22.413793103448278
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,dalechall_adapted,mudanca_favoravel,89,76.72413793103449
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,dalechall_adapted,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,flesch,mudanca_desfavoravel,46,39.6551724137931
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,flesch,mudanca_favoravel,69,59.48275862068966
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,flesch,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,gunning_fox,mudanca_desfavoravel,28,24.137931034482758
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,gunning_fox,mudanca_favoravel,87,75.0
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,gunning_fox,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,hard_conjunctions_ratio,mudanca_desfavoravel,45,38.793103448275865
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,hard_conjunctions_ratio,mudanca_favoravel,70,60.3448275862069
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,hard_conjunctions_ratio,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,long_sentence_ratio,mudanca_desfavoravel,18,15.517241379310345
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,long_sentence_ratio,mudanca_favoravel,89,76.72413793103449
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,long_sentence_ratio,sem_mudanca,9,7.758620689655173
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_adj_mean,mudanca_desfavoravel,91,78.44827586206897
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_adj_mean,mudanca_favoravel,24,20.689655172413794
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_adj_mean,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_adj_std,mudanca_desfavoravel,54,46.55172413793103
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_adj_std,mudanca_favoravel,60,51.724137931034484
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_adj_std,sem_mudanca,2,1.7241379310344827
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_givenness_mean,mudanca_desfavoravel,97,83.62068965517241
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_givenness_mean,mudanca_favoravel,18,15.517241379310345
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_givenness_mean,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_givenness_std,mudanca_desfavoravel,61,52.58620689655172
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_givenness_std,mudanca_favoravel,54,46.55172413793103
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,lsa_givenness_std,sem_mudanca,1,0.8620689655172413
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,medium_long_sentence_ratio,mudanca_desfavoravel,65,56.03448275862068
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,medium_long_sentence_ratio,mudanca_favoravel,32,27.586206896551722
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,medium_long_sentence_ratio,sem_mudanca,19,16.379310344827587
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,simple_word_ratio,mudanca_desfavoravel,55,47.41379310344828
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,simple_word_ratio,mudanca_favoravel,60,51.724137931034484
+6eea9265-437d-4e9c-bc16-dcd0a94cbcb8,liquid/lfm-2.5-2.6b:free,simple,simple_word_ratio,sem_mudanca,1,0.8620689655172413
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,cross_entropy,mudanca_desfavoravel,107,72.78911564625851
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,cross_entropy,mudanca_favoravel,40,27.2108843537415
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,dalechall_adapted,mudanca_desfavoravel,14,9.523809523809524
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,dalechall_adapted,mudanca_favoravel,133,90.47619047619048
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,flesch,mudanca_desfavoravel,20,13.60544217687075
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,flesch,mudanca_favoravel,127,86.39455782312925
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,gunning_fox,mudanca_desfavoravel,12,8.16326530612245
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,gunning_fox,mudanca_favoravel,135,91.83673469387756
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,hard_conjunctions_ratio,mudanca_desfavoravel,65,44.21768707482993
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,hard_conjunctions_ratio,mudanca_favoravel,80,54.421768707483
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,hard_conjunctions_ratio,sem_mudanca,2,1.3605442176870748
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,long_sentence_ratio,mudanca_desfavoravel,16,10.884353741496598
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,long_sentence_ratio,mudanca_favoravel,129,87.75510204081633
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,long_sentence_ratio,sem_mudanca,2,1.3605442176870748
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,lsa_adj_mean,mudanca_desfavoravel,112,76.19047619047619
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,lsa_adj_mean,mudanca_favoravel,35,23.809523809523807
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,lsa_adj_std,mudanca_desfavoravel,76,51.70068027210885
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,lsa_adj_std,mudanca_favoravel,71,48.29931972789115
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,lsa_givenness_mean,mudanca_desfavoravel,113,76.87074829931973
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,lsa_givenness_mean,mudanca_favoravel,34,23.12925170068027
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,lsa_givenness_std,mudanca_desfavoravel,86,58.50340136054422
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,lsa_givenness_std,mudanca_favoravel,61,41.49659863945578
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,medium_long_sentence_ratio,mudanca_desfavoravel,86,58.50340136054422
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,medium_long_sentence_ratio,mudanca_favoravel,47,31.97278911564626
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,medium_long_sentence_ratio,sem_mudanca,14,9.523809523809524
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,simple_word_ratio,mudanca_desfavoravel,50,34.01360544217687
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,aggressive,simple_word_ratio,mudanca_favoravel,97,65.98639455782312
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,cross_entropy,mudanca_desfavoravel,94,63.94557823129252
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,cross_entropy,mudanca_favoravel,53,36.054421768707485
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,dalechall_adapted,mudanca_desfavoravel,42,28.57142857142857
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,dalechall_adapted,mudanca_favoravel,105,71.42857142857143
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,flesch,mudanca_desfavoravel,67,45.57823129251701
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,flesch,mudanca_favoravel,80,54.421768707483
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,gunning_fox,mudanca_desfavoravel,46,31.292517006802722
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,gunning_fox,mudanca_favoravel,101,68.70748299319727
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,hard_conjunctions_ratio,mudanca_desfavoravel,56,38.095238095238095
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,hard_conjunctions_ratio,mudanca_favoravel,89,60.544217687074834
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,hard_conjunctions_ratio,sem_mudanca,2,1.3605442176870748
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,long_sentence_ratio,mudanca_desfavoravel,33,22.448979591836736
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,long_sentence_ratio,mudanca_favoravel,110,74.82993197278913
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,long_sentence_ratio,sem_mudanca,4,2.7210884353741496
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_adj_mean,mudanca_desfavoravel,113,76.87074829931973
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_adj_mean,mudanca_favoravel,34,23.12925170068027
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_adj_std,mudanca_desfavoravel,83,56.4625850340136
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_adj_std,mudanca_favoravel,63,42.857142857142854
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_adj_std,sem_mudanca,1,0.6802721088435374
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_givenness_mean,mudanca_desfavoravel,118,80.27210884353741
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_givenness_mean,mudanca_favoravel,29,19.727891156462583
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_givenness_std,mudanca_desfavoravel,82,55.78231292517006
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,lsa_givenness_std,mudanca_favoravel,65,44.21768707482993
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,medium_long_sentence_ratio,mudanca_desfavoravel,84,57.14285714285714
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,medium_long_sentence_ratio,mudanca_favoravel,47,31.97278911564626
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,medium_long_sentence_ratio,sem_mudanca,16,10.884353741496598
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,simple_word_ratio,mudanca_desfavoravel,92,62.585034013605444
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,moderate,simple_word_ratio,mudanca_favoravel,55,37.41496598639456
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,cross_entropy,mudanca_desfavoravel,81,55.47945205479452
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,cross_entropy,mudanca_favoravel,65,44.52054794520548
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,dalechall_adapted,mudanca_desfavoravel,68,46.57534246575342
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,dalechall_adapted,mudanca_favoravel,78,53.42465753424658
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,flesch,mudanca_desfavoravel,100,68.4931506849315
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,flesch,mudanca_favoravel,46,31.506849315068493
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,gunning_fox,mudanca_desfavoravel,73,50.0
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,gunning_fox,mudanca_favoravel,73,50.0
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,hard_conjunctions_ratio,mudanca_desfavoravel,61,41.78082191780822
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,hard_conjunctions_ratio,mudanca_favoravel,83,56.849315068493155
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,hard_conjunctions_ratio,sem_mudanca,2,1.36986301369863
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,long_sentence_ratio,mudanca_desfavoravel,36,24.65753424657534
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,long_sentence_ratio,mudanca_favoravel,107,73.28767123287672
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,long_sentence_ratio,sem_mudanca,3,2.054794520547945
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,lsa_adj_mean,mudanca_desfavoravel,111,76.02739726027397
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,lsa_adj_mean,mudanca_favoravel,35,23.972602739726025
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,lsa_adj_std,mudanca_desfavoravel,78,53.42465753424658
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,lsa_adj_std,mudanca_favoravel,68,46.57534246575342
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,lsa_givenness_mean,mudanca_desfavoravel,118,80.82191780821918
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,lsa_givenness_mean,mudanca_favoravel,28,19.17808219178082
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,lsa_givenness_std,mudanca_desfavoravel,72,49.31506849315068
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,lsa_givenness_std,mudanca_favoravel,74,50.68493150684932
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,medium_long_sentence_ratio,mudanca_desfavoravel,76,52.054794520547944
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,medium_long_sentence_ratio,mudanca_favoravel,53,36.3013698630137
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,medium_long_sentence_ratio,sem_mudanca,17,11.643835616438356
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,simple_word_ratio,mudanca_desfavoravel,114,78.08219178082192
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,simple_word_ratio,mudanca_favoravel,31,21.232876712328768
+73734703-0884-4d5f-9a9e-7f29e07ad877,qwen/qwen3-32b,simple,simple_word_ratio,sem_mudanca,1,0.684931506849315
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,cross_entropy,mudanca_desfavoravel,36,23.376623376623375
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,cross_entropy,mudanca_favoravel,118,76.62337662337663
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,dalechall_adapted,mudanca_desfavoravel,32,20.77922077922078
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,dalechall_adapted,mudanca_favoravel,122,79.22077922077922
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,flesch,mudanca_desfavoravel,68,44.15584415584416
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,flesch,mudanca_favoravel,86,55.84415584415584
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,gunning_fox,mudanca_desfavoravel,57,37.01298701298701
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,gunning_fox,mudanca_favoravel,96,62.33766233766234
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,gunning_fox,sem_mudanca,1,0.6493506493506493
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,hard_conjunctions_ratio,mudanca_desfavoravel,98,63.63636363636363
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,hard_conjunctions_ratio,mudanca_favoravel,55,35.714285714285715
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,hard_conjunctions_ratio,sem_mudanca,1,0.6493506493506493
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,long_sentence_ratio,mudanca_desfavoravel,79,51.298701298701296
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,long_sentence_ratio,mudanca_favoravel,62,40.25974025974026
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,long_sentence_ratio,sem_mudanca,13,8.441558441558442
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,lsa_adj_mean,mudanca_desfavoravel,62,40.25974025974026
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,lsa_adj_mean,mudanca_favoravel,92,59.74025974025974
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,lsa_adj_std,mudanca_desfavoravel,56,36.36363636363637
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,lsa_adj_std,mudanca_favoravel,98,63.63636363636363
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,lsa_givenness_mean,mudanca_desfavoravel,68,44.15584415584416
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,lsa_givenness_mean,mudanca_favoravel,86,55.84415584415584
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,lsa_givenness_std,mudanca_desfavoravel,63,40.909090909090914
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,lsa_givenness_std,mudanca_favoravel,91,59.09090909090909
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,medium_long_sentence_ratio,mudanca_desfavoravel,69,44.8051948051948
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,medium_long_sentence_ratio,mudanca_favoravel,54,35.064935064935064
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,medium_long_sentence_ratio,sem_mudanca,31,20.12987012987013
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,simple_word_ratio,mudanca_desfavoravel,37,24.025974025974026
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,aggressive,simple_word_ratio,mudanca_favoravel,117,75.97402597402598
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,cross_entropy,mudanca_desfavoravel,45,29.22077922077922
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,cross_entropy,mudanca_favoravel,104,67.53246753246754
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,cross_entropy,sem_mudanca,5,3.2467532467532463
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,dalechall_adapted,mudanca_desfavoravel,56,36.36363636363637
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,dalechall_adapted,mudanca_favoravel,93,60.3896103896104
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,dalechall_adapted,sem_mudanca,5,3.2467532467532463
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,flesch,mudanca_desfavoravel,91,59.09090909090909
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,flesch,mudanca_favoravel,58,37.66233766233766
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,flesch,sem_mudanca,5,3.2467532467532463
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,gunning_fox,mudanca_desfavoravel,82,53.246753246753244
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,gunning_fox,mudanca_favoravel,67,43.506493506493506
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,gunning_fox,sem_mudanca,5,3.2467532467532463
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,hard_conjunctions_ratio,mudanca_desfavoravel,91,59.09090909090909
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,hard_conjunctions_ratio,mudanca_favoravel,57,37.01298701298701
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,hard_conjunctions_ratio,sem_mudanca,6,3.896103896103896
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,long_sentence_ratio,mudanca_desfavoravel,84,54.54545454545454
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,long_sentence_ratio,mudanca_favoravel,46,29.87012987012987
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,long_sentence_ratio,sem_mudanca,24,15.584415584415584
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_adj_mean,mudanca_desfavoravel,62,40.25974025974026
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_adj_mean,mudanca_favoravel,87,56.493506493506494
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_adj_mean,sem_mudanca,5,3.2467532467532463
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_adj_std,mudanca_desfavoravel,44,28.57142857142857
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_adj_std,mudanca_favoravel,105,68.18181818181817
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_adj_std,sem_mudanca,5,3.2467532467532463
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_givenness_mean,mudanca_desfavoravel,70,45.45454545454545
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_givenness_mean,mudanca_favoravel,79,51.298701298701296
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_givenness_mean,sem_mudanca,5,3.2467532467532463
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_givenness_std,mudanca_desfavoravel,52,33.76623376623377
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_givenness_std,mudanca_favoravel,97,62.98701298701299
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,lsa_givenness_std,sem_mudanca,5,3.2467532467532463
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,medium_long_sentence_ratio,mudanca_desfavoravel,64,41.55844155844156
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,medium_long_sentence_ratio,mudanca_favoravel,48,31.16883116883117
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,medium_long_sentence_ratio,sem_mudanca,42,27.27272727272727
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,simple_word_ratio,mudanca_desfavoravel,72,46.75324675324675
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,simple_word_ratio,mudanca_favoravel,76,49.35064935064935
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,moderate,simple_word_ratio,sem_mudanca,6,3.896103896103896
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,cross_entropy,mudanca_desfavoravel,40,25.97402597402597
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,cross_entropy,mudanca_favoravel,108,70.12987012987013
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,cross_entropy,sem_mudanca,6,3.896103896103896
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,dalechall_adapted,mudanca_desfavoravel,46,29.87012987012987
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,dalechall_adapted,mudanca_favoravel,100,64.93506493506493
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,dalechall_adapted,sem_mudanca,8,5.194805194805195
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,flesch,mudanca_desfavoravel,71,46.103896103896105
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,flesch,mudanca_favoravel,76,49.35064935064935
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,flesch,sem_mudanca,7,4.545454545454546
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,gunning_fox,mudanca_desfavoravel,75,48.701298701298704
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,gunning_fox,mudanca_favoravel,72,46.75324675324675
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,gunning_fox,sem_mudanca,7,4.545454545454546
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,hard_conjunctions_ratio,mudanca_desfavoravel,90,58.44155844155844
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,hard_conjunctions_ratio,mudanca_favoravel,54,35.064935064935064
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,hard_conjunctions_ratio,sem_mudanca,10,6.493506493506493
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,long_sentence_ratio,mudanca_desfavoravel,77,50.0
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,long_sentence_ratio,mudanca_favoravel,46,29.87012987012987
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,long_sentence_ratio,sem_mudanca,31,20.12987012987013
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_adj_mean,mudanca_desfavoravel,69,44.8051948051948
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_adj_mean,mudanca_favoravel,79,51.298701298701296
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_adj_mean,sem_mudanca,6,3.896103896103896
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_adj_std,mudanca_desfavoravel,57,37.01298701298701
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_adj_std,mudanca_favoravel,91,59.09090909090909
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_adj_std,sem_mudanca,6,3.896103896103896
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_givenness_mean,mudanca_desfavoravel,68,44.15584415584416
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_givenness_mean,mudanca_favoravel,80,51.94805194805194
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_givenness_mean,sem_mudanca,6,3.896103896103896
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_givenness_std,mudanca_desfavoravel,58,37.66233766233766
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_givenness_std,mudanca_favoravel,90,58.44155844155844
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,lsa_givenness_std,sem_mudanca,6,3.896103896103896
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,medium_long_sentence_ratio,mudanca_desfavoravel,64,41.55844155844156
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,medium_long_sentence_ratio,mudanca_favoravel,44,28.57142857142857
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,medium_long_sentence_ratio,sem_mudanca,46,29.87012987012987
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,simple_word_ratio,mudanca_desfavoravel,61,39.61038961038961
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,simple_word_ratio,mudanca_favoravel,85,55.1948051948052
+b77b3852-6f60-4be8-b34f-beb544e68167,mistralai/mistral-nemo,simple,simple_word_ratio,sem_mudanca,8,5.194805194805195
+corpus,Corpus humano,natural,cross_entropy,mudanca_desfavoravel,120,77.92207792207793
+corpus,Corpus humano,natural,cross_entropy,mudanca_favoravel,34,22.07792207792208
+corpus,Corpus humano,natural,dalechall_adapted,mudanca_favoravel,154,100.0
+corpus,Corpus humano,natural,flesch,mudanca_desfavoravel,4,2.5974025974025974
+corpus,Corpus humano,natural,flesch,mudanca_favoravel,150,97.40259740259741
+corpus,Corpus humano,natural,gunning_fox,mudanca_desfavoravel,4,2.5974025974025974
+corpus,Corpus humano,natural,gunning_fox,mudanca_favoravel,150,97.40259740259741
+corpus,Corpus humano,natural,hard_conjunctions_ratio,mudanca_desfavoravel,48,31.16883116883117
+corpus,Corpus humano,natural,hard_conjunctions_ratio,mudanca_favoravel,104,67.53246753246754
+corpus,Corpus humano,natural,hard_conjunctions_ratio,sem_mudanca,2,1.2987012987012987
+corpus,Corpus humano,natural,long_sentence_ratio,mudanca_desfavoravel,21,13.636363636363635
+corpus,Corpus humano,natural,long_sentence_ratio,mudanca_favoravel,107,69.48051948051948
+corpus,Corpus humano,natural,long_sentence_ratio,sem_mudanca,26,16.883116883116884
+corpus,Corpus humano,natural,lsa_adj_mean,mudanca_desfavoravel,116,75.32467532467533
+corpus,Corpus humano,natural,lsa_adj_mean,mudanca_favoravel,38,24.675324675324674
+corpus,Corpus humano,natural,lsa_adj_std,mudanca_desfavoravel,99,64.28571428571429
+corpus,Corpus humano,natural,lsa_adj_std,mudanca_favoravel,55,35.714285714285715
+corpus,Corpus humano,natural,lsa_givenness_mean,mudanca_desfavoravel,114,74.02597402597402
+corpus,Corpus humano,natural,lsa_givenness_mean,mudanca_favoravel,40,25.97402597402597
+corpus,Corpus humano,natural,lsa_givenness_std,mudanca_desfavoravel,105,68.18181818181817
+corpus,Corpus humano,natural,lsa_givenness_std,mudanca_favoravel,49,31.818181818181817
+corpus,Corpus humano,natural,medium_long_sentence_ratio,mudanca_desfavoravel,59,38.311688311688314
+corpus,Corpus humano,natural,medium_long_sentence_ratio,mudanca_favoravel,50,32.467532467532465
+corpus,Corpus humano,natural,medium_long_sentence_ratio,sem_mudanca,45,29.22077922077922
+corpus,Corpus humano,natural,simple_word_ratio,mudanca_desfavoravel,4,2.5974025974025974
+corpus,Corpus humano,natural,simple_word_ratio,mudanca_favoravel,150,97.40259740259741
+corpus,Corpus humano,strong,cross_entropy,mudanca_desfavoravel,137,88.96103896103897
+corpus,Corpus humano,strong,cross_entropy,mudanca_favoravel,17,11.03896103896104
+corpus,Corpus humano,strong,dalechall_adapted,mudanca_desfavoravel,1,0.6493506493506493
+corpus,Corpus humano,strong,dalechall_adapted,mudanca_favoravel,153,99.35064935064936
+corpus,Corpus humano,strong,flesch,mudanca_desfavoravel,3,1.948051948051948
+corpus,Corpus humano,strong,flesch,mudanca_favoravel,151,98.05194805194806
+corpus,Corpus humano,strong,gunning_fox,mudanca_favoravel,154,100.0
+corpus,Corpus humano,strong,hard_conjunctions_ratio,mudanca_desfavoravel,33,21.428571428571427
+corpus,Corpus humano,strong,hard_conjunctions_ratio,mudanca_favoravel,119,77.27272727272727
+corpus,Corpus humano,strong,hard_conjunctions_ratio,sem_mudanca,2,1.2987012987012987
+corpus,Corpus humano,strong,long_sentence_ratio,mudanca_desfavoravel,1,0.6493506493506493
+corpus,Corpus humano,strong,long_sentence_ratio,mudanca_favoravel,145,94.15584415584416
+corpus,Corpus humano,strong,long_sentence_ratio,sem_mudanca,8,5.194805194805195
+corpus,Corpus humano,strong,lsa_adj_mean,mudanca_desfavoravel,147,95.45454545454545
+corpus,Corpus humano,strong,lsa_adj_mean,mudanca_favoravel,7,4.545454545454546
+corpus,Corpus humano,strong,lsa_adj_std,mudanca_desfavoravel,103,66.88311688311688
+corpus,Corpus humano,strong,lsa_adj_std,mudanca_favoravel,51,33.116883116883116
+corpus,Corpus humano,strong,lsa_givenness_mean,mudanca_desfavoravel,150,97.40259740259741
+corpus,Corpus humano,strong,lsa_givenness_mean,mudanca_favoravel,4,2.5974025974025974
+corpus,Corpus humano,strong,lsa_givenness_std,mudanca_desfavoravel,102,66.23376623376623
+corpus,Corpus humano,strong,lsa_givenness_std,mudanca_favoravel,52,33.76623376623377
+corpus,Corpus humano,strong,medium_long_sentence_ratio,mudanca_desfavoravel,82,53.246753246753244
+corpus,Corpus humano,strong,medium_long_sentence_ratio,mudanca_favoravel,47,30.519480519480517
+corpus,Corpus humano,strong,medium_long_sentence_ratio,sem_mudanca,25,16.233766233766232
+corpus,Corpus humano,strong,simple_word_ratio,mudanca_desfavoravel,2,1.2987012987012987
+corpus,Corpus humano,strong,simple_word_ratio,mudanca_favoravel,152,98.7012987012987

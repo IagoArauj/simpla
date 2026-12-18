@@ -241,6 +241,21 @@ O comando exige `workflow.type: singleagent` e usa `configs/baseline_porsimpless
 
 Em `singleagent`, configure apenas `models.simplifier` e `prompts.simplifier: prompts/simplificador_single_agent.txt`. Cada ramo ativo recebe uma chamada lógica de geração com o texto original, o público-alvo e a intensidade; não há análise, feedback ou revisão. Retentativas técnicas do provider continuam possíveis. Uma saída válida é registrada como `completed`, `not_evaluated` e `no_evaluation`, não como aprovada.
 
+### Baseline iterativo: autorrevisão
+
+```sh
+uv run --env-file .env python -m experiments.run_iterative_baseline \
+  --config configs/baseline_iterative_porsimplessent_gptoss.yaml
+```
+
+O experimento usa `workflow.type: singleagent_iterative` e só instancia `models.simplifier`. A primeira chamada recebe o mesmo prompt e as mesmas entradas do baseline. Nas seguintes, o mesmo modelo recebe o original, a versão imediatamente anterior e uma instrução fixa de revisão: melhorar a clareza sem mudar o sentido, ou manter a versão anterior se não houver uma melhoria segura. O prompt de sistema não muda, não há treinamento e não há analisador nem avaliador. O orçamento é fixo mesmo se duas versões forem iguais: `max_revisions: 3` conta a geração inicial e duas revisões.
+
+Configs do PorSimplesSent no OpenRouter, todas no nível `aggressive`: [GPT-OSS-120B](configs/baseline_iterative_porsimplessent_gptoss.yaml), [Qwen3-32B](configs/baseline_iterative_porsimplessent_qwen.yaml), [Mistral NeMo](configs/baseline_iterative_porsimplessent_mistral_nemo.yaml) e [Nemotron 3 Nano](configs/baseline_iterative_porsimplessent_nemotron.yaml).
+
+Em `results.jsonl`, `branches[].attempts` guarda cada versão, em ordem, e `final_text` contém a última. Uma run bem-sucedida termina com `revision_limit` e `not_evaluated`, não com aprovação. Se uma revisão falhar, as versões anteriores ficam registradas, mas o ramo fica com status de falha; o último rascunho não conta como uma revisão concluída.
+
+Para medir o ganho dentro da mesma run, compare `attempts[0].simplified_text` e `final_text` nos ramos concluídos, pareando por `document_id` e `branch_id`. O `run_metrics.sh` mede a versão final. Para medir também um controle de uma única geração com as mesmas configurações de modelo, rode o mesmo YAML em outra run com `--max-revisions 1` e passe as duas pastas separadamente ao `run_metrics.sh`. Uma nova geração pode diferir da versão inicial da run iterativa devido à amostragem.
+
 ### Selecionar ramos e executar ablações
 
 Remova os ramos indesejados da lista `workflow.branches`, deixando pelo menos um. Por exemplo, para executar somente `aggressive` e sem avaliador, substitua o bloco `workflow` de um YAML do SIMPLA por:
@@ -256,7 +271,7 @@ workflow:
       intensity: strong
 ```
 
-Em `multiagent`, ambos os papéis são habilitados por padrão; YAMLs antigos sem `type` continuam usando esse modo. Configure `analyzer_enabled: false` para remover o analisador, inclusive sua etapa de triagem de conteúdo. Configure `evaluator_enabled: false` para remover a avaliação e as revisões; nesse caso `max_revisions` não afeta o fluxo. Os modelos e prompts desativados podem ser omitidos. Em `singleagent`, os dois papéis ficam necessariamente desativados.
+Em `multiagent`, ambos os papéis são habilitados por padrão; YAMLs antigos sem `type` continuam usando esse modo. Configure `analyzer_enabled: false` para remover o analisador, inclusive sua etapa de triagem de conteúdo. Configure `evaluator_enabled: false` para remover a avaliação e as revisões; nesse caso `max_revisions` não afeta o fluxo. Os modelos e prompts desativados podem ser omitidos. Em `singleagent` e `singleagent_iterative`, os dois papéis ficam necessariamente desativados.
 
 Somente os ramos configurados são executados e registrados. `metrics.analyze` lê a seleção do manifesto, e `metrics.paired` aceita a pasta do novo baseline em `--single-results` e compara os mesmos níveis das duas arquiteturas. Baseline e ablações sem avaliador não entram no recorte `--approved-only`. Mudanças de arquitetura, ramos ou papéis ativos exigem uma nova run, não `--resume` da configuração anterior.
 
@@ -511,3 +526,23 @@ Consulte os argumentos disponíveis:
 ```sh
 uv run compute_metrics.py --help
 ```
+
+#### Executar com Podman
+
+Se `docker` estiver sendo emulado pelo Podman, o `run_minimal.sh` do NILC-Metrix falha com `unknown flag: --link`. Use uma rede Podman com DNS habilitado no lugar de `--link`. Com o PostgreSQL do NILC-Metrix já provisionado e o banco restaurado, conecte o contêiner à rede (uma vez):
+
+```sh
+podman network create nilcmetrix
+podman network connect --alias pgs_cohmetrix nilcmetrix pgs_cohmetrix
+podman start pgs_cohmetrix
+```
+
+Se a rede ou a conexão já existirem, pule o comando correspondente. Para usar outra rede, defina `NILC_METRIX_PODMAN_NETWORK` ao executar o script. Se o PostgreSQL ainda não estiver configurado, siga a seção *Setup with Docker* do NILC-Metrix para provisionar e restaurar o banco, usando `podman` e a mesma rede. Se a imagem local `localhost/cohmetrix:noble` ainda não existir, construa-a com `podman build -t localhost/cohmetrix:noble ../nilcmetrix` depois de instalar os arquivos de ferramentas exigidos pelo NILC-Metrix.
+
+Na raiz do SIMPLA, rode:
+
+```sh
+bash run_metrics.sh --input output/runs/UUID_DA_EXECUCAO --podman
+```
+
+Esse modo roda o mesmo `run_min.py` do NILC-Metrix, sem `--link`, e interrompe o cálculo no primeiro erro. Não é preciso apagar `metrics.jsonl`: `--resume` preserva os itens já concluídos e tenta novamente os que ficaram com `status: error`.

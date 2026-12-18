@@ -1,0 +1,80 @@
+run_id,run_name,version,metric,change,count,percentage
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,cross_entropy,mudanca_desfavoravel,119,80.4054054054054
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,cross_entropy,mudanca_favoravel,29,19.594594594594593
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,dalechall_adapted,mudanca_desfavoravel,7,4.72972972972973
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,dalechall_adapted,mudanca_favoravel,141,95.27027027027027
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,flesch,mudanca_desfavoravel,10,6.756756756756757
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,flesch,mudanca_favoravel,138,93.24324324324324
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,gunning_fox,mudanca_desfavoravel,7,4.72972972972973
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,gunning_fox,mudanca_favoravel,141,95.27027027027027
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,hard_conjunctions_ratio,mudanca_desfavoravel,70,47.2972972972973
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,hard_conjunctions_ratio,mudanca_favoravel,77,52.02702702702703
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,hard_conjunctions_ratio,sem_mudanca,1,0.6756756756756757
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,long_sentence_ratio,mudanca_desfavoravel,23,15.54054054054054
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,long_sentence_ratio,mudanca_favoravel,123,83.1081081081081
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,long_sentence_ratio,sem_mudanca,2,1.3513513513513513
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,lsa_adj_mean,mudanca_desfavoravel,106,71.62162162162163
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,lsa_adj_mean,mudanca_favoravel,42,28.37837837837838
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,lsa_adj_std,mudanca_desfavoravel,84,56.75675675675676
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,lsa_adj_std,mudanca_favoravel,64,43.24324324324324
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,lsa_givenness_mean,mudanca_desfavoravel,110,74.32432432432432
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,lsa_givenness_mean,mudanca_favoravel,38,25.675675675675674
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,lsa_givenness_std,mudanca_desfavoravel,81,54.729729729729726
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,lsa_givenness_std,mudanca_favoravel,67,45.27027027027027
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,medium_long_sentence_ratio,mudanca_desfavoravel,76,51.35135135135135
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,medium_long_sentence_ratio,mudanca_favoravel,56,37.83783783783784
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,medium_long_sentence_ratio,sem_mudanca,16,10.81081081081081
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,simple_word_ratio,mudanca_desfavoravel,28,18.91891891891892
+058c6c54-547c-4307-b941-64c39f11e3da,liquid/lfm-3-1.7b:free,aggressive,simple_word_ratio,mudanca_favoravel,120,81.08108108108108
+corpus,Corpus humano,natural,cross_entropy,mudanca_desfavoravel,120,77.92207792207793
+corpus,Corpus humano,natural,cross_entropy,mudanca_favoravel,34,22.07792207792208
+corpus,Corpus humano,natural,dalechall_adapted,mudanca_favoravel,154,100.0
+corpus,Corpus humano,natural,flesch,mudanca_desfavoravel,4,2.5974025974025974
+corpus,Corpus humano,natural,flesch,mudanca_favoravel,150,97.40259740259741
+corpus,Corpus humano,natural,gunning_fox,mudanca_desfavoravel,4,2.5974025974025974
+corpus,Corpus humano,natural,gunning_fox,mudanca_favoravel,150,97.40259740259741
+corpus,Corpus humano,natural,hard_conjunctions_ratio,mudanca_desfavoravel,48,31.16883116883117
+corpus,Corpus humano,natural,hard_conjunctions_ratio,mudanca_favoravel,104,67.53246753246754
+corpus,Corpus humano,natural,hard_conjunctions_ratio,sem_mudanca,2,1.2987012987012987
+corpus,Corpus humano,natural,long_sentence_ratio,mudanca_desfavoravel,21,13.636363636363635
+corpus,Corpus humano,natural,long_sentence_ratio,mudanca_favoravel,107,69.48051948051948
+corpus,Corpus humano,natural,long_sentence_ratio,sem_mudanca,26,16.883116883116884
+corpus,Corpus humano,natural,lsa_adj_mean,mudanca_desfavoravel,116,75.32467532467533
+corpus,Corpus humano,natural,lsa_adj_mean,mudanca_favoravel,38,24.675324675324674
+corpus,Corpus humano,natural,lsa_adj_std,mudanca_desfavoravel,99,64.28571428571429
+corpus,Corpus humano,natural,lsa_adj_std,mudanca_favoravel,55,35.714285714285715
+corpus,Corpus humano,natural,lsa_givenness_mean,mudanca_desfavoravel,114,74.02597402597402
+corpus,Corpus humano,natural,lsa_givenness_mean,mudanca_favoravel,40,25.97402597402597
+corpus,Corpus humano,natural,lsa_givenness_std,mudanca_desfavoravel,105,68.18181818181817
+corpus,Corpus humano,natural,lsa_givenness_std,mudanca_favoravel,49,31.818181818181817
+corpus,Corpus humano,natural,medium_long_sentence_ratio,mudanca_desfavoravel,59,38.311688311688314
+corpus,Corpus humano,natural,medium_long_sentence_ratio,mudanca_favoravel,50,32.467532467532465
+corpus,Corpus humano,natural,medium_long_sentence_ratio,sem_mudanca,45,29.22077922077922
+corpus,Corpus humano,natural,simple_word_ratio,mudanca_desfavoravel,4,2.5974025974025974
+corpus,Corpus humano,natural,simple_word_ratio,mudanca_favoravel,150,97.40259740259741
+corpus,Corpus humano,strong,cross_entropy,mudanca_desfavoravel,137,88.96103896103897
+corpus,Corpus humano,strong,cross_entropy,mudanca_favoravel,17,11.03896103896104
+corpus,Corpus humano,strong,dalechall_adapted,mudanca_desfavoravel,1,0.6493506493506493
+corpus,Corpus humano,strong,dalechall_adapted,mudanca_favoravel,153,99.35064935064936
+corpus,Corpus humano,strong,flesch,mudanca_desfavoravel,3,1.948051948051948
+corpus,Corpus humano,strong,flesch,mudanca_favoravel,151,98.05194805194806
+corpus,Corpus humano,strong,gunning_fox,mudanca_favoravel,154,100.0
+corpus,Corpus humano,strong,hard_conjunctions_ratio,mudanca_desfavoravel,33,21.428571428571427
+corpus,Corpus humano,strong,hard_conjunctions_ratio,mudanca_favoravel,119,77.27272727272727
+corpus,Corpus humano,strong,hard_conjunctions_ratio,sem_mudanca,2,1.2987012987012987
+corpus,Corpus humano,strong,long_sentence_ratio,mudanca_desfavoravel,1,0.6493506493506493
+corpus,Corpus humano,strong,long_sentence_ratio,mudanca_favoravel,145,94.15584415584416
+corpus,Corpus humano,strong,long_sentence_ratio,sem_mudanca,8,5.194805194805195
+corpus,Corpus humano,strong,lsa_adj_mean,mudanca_desfavoravel,147,95.45454545454545
+corpus,Corpus humano,strong,lsa_adj_mean,mudanca_favoravel,7,4.545454545454546
+corpus,Corpus humano,strong,lsa_adj_std,mudanca_desfavoravel,103,66.88311688311688
+corpus,Corpus humano,strong,lsa_adj_std,mudanca_favoravel,51,33.116883116883116
+corpus,Corpus humano,strong,lsa_givenness_mean,mudanca_desfavoravel,150,97.40259740259741
+corpus,Corpus humano,strong,lsa_givenness_mean,mudanca_favoravel,4,2.5974025974025974
+corpus,Corpus humano,strong,lsa_givenness_std,mudanca_desfavoravel,102,66.23376623376623
+corpus,Corpus humano,strong,lsa_givenness_std,mudanca_favoravel,52,33.76623376623377
+corpus,Corpus humano,strong,medium_long_sentence_ratio,mudanca_desfavoravel,82,53.246753246753244
+corpus,Corpus humano,strong,medium_long_sentence_ratio,mudanca_favoravel,47,30.519480519480517
+corpus,Corpus humano,strong,medium_long_sentence_ratio,sem_mudanca,25,16.233766233766232
+corpus,Corpus humano,strong,simple_word_ratio,mudanca_desfavoravel,2,1.2987012987012987
+corpus,Corpus humano,strong,simple_word_ratio,mudanca_favoravel,152,98.7012987012987

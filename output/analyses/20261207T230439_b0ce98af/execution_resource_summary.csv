@@ -1,0 +1,8 @@
+run_id,run_name,resource,mean,n,total_documents,missing,coverage,known_sum,complete
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,llm_calls,1.9740259740259742,154,154,0,1.0,304.0,1
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,input_tokens,3979.8145695364237,151,154,3,0.9805194805194806,600952.0,0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,output_tokens,3615.7615894039736,151,154,3,0.9805194805194806,545980.0,0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,total_tokens,7595.576158940397,151,154,3,0.9805194805194806,1146932.0,0
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,elapsed_time,23.681114285714287,154,154,0,1.0,3646.8916,1
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,retry_wait_seconds,0.0,154,154,0,1.0,0.0,1
+ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce,openai/gpt-oss-120b,elapsed_without_backoff,23.681114285714287,154,154,0,1.0,3646.8916,1

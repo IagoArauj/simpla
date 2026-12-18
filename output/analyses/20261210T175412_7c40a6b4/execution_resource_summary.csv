@@ -1,0 +1,8 @@
+run_id,run_name,resource,mean,n,total_documents,missing,coverage,known_sum,complete
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,llm_calls,2.285714285714286,154,154,0,1.0,352.0,1
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,input_tokens,3917.2402597402597,154,154,0,1.0,603255.0,1
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,output_tokens,560.2402597402597,154,154,0,1.0,86277.0,1
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,total_tokens,4477.480519480519,154,154,0,1.0,689532.0,1
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,elapsed_time,13.312114935064935,154,154,0,1.0,2050.0657,1
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,retry_wait_seconds,0.0032480519480519478,154,154,0,1.0,0.5002,1
+3018aaf9-fdcb-405a-a1f3-d79f47720235,mistralai/mistral-nemo,elapsed_without_backoff,13.308867532467533,154,154,0,1.0,2049.5656,1

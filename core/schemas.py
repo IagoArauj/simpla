@@ -42,6 +42,7 @@ class BranchId(StrEnum):
 class WorkflowType(StrEnum):
     MULTIAGENT = "multiagent"
     SINGLEAGENT = "singleagent"
+    SINGLEAGENT_ITERATIVE = "singleagent_iterative"
 
 
 class ModelRole(StrEnum):
@@ -250,8 +251,8 @@ class RunConfig(ContractModel):
             raise ValueError("Cada ramo deve possuir um branch_id único.")
         if not branch_ids:
             raise ValueError("Configure pelo menos um ramo.")
-        if self.type == WorkflowType.SINGLEAGENT and (self.analyzer_enabled or self.evaluator_enabled):
-            raise ValueError("singleagent não permite analisador nem avaliador.")
+        if self.type != WorkflowType.MULTIAGENT and (self.analyzer_enabled or self.evaluator_enabled):
+            raise ValueError(f"{self.type.value} não permite analisador nem avaliador.")
         for role in self.active_roles:
             if self.models.for_role(role) is None:
                 raise ValueError(f"Informe models.{role.value} para o papel ativo.")

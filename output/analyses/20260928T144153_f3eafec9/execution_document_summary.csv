@@ -1,0 +1,6 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,completed,approval,137,154,0.8896103896103896
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,completed,content_policy,2,154,0.012987012987012988
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,completed,revision_limit,9,154,0.05844155844155844
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,failed,invalid_response,1,154,0.006493506493506494
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,partial,invalid_response,5,154,0.032467532467532464

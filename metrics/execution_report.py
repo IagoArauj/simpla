@@ -224,7 +224,10 @@ def write_execution_report(run_dirs: list[Path], output_dir: Path) -> dict:
         rid = run["run_id"]
         base = {"run_id": rid, "run_name": run["run_name"]}
         workflow = run["workflow"]
-        analyzer_possible = workflow.get("type") != "singleagent" and workflow.get("analyzer_enabled") is not False
+        analyzer_possible = (
+            workflow.get("type", "multiagent") == "multiagent"
+            and workflow.get("analyzer_enabled") is not False
+        )
         seen_docs = set()
         local_resources, local_docs, local_branches, local_failures = [], [], [], []
 

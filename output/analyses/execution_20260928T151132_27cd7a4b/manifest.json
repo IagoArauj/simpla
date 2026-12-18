@@ -1,0 +1,264 @@
+{
+  "analysis_schema_version": "1.0",
+  "analysis_type": "execution",
+  "created_at": "2026-09-28T15:11:32.281503+00:00",
+  "status": "completed",
+  "requested_run_directories": [
+    "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877",
+    "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/6eea9265-437d-4e9c-bc16-dcd0a94cbcb8",
+    "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167",
+    "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8"
+  ],
+  "parent_analysis": null,
+  "runs": [
+    {
+      "run_id": "73734703-0884-4d5f-9a9e-7f29e07ad877",
+      "run_name": "qwen/qwen3-32b",
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877",
+      "models": {
+        "schema_version": "1.0",
+        "analyzer": {
+          "schema_version": "1.0",
+          "name": "qwen/qwen3-32b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.1,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "supports_structured_output": false
+        },
+        "simplifier": {
+          "schema_version": "1.0",
+          "name": "qwen/qwen3-32b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "supports_structured_output": false
+        },
+        "evaluator": {
+          "schema_version": "1.0",
+          "name": "qwen/qwen3-32b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.0,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "supports_structured_output": false
+        }
+      },
+      "branches": [
+        "simple",
+        "moderate",
+        "aggressive"
+      ],
+      "max_revisions": 3,
+      "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+    },
+    {
+      "run_id": "b77b3852-6f60-4be8-b34f-beb544e68167",
+      "run_name": "mistralai/mistral-nemo",
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167",
+      "models": {
+        "schema_version": "1.0",
+        "analyzer": {
+          "schema_version": "1.0",
+          "name": "mistralai/mistral-nemo",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 120.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.0,
+          "max_tokens": 8192,
+          "top_p": 1.0,
+          "supports_structured_output": true
+        },
+        "simplifier": {
+          "schema_version": "1.0",
+          "name": "mistralai/mistral-nemo",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 120.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.2,
+          "max_tokens": 8192,
+          "top_p": 1.0,
+          "supports_structured_output": false
+        },
+        "evaluator": {
+          "schema_version": "1.0",
+          "name": "mistralai/mistral-nemo",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 120.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.0,
+          "max_tokens": 8192,
+          "top_p": 1.0,
+          "supports_structured_output": true
+        }
+      },
+      "branches": [
+        "simple",
+        "moderate",
+        "aggressive"
+      ],
+      "max_revisions": 3,
+      "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+    },
+    {
+      "run_id": "1eb45cfe-bc14-4f39-a045-2694439e76f8",
+      "run_name": "nvidia/nemotron-3-nano-30b-a3b",
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8",
+      "models": {
+        "schema_version": "1.0",
+        "analyzer": {
+          "schema_version": "1.0",
+          "name": "nvidia/nemotron-3-nano-30b-a3b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 180.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 1.0,
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "reasoning_effort": "none",
+          "supports_structured_output": true
+        },
+        "simplifier": {
+          "schema_version": "1.0",
+          "name": "nvidia/nemotron-3-nano-30b-a3b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 180.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 1.0,
+          "temperature": 0.1,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "reasoning_effort": "none",
+          "supports_structured_output": false
+        },
+        "evaluator": {
+          "schema_version": "1.0",
+          "name": "nvidia/nemotron-3-nano-30b-a3b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 180.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 1.0,
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "reasoning_effort": "none",
+          "supports_structured_output": true
+        }
+      },
+      "branches": [
+        "simple",
+        "moderate",
+        "aggressive"
+      ],
+      "max_revisions": 3,
+      "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/manifest.json",
+      "sha256": "687252675ff3f6a3a5a40e4c4ca1af4d83b6b418559b3bd74152bf104bada39c"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/results.jsonl",
+      "sha256": "114ea37a19ee2a5a4e535c52bc3ae5f4ef04fbb938782d7aa6f59f32e2fd4e51"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/metadata_per_text.csv",
+      "sha256": "2101e367e566ef7b36e9802288208963ec100b8d40bd53c48456d038f510b0de"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/6eea9265-437d-4e9c-bc16-dcd0a94cbcb8/manifest.json",
+      "sha256": "fe973fb40df4ce349861bb12b39c3c48fcaed36987174ef82231abb181c18910"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/6eea9265-437d-4e9c-bc16-dcd0a94cbcb8/results.jsonl",
+      "sha256": "85ae77ffee50a640c6b96034e2f1cddf3bfcd79b7f4acbca74fe034645f75050"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/6eea9265-437d-4e9c-bc16-dcd0a94cbcb8/metadata_per_text.csv",
+      "sha256": "23a85b80b8fa7f0c98186a9a0b5858e7a645fb6c58aca53d9b4783b034d0bc5f"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167/manifest.json",
+      "sha256": "ba9b8a5de420e22c1ed0d5ad77ff25cc51bcc0db76707aa5dd86cf19a225b470"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167/results.jsonl",
+      "sha256": "95acb3adc3aaada327175452256aa73f3e59db3a83eb3e2586b202e9a1c8f0fd"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167/metadata_per_text.csv",
+      "sha256": "e0700e6bd0bd8f1523600b817703930adc55394a01b080d4fd89dd37f3ae3ade"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8/manifest.json",
+      "sha256": "597edb3c32d202bd9611bc5d34699326453bd7c1962f5b7afddf867d024eee10"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8/results.jsonl",
+      "sha256": "ded6bcac28758491ed62078a62f21be9155ea930f5fe54236273be2a2504b431"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8/metadata_per_text.csv",
+      "sha256": "a4bad40460cc09a1faf5ce2ed7bfb7d0010eda0d37bbad169bdd53c622bd6167"
+    }
+  ],
+  "warnings": [],
+  "options": {
+    "all_execution_outcomes": true
+  },
+  "aggregation": "available finite nonnegative observations per document; branch outcomes and recorded failure events separately",
+  "dependencies": {
+    "python": "3.12.13"
+  },
+  "analysis_code": {
+    "analyze_execution.py": "97f325453dfe3425e70238d24b37504def39965af4b567e7640992e3aa74816a",
+    "execution_report.py": "941e75f25e089d020056cc17cc619909a29dfb802d836b0f6978197bae869405"
+  },
+  "finished_at": "2026-09-28T15:11:32.996441+00:00",
+  "artifacts": [
+    "execution_branch_reasons.csv",
+    "execution_branch_summary.csv",
+    "execution_branches.csv",
+    "execution_document_summary.csv",
+    "execution_documents.csv",
+    "execution_failure_summary.csv",
+    "execution_failures.csv",
+    "execution_report.md",
+    "execution_resource_summary.csv",
+    "execution_resources.csv"
+  ]
+}

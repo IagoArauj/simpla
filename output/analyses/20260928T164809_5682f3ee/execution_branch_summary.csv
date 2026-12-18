@@ -1,0 +1,4 @@
+run_id,run_name,branch_id,observed,expected,missing,completed,failed,partial,cancelled,unknown,quality_approved,quality_rejected,quality_not_evaluated,quality_unknown,revision_limit,own_errors,own_error_rate,propagated_errors,propagated_error_rate,attempt_failures,final_operational_errors
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,aggressive,154,154,0,150,4,0,0,0,143,5,6,0,5,3,0.01948051948051948,1,0.006493506493506494,3,4
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,moderate,154,154,0,153,1,0,0,0,148,3,3,0,3,0,0.0,1,0.006493506493506494,0,1
+1b4433d4-5f73-465e-8050-a42f84bc51e2,openai/gpt-oss-120b,simple,154,154,0,151,3,0,0,0,146,3,5,0,3,2,0.012987012987012988,1,0.006493506493506494,2,3

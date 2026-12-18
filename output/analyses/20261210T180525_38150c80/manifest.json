@@ -1,0 +1,309 @@
+{
+  "analysis_schema_version": "1.0",
+  "created_at": "2026-12-10T18:05:25.768954+00:00",
+  "status": "completed",
+  "runs": [
+    {
+      "run_id": "52ce9bfb-7fec-4aa5-961b-15be0486de08",
+      "run_name": "mistralai/mistral-nemo",
+      "directory": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08",
+      "models": {
+        "schema_version": "1.0",
+        "analyzer": {
+          "schema_version": "1.0",
+          "name": "mistralai/mistral-nemo",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 120.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.0,
+          "max_tokens": 8192,
+          "top_p": 1.0,
+          "reasoning_effort": null,
+          "supports_structured_output": true
+        },
+        "simplifier": {
+          "schema_version": "1.0",
+          "name": "mistralai/mistral-nemo",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 120.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.2,
+          "max_tokens": 8192,
+          "top_p": 1.0,
+          "reasoning_effort": null,
+          "supports_structured_output": false
+        },
+        "evaluator": null
+      },
+      "workflow": {
+        "type": "multiagent",
+        "analyzer_enabled": true,
+        "evaluator_enabled": false,
+        "max_revisions": 3,
+        "branches": [
+          {
+            "schema_version": "1.0",
+            "branch_id": "aggressive",
+            "target_audience": "Público geral",
+            "intensity": "strong"
+          }
+        ]
+      },
+      "branches": [
+        "aggressive"
+      ],
+      "plots_directory": "runs/001"
+    }
+  ],
+  "corpus": {
+    "path": "/var/home/iagoao/projects/simpla/input/PorSimplesSent/corpus.jsonl",
+    "hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+  },
+  "source_files": [
+    {
+      "path": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08/manifest.json",
+      "sha256": "095a463c4072f393055c18829bd3dcd405a5873966312937fb7d7f41ec0d9ea2"
+    },
+    {
+      "path": "/var/home/iagoao/projects/simpla/input/PorSimplesSent/corpus.jsonl",
+      "sha256": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+    },
+    {
+      "path": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08/results.jsonl",
+      "sha256": "abc0371cf228de14a5e135f595f301714dec0b0c7e507c8c8f961ccd56240cef"
+    },
+    {
+      "path": "/var/home/iagoao/projects/simpla/input/PorSimplesSent/metrics.jsonl",
+      "sha256": "c9b3d59d3be18a56654482544b6c7d7e43a699c0ba8c63f4452cd4bb32befd53"
+    },
+    {
+      "path": "/var/home/iagoao/projects/simpla/input/PorSimplesSent/human_bertscore.csv",
+      "sha256": "5be60692646d6bdaee4884c01990b27a32e094c9242a323d4743821a30190c6e"
+    },
+    {
+      "path": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08/metrics.jsonl",
+      "sha256": "f2f50f070346d1cfb9766a5804946d3f71f54308e1402d793e3e7f42bc4d3334"
+    },
+    {
+      "path": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08/semantic_metrics.csv",
+      "sha256": "100df4079acfb6dd3dc816af2d39f920516dad2151fd88b0ca2faafb2fc4b24d"
+    },
+    {
+      "path": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08/metadata_per_text.csv",
+      "sha256": "c14227c2c6c86e1f50cc44b39a3d674397aa386cfe5c376f470fbcadc1be2857"
+    }
+  ],
+  "warnings": [],
+  "scorer_config": {
+    "bert_score_version": "0.3.13",
+    "device": "cpu",
+    "idf": false,
+    "lang": "pt",
+    "metrics_version": "1.0",
+    "model": "xlm-roberta-base",
+    "num_layers": 9,
+    "rescale_with_baseline": false,
+    "torch_version": "2.14.0",
+    "transformers_version": "4.57.6"
+  },
+  "options": {
+    "approved_only": false,
+    "plots": true,
+    "execution_report": true,
+    "execution_all_outcomes": true
+  },
+  "aggregation": "available finite observations; means per run/version/metric; paired deltas by document_id",
+  "statistical_policy": "Friedman on complete IDs across original and configured levels (>=3 versions), flesch/gunning_fox; Wilcoxon after p<0.05; Holm per run/metric; exploratory",
+  "direction_hypotheses": {
+    "simple_word_ratio": 1,
+    "flesch": 1,
+    "lsa_adj_mean": 1,
+    "lsa_givenness_mean": 1,
+    "hard_conjunctions_ratio": -1,
+    "long_sentence_ratio": -1,
+    "medium_long_sentence_ratio": -1,
+    "lsa_adj_std": -1,
+    "lsa_givenness_std": -1,
+    "cross_entropy": -1,
+    "dalechall_adapted": -1,
+    "gunning_fox": -1
+  },
+  "dependencies": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "scipy": "1.17.1"
+  },
+  "analysis_code": {
+    "analyze.py": "58307110fc9492b107284cc842f3d817bdd4d11071308b67a0e80c9e209ef56a",
+    "analysis_data.py": "ae847a2f29cb3271a4f104533bfca65df0cc92367392b444bf957380193ee445",
+    "analysis_plots.py": "3157d759cf43af9f970732b71c42a85422019d034fbea320d8600c489dcaf4c7",
+    "execution_report.py": "fe7158c042daf978b715da23598455dff32b90d5d56a0c493c66f42bc55d6ae1",
+    "workflow_metadata.py": "6374445cd90e24350d0bc709acc68f2d633b3c4b2bbc900b996eea876fcfd3e5"
+  },
+  "execution_report": {
+    "runs": [
+      {
+        "run_id": "52ce9bfb-7fec-4aa5-961b-15be0486de08",
+        "run_name": "mistralai/mistral-nemo",
+        "directory": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08",
+        "models": {
+          "schema_version": "1.0",
+          "analyzer": {
+            "schema_version": "1.0",
+            "name": "mistralai/mistral-nemo",
+            "provider": "openrouter",
+            "base_url": "https://openrouter.ai/api/v1",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "request_timeout_seconds": 120.0,
+            "technical_retries": 2,
+            "retry_backoff_seconds": 0.5,
+            "temperature": 0.0,
+            "max_tokens": 8192,
+            "top_p": 1.0,
+            "reasoning_effort": null,
+            "supports_structured_output": true
+          },
+          "simplifier": {
+            "schema_version": "1.0",
+            "name": "mistralai/mistral-nemo",
+            "provider": "openrouter",
+            "base_url": "https://openrouter.ai/api/v1",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "request_timeout_seconds": 120.0,
+            "technical_retries": 2,
+            "retry_backoff_seconds": 0.5,
+            "temperature": 0.2,
+            "max_tokens": 8192,
+            "top_p": 1.0,
+            "reasoning_effort": null,
+            "supports_structured_output": false
+          },
+          "evaluator": null
+        },
+        "workflow": {
+          "type": "multiagent",
+          "analyzer_enabled": true,
+          "evaluator_enabled": false,
+          "max_revisions": 3,
+          "branches": [
+            {
+              "schema_version": "1.0",
+              "branch_id": "aggressive",
+              "target_audience": "Público geral",
+              "intensity": "strong"
+            }
+          ]
+        },
+        "branches": [
+          "aggressive"
+        ],
+        "max_revisions": 3,
+        "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+      }
+    ],
+    "source_files": [
+      {
+        "path": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08/manifest.json",
+        "sha256": "095a463c4072f393055c18829bd3dcd405a5873966312937fb7d7f41ec0d9ea2"
+      },
+      {
+        "path": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08/results.jsonl",
+        "sha256": "abc0371cf228de14a5e135f595f301714dec0b0c7e507c8c8f961ccd56240cef"
+      },
+      {
+        "path": "/var/home/iagoao/projects/simpla/output/porsimplessent-mistral-nemo-no-evaluator-runs/52ce9bfb-7fec-4aa5-961b-15be0486de08/metadata_per_text.csv",
+        "sha256": "c14227c2c6c86e1f50cc44b39a3d674397aa386cfe5c376f470fbcadc1be2857"
+      }
+    ],
+    "warnings": []
+  },
+  "finished_at": "2026-12-10T18:06:01.318125+00:00",
+  "artifacts": [
+    "combined/deltas_lengths_box_01.png",
+    "combined/deltas_nilc_box_01.png",
+    "combined/deltas_nilc_box_02.png",
+    "combined/deltas_nilc_box_03.png",
+    "combined/deltas_nilc_violin_01.png",
+    "combined/deltas_nilc_violin_02.png",
+    "combined/deltas_nilc_violin_03.png",
+    "combined/radar_nilc_iqr_001.png",
+    "combined/radar_nilc_iqr_002.png",
+    "combined/radar_nilc_iqr_003.png",
+    "combined/radar_nilc_iqr_004.png",
+    "combined/radar_nilc_median.png",
+    "combined/radar_semantic_other_iqr_001.png",
+    "combined/radar_semantic_other_iqr_002.png",
+    "combined/radar_semantic_other_iqr_003.png",
+    "combined/radar_semantic_other_median.png",
+    "combined/scatter_delta_flesch_vs_lsa_adj_mean.png",
+    "combined/scatter_delta_gunning_fox_vs_lsa_adj_mean.png",
+    "combined/trajectories_lengths_01.png",
+    "combined/trajectories_nilc_01.png",
+    "combined/values_lengths_box_01.png",
+    "combined/values_nilc_box_01.png",
+    "combined/values_nilc_box_02.png",
+    "combined/values_nilc_box_03.png",
+    "combined/values_nilc_violin_01.png",
+    "combined/values_nilc_violin_02.png",
+    "combined/values_nilc_violin_03.png",
+    "combined/values_semantic_other_box_01.png",
+    "combined/values_semantic_other_box_02.png",
+    "combined/values_semantic_other_violin_01.png",
+    "combined/values_semantic_other_violin_02.png",
+    "consistency.csv",
+    "deltas.csv",
+    "execution_branch_reasons.csv",
+    "execution_branch_summary.csv",
+    "execution_branches.csv",
+    "execution_document_summary.csv",
+    "execution_documents.csv",
+    "execution_failure_summary.csv",
+    "execution_failures.csv",
+    "execution_report.md",
+    "execution_resource_summary.csv",
+    "execution_resources.csv",
+    "friedman.csv",
+    "means.csv",
+    "means.md",
+    "runs/001/deltas_lengths_box_01.png",
+    "runs/001/deltas_nilc_box_01.png",
+    "runs/001/deltas_nilc_box_02.png",
+    "runs/001/deltas_nilc_box_03.png",
+    "runs/001/deltas_nilc_violin_01.png",
+    "runs/001/deltas_nilc_violin_02.png",
+    "runs/001/deltas_nilc_violin_03.png",
+    "runs/001/radar_nilc_iqr_001.png",
+    "runs/001/radar_nilc_iqr_002.png",
+    "runs/001/radar_nilc_iqr_003.png",
+    "runs/001/radar_nilc_iqr_004.png",
+    "runs/001/radar_nilc_median.png",
+    "runs/001/radar_semantic_other_iqr_001.png",
+    "runs/001/radar_semantic_other_iqr_002.png",
+    "runs/001/radar_semantic_other_iqr_003.png",
+    "runs/001/radar_semantic_other_median.png",
+    "runs/001/scatter_delta_flesch_vs_lsa_adj_mean.png",
+    "runs/001/scatter_delta_gunning_fox_vs_lsa_adj_mean.png",
+    "runs/001/trajectories_lengths_01.png",
+    "runs/001/trajectories_nilc_01.png",
+    "runs/001/values_lengths_box_01.png",
+    "runs/001/values_nilc_box_01.png",
+    "runs/001/values_nilc_box_02.png",
+    "runs/001/values_nilc_box_03.png",
+    "runs/001/values_nilc_violin_01.png",
+    "runs/001/values_nilc_violin_02.png",
+    "runs/001/values_nilc_violin_03.png",
+    "runs/001/values_semantic_other_box_01.png",
+    "runs/001/values_semantic_other_box_02.png",
+    "runs/001/values_semantic_other_violin_01.png",
+    "runs/001/values_semantic_other_violin_02.png",
+    "values.csv",
+    "wilcoxon_holm.csv"
+  ]
+}

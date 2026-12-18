@@ -1,0 +1,2 @@
+run_id,run_name,scope,stage,category,classification,events,total_documents
+cacb6283-a8b6-4a40-83a3-72e61bc07de8,openai/gpt-oss-120b,attempt,evaluator,invalid_response,heuristic,2,154

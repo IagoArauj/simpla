@@ -1,0 +1,10 @@
+run_id,run_name,branch_id,termination_reason,n,observed,known_reasons,coverage
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,approval,0,154,154,1.0
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,revision_limit,0,154,154,1.0
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,no_evaluation,154,154,154,1.0
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,budget,0,154,154,1.0
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,technical_error,0,154,154,1.0
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,invalid_response,0,154,154,1.0
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,cancellation,0,154,154,1.0
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,content_policy,0,154,154,1.0
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,aggressive,unknown,0,154,154,1.0

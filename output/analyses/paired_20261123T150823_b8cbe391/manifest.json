@@ -1,0 +1,246 @@
+{
+  "created_at": "2026-11-23T15:08:23.050945+00:00",
+  "provenance": {
+    "corpus": {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+      "sha256": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+    },
+    "single_results": {
+      "mistralai/mistral-nemo": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/mistralai_mistral-nemo_iib_20260924T152925531242Z_8739c2d6.jsonl",
+      "nvidia/nemotron-3-nano-30b-a3b": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/nvidia_nemotron-3-nano-30b-a3b_iib_20260924T161955231837Z_30c79b4e.jsonl",
+      "qwen/qwen3-32b": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/qwen_qwen3-32b_iib_20260924T001151731482Z_f0a17227.jsonl",
+      "openai/gpt-oss-120b": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/openai_gpt-oss-120b_iib_20260924T183527597272Z_33c2c772.jsonl",
+      "liquid/lfm-2.5-2.6b:free": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/liquid_lfm-2.5-2.6b_free_iib_20260924T172741322219Z_1929ce5a.jsonl"
+    },
+    "multi_runs": {
+      "qwen/qwen3-32b": {
+        "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877",
+        "run_id": "73734703-0884-4d5f-9a9e-7f29e07ad877"
+      },
+      "liquid/lfm-2.5-2.6b:free": {
+        "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7",
+        "run_id": "9b9ecf95-f926-466d-8908-f16f1f709da7"
+      },
+      "openai/gpt-oss-120b": {
+        "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/1b4433d4-5f73-465e-8050-a42f84bc51e2",
+        "run_id": "1b4433d4-5f73-465e-8050-a42f84bc51e2"
+      },
+      "mistralai/mistral-nemo": {
+        "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167",
+        "run_id": "b77b3852-6f60-4be8-b34f-beb544e68167"
+      },
+      "nvidia/nemotron-3-nano-30b-a3b": {
+        "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8",
+        "run_id": "1eb45cfe-bc14-4f39-a045-2694439e76f8"
+      }
+    },
+    "source_files": [
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+        "sha256": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/mistralai_mistral-nemo_iib_20260924T152925531242Z_8739c2d6.jsonl",
+        "sha256": "6a87407a87c6f39e547eb49ee1907eed0cf8921e1783250439fcc6fda974d6c5"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/mistralai_mistral-nemo_iib_20260924T152925531242Z_8739c2d6_metrics.jsonl",
+        "sha256": "ae3c0af6c9aafd2916d91b1b0c4c4c7be20c81789a26c764aa5e6612efe0e748"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/mistralai_mistral-nemo_iib_20260924T152925531242Z_8739c2d6_semantic_metrics.csv",
+        "sha256": "b1a8fa2eb2a56be9165c49f262af7b098a8a215eed0e4c7aa61301b5eef8fddd"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/nvidia_nemotron-3-nano-30b-a3b_iib_20260924T161955231837Z_30c79b4e.jsonl",
+        "sha256": "1f6776f15a5198e280ee1689d5ffd5b5fb41396ed6629505d7056704e528512f"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/nvidia_nemotron-3-nano-30b-a3b_iib_20260924T161955231837Z_30c79b4e_metrics.jsonl",
+        "sha256": "e57b5ff377122006a2e77805f301834c1c32864a8bcb868670b537e24cd51a43"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/nvidia_nemotron-3-nano-30b-a3b_iib_20260924T161955231837Z_30c79b4e_semantic_metrics.csv",
+        "sha256": "55051a48390b28803ee9eabe59e82912717f268d4cb5c08a11c4d66c07721ec8"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/qwen_qwen3-32b_iib_20260924T001151731482Z_f0a17227.jsonl",
+        "sha256": "370a2f6be8c109af9fbc682db60f46ee8a023bf41d9d4c64344200dde2983d25"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/qwen_qwen3-32b_iib_20260924T001151731482Z_f0a17227_metrics.jsonl",
+        "sha256": "33ba45324a6b5e8a645fe2095cb9debba4a291430213a5a2a595d6c667c95152"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/qwen_qwen3-32b_iib_20260924T001151731482Z_f0a17227_semantic_metrics.csv",
+        "sha256": "4ce2bdb46a21615230f73aa4f0fd40cdc2ad1043560e595ec30e2a17c2e35b2f"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/openai_gpt-oss-120b_iib_20260924T183527597272Z_33c2c772.jsonl",
+        "sha256": "2f6be14a98cb45899a7ccd629e99d9109849e0c02f1b6dbabd6ada7203fadc5b"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/openai_gpt-oss-120b_iib_20260924T183527597272Z_33c2c772_metrics.jsonl",
+        "sha256": "4060b723a45d2a03901ea2a3e044e66f8a7a9166529002c7d2a8751b2c060b9c"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/openai_gpt-oss-120b_iib_20260924T183527597272Z_33c2c772_semantic_metrics.csv",
+        "sha256": "7a78f9f6a7741812e58b6a87b57b51deba19d0f15d13ab9a96c41aaa17b0ed47"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/liquid_lfm-2.5-2.6b_free_iib_20260924T172741322219Z_1929ce5a.jsonl",
+        "sha256": "06ba38f77db852206ace9a7e04caaf51935b573525db3f8bf0a4aeebc5e36f95"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/liquid_lfm-2.5-2.6b_free_iib_20260924T172741322219Z_1929ce5a_metrics.jsonl",
+        "sha256": "1585a20d814f5158056aaf62674406d31b2f477da153bac9f57af95ca2f9aeed"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/single-agent/liquid_lfm-2.5-2.6b_free_iib_20260924T172741322219Z_1929ce5a_semantic_metrics.csv",
+        "sha256": "9e06ea200aefe313d2e7fe9b5ea2a8095f500cd010c78349d57ab31c8a05cb96"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/manifest.json",
+        "sha256": "687252675ff3f6a3a5a40e4c4ca1af4d83b6b418559b3bd74152bf104bada39c"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/results.jsonl",
+        "sha256": "114ea37a19ee2a5a4e535c52bc3ae5f4ef04fbb938782d7aa6f59f32e2fd4e51"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/metrics.jsonl",
+        "sha256": "2ec8dbf48d6ccca36cb95ff488e9736a81108979df2b0d573c46dc0807e017d0"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-runs/73734703-0884-4d5f-9a9e-7f29e07ad877/semantic_metrics.csv",
+        "sha256": "3188901d16636f63757f7561ca4a713245fb57b4dc109fe219b953ad8182aaa9"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/manifest.json",
+        "sha256": "974580faafd54466ab54c79d0166fda5e772789510af797b1ca5fce78eb8dc33"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/results.jsonl",
+        "sha256": "6ee47bad319af4912340693694674bdbeef739db85a21bdd89b123f15621de83"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/metrics.jsonl",
+        "sha256": "99b280e9e00736447568d75a077e5aa31545d3318ad1776e2e8bbb70a36991be"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/semantic_metrics.csv",
+        "sha256": "cac2e37b22cb62dfcdd125ab987f1f640e1f5117473f80580ebdfcc5bf8e4131"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/1b4433d4-5f73-465e-8050-a42f84bc51e2/manifest.json",
+        "sha256": "06db747cdc0434cac7368fe437b2360d02f021f7404348116a84593a6a3ee5cc"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/1b4433d4-5f73-465e-8050-a42f84bc51e2/results.jsonl",
+        "sha256": "202e65d74d575d2345226ad127f8b92de4549b0899a18c81263a5a3f4f091976"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/1b4433d4-5f73-465e-8050-a42f84bc51e2/metrics.jsonl",
+        "sha256": "3976e9aa49316374024368bd07d0bc1d9ad3943fc96f2a5381a2905456eb2258"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/1b4433d4-5f73-465e-8050-a42f84bc51e2/semantic_metrics.csv",
+        "sha256": "c2b14490b039cc5173004324173f24be25d469da4aaeeb7eaa52d4ef33f723ca"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167/manifest.json",
+        "sha256": "ba9b8a5de420e22c1ed0d5ad77ff25cc51bcc0db76707aa5dd86cf19a225b470"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167/results.jsonl",
+        "sha256": "95acb3adc3aaada327175452256aa73f3e59db3a83eb3e2586b202e9a1c8f0fd"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167/metrics.jsonl",
+        "sha256": "b0a9ae98dffe8d9977cccfe0d3359e0b1bf14400bc86da6a9e0bb52976a865b7"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-mistral-nemo-runs/b77b3852-6f60-4be8-b34f-beb544e68167/semantic_metrics.csv",
+        "sha256": "1638b5b17e27dca8bcda34a52a33738c73ad1255a9d8b3a42b1fc41e05c5f1e5"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8/manifest.json",
+        "sha256": "597edb3c32d202bd9611bc5d34699326453bd7c1962f5b7afddf867d024eee10"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8/results.jsonl",
+        "sha256": "ded6bcac28758491ed62078a62f21be9155ea930f5fe54236273be2a2504b431"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8/metrics.jsonl",
+        "sha256": "977612ce229aff0213f1716d877a06cbcf8b54a19370f034ca2b5ab98bf68704"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-nemotron-runs/1eb45cfe-bc14-4f39-a045-2694439e76f8/semantic_metrics.csv",
+        "sha256": "f82f3951edd4931dd35d0939f4b04a269296bb0ede84df35edcb1366fd65fa07"
+      }
+    ],
+    "scorer_config": {
+      "bert_score_version": "0.3.13",
+      "device": "cpu",
+      "idf": false,
+      "lang": "pt",
+      "metrics_version": "1.0",
+      "model": "xlm-roberta-base",
+      "num_layers": 9,
+      "rescale_with_baseline": false,
+      "torch_version": "2.2.2",
+      "transformers_version": "4.44.2"
+    },
+    "warnings": []
+  },
+  "bootstrap_seed": 2026,
+  "bootstrap_resamples": 10000,
+  "bootstrap_method": "percentile",
+  "models": [
+    "liquid/lfm-2.5-2.6b:free",
+    "mistralai/mistral-nemo",
+    "nvidia/nemotron-3-nano-30b-a3b",
+    "openai/gpt-oss-120b",
+    "qwen/qwen3-32b"
+  ],
+  "plots": true,
+  "dependencies": {
+    "numpy": "2.5.3",
+    "scipy": "1.17.1",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.11.2"
+  },
+  "code_sha256": {
+    "paired.py": "4cad50b33b12bb95185e85d79382e663fc8cc5af5edb4f6cdfc06f0ffed75da1",
+    "paired_data.py": "fcd1cecbfe16402103bf86a9063bcf902156782313421dab5d3c3772dddaa252",
+    "paired_plots.py": "d3263c4bd9d0b540c4f2ad1ee783c47718e9ff7f826e05459da263582626567d"
+  },
+  "artifacts": [
+    "paired_deltas.csv",
+    "paired_excluded.csv",
+    "paired_method.md",
+    "paired_summary.csv",
+    "paired_tests.tex",
+    "plots/boxplot_approved_only_bertscore_f1.png",
+    "plots/boxplot_approved_only_dalechall_adapted.png",
+    "plots/boxplot_approved_only_flesch.png",
+    "plots/boxplot_approved_only_gunning_fox.png",
+    "plots/boxplot_approved_only_long_sentence_ratio.png",
+    "plots/boxplot_approved_only_sari_multi_reference.png",
+    "plots/boxplot_approved_only_simple_word_ratio.png",
+    "plots/boxplot_main_bertscore_f1.png",
+    "plots/boxplot_main_dalechall_adapted.png",
+    "plots/boxplot_main_flesch.png",
+    "plots/boxplot_main_gunning_fox.png",
+    "plots/boxplot_main_long_sentence_ratio.png",
+    "plots/boxplot_main_sari_multi_reference.png",
+    "plots/boxplot_main_simple_word_ratio.png",
+    "plots/forest_approved_only_bertscore_f1.png",
+    "plots/forest_approved_only_flesch.png",
+    "plots/forest_approved_only_sari_multi_reference.png",
+    "plots/forest_main_bertscore_f1.png",
+    "plots/forest_main_flesch.png",
+    "plots/forest_main_sari_multi_reference.png"
+  ]
+}

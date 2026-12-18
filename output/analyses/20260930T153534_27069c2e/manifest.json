@@ -1,0 +1,225 @@
+{
+  "analysis_schema_version": "1.0",
+  "created_at": "2026-09-30T15:35:34.713068+00:00",
+  "status": "failed",
+  "runs": [
+    {
+      "run_id": "9b9ecf95-f926-466d-8908-f16f1f709da7",
+      "run_name": "liquid/lfm-2.5-2.6b:free",
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7",
+      "models": {
+        "schema_version": "1.0",
+        "analyzer": {
+          "schema_version": "1.0",
+          "name": "liquid/lfm-2.5-2.6b:free",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 60.0,
+          "temperature": 0.1,
+          "max_tokens": 8192,
+          "top_p": null,
+          "reasoning_effort": null,
+          "supports_structured_output": true
+        },
+        "simplifier": {
+          "schema_version": "1.0",
+          "name": "liquid/lfm-2.5-2.6b:free",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 60.0,
+          "temperature": 0.3,
+          "max_tokens": 8192,
+          "top_p": null,
+          "reasoning_effort": null,
+          "supports_structured_output": false
+        },
+        "evaluator": {
+          "schema_version": "1.0",
+          "name": "liquid/lfm-2.5-2.6b:free",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 60.0,
+          "temperature": 0.0,
+          "max_tokens": 8192,
+          "top_p": null,
+          "reasoning_effort": null,
+          "supports_structured_output": true
+        }
+      }
+    }
+  ],
+  "corpus": {
+    "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+    "hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+  },
+  "source_files": [
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/manifest.json",
+      "sha256": "974580faafd54466ab54c79d0166fda5e772789510af797b1ca5fce78eb8dc33"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+      "sha256": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/results.jsonl",
+      "sha256": "6ee47bad319af4912340693694674bdbeef739db85a21bdd89b123f15621de83"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/metrics.jsonl",
+      "sha256": "c9b3d59d3be18a56654482544b6c7d7e43a699c0ba8c63f4452cd4bb32befd53"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/human_bertscore.csv",
+      "sha256": "dd931261431120c651d1166929317b3c9b3c572c8f1e574b336467817ecbf77c"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/metrics.jsonl",
+      "sha256": "99b280e9e00736447568d75a077e5aa31545d3318ad1776e2e8bbb70a36991be"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/metadata_per_text.csv",
+      "sha256": "8f33f7823e99aef77d616441979ff9384219bd860dc235322a886748ebcbfb60"
+    }
+  ],
+  "warnings": [
+    "Fallback legado sem ID: /Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/metrics.jsonl, item_index=2 -> document_id=2 (ordem original).",
+    "Fallback legado sem ID: /Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/metrics.jsonl, item_index=3 -> document_id=3 (ordem original).",
+    "Fonte opcional ausente: /Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/semantic_metrics.csv"
+  ],
+  "scorer_config": {
+    "bert_score_version": "0.3.13",
+    "device": "cpu",
+    "idf": false,
+    "lang": "pt",
+    "metrics_version": "1.0",
+    "model": "xlm-roberta-base",
+    "num_layers": 9,
+    "rescale_with_baseline": false,
+    "torch_version": "2.2.2",
+    "transformers_version": "4.44.2"
+  },
+  "options": {
+    "approved_only": false,
+    "plots": true,
+    "execution_report": true,
+    "execution_all_outcomes": true
+  },
+  "aggregation": "available finite observations; means per run/version/metric; paired deltas by document_id",
+  "statistical_policy": "Friedman on complete IDs, flesch/gunning_fox; Wilcoxon after p<0.05; Holm per run/metric; exploratory",
+  "direction_hypotheses": {
+    "simple_word_ratio": 1,
+    "flesch": 1,
+    "lsa_adj_mean": 1,
+    "lsa_givenness_mean": 1,
+    "hard_conjunctions_ratio": -1,
+    "long_sentence_ratio": -1,
+    "medium_long_sentence_ratio": -1,
+    "lsa_adj_std": -1,
+    "lsa_givenness_std": -1,
+    "cross_entropy": -1,
+    "dalechall_adapted": -1,
+    "gunning_fox": -1
+  },
+  "dependencies": {
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "matplotlib": "3.11.2",
+    "scipy": "1.17.1"
+  },
+  "analysis_code": {
+    "analyze.py": "3f08a55a0aea0e3b55397965787619d3c361e67ee866d07828fe592cbcb39ae8",
+    "analysis_data.py": "e22269e18aa7bc07a4cbce1fd8a685dc73796d221d9b66da4f223d728b81e75c",
+    "analysis_plots.py": "fc76a01b611511c0feb0bd43ab3b1775474827f100ba7a965c86a3d7e12c0017",
+    "execution_report.py": "941e75f25e089d020056cc17cc619909a29dfb802d836b0f6978197bae869405"
+  },
+  "execution_report": {
+    "runs": [
+      {
+        "run_id": "9b9ecf95-f926-466d-8908-f16f1f709da7",
+        "run_name": "liquid/lfm-2.5-2.6b:free",
+        "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7",
+        "models": {
+          "schema_version": "1.0",
+          "analyzer": {
+            "schema_version": "1.0",
+            "name": "liquid/lfm-2.5-2.6b:free",
+            "provider": "openrouter",
+            "base_url": "https://openrouter.ai/api/v1",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "request_timeout_seconds": 60.0,
+            "technical_retries": 2,
+            "retry_backoff_seconds": 60.0,
+            "temperature": 0.1,
+            "max_tokens": 8192,
+            "top_p": null,
+            "reasoning_effort": null,
+            "supports_structured_output": true
+          },
+          "simplifier": {
+            "schema_version": "1.0",
+            "name": "liquid/lfm-2.5-2.6b:free",
+            "provider": "openrouter",
+            "base_url": "https://openrouter.ai/api/v1",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "request_timeout_seconds": 60.0,
+            "technical_retries": 2,
+            "retry_backoff_seconds": 60.0,
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "top_p": null,
+            "reasoning_effort": null,
+            "supports_structured_output": false
+          },
+          "evaluator": {
+            "schema_version": "1.0",
+            "name": "liquid/lfm-2.5-2.6b:free",
+            "provider": "openrouter",
+            "base_url": "https://openrouter.ai/api/v1",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "request_timeout_seconds": 60.0,
+            "technical_retries": 2,
+            "retry_backoff_seconds": 60.0,
+            "temperature": 0.0,
+            "max_tokens": 8192,
+            "top_p": null,
+            "reasoning_effort": null,
+            "supports_structured_output": true
+          }
+        },
+        "branches": [
+          "simple",
+          "moderate",
+          "aggressive"
+        ],
+        "max_revisions": 3,
+        "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+      }
+    ],
+    "source_files": [
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/manifest.json",
+        "sha256": "974580faafd54466ab54c79d0166fda5e772789510af797b1ca5fce78eb8dc33"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/results.jsonl",
+        "sha256": "6ee47bad319af4912340693694674bdbeef739db85a21bdd89b123f15621de83"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-liquid-runs/9b9ecf95-f926-466d-8908-f16f1f709da7/metadata_per_text.csv",
+        "sha256": "8f33f7823e99aef77d616441979ff9384219bd860dc235322a886748ebcbfb60"
+      }
+    ],
+    "warnings": []
+  },
+  "finished_at": "2026-09-30T15:35:48.971039+00:00"
+}

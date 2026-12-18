@@ -1,0 +1,4 @@
+run_id,run_name,execution_status,termination_reason,n,total_documents,fraction
+9b9ecf95-f926-466d-8908-f16f1f709da7,liquid/lfm-2.5-2.6b:free,completed,approval,68,154,0.44155844155844154
+9b9ecf95-f926-466d-8908-f16f1f709da7,liquid/lfm-2.5-2.6b:free,completed,revision_limit,37,154,0.24025974025974026
+9b9ecf95-f926-466d-8908-f16f1f709da7,liquid/lfm-2.5-2.6b:free,partial,invalid_response,49,154,0.3181818181818182

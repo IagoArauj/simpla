@@ -1,0 +1,3 @@
+run_id,run_name,document_id,branch_id,attempt_number,scope,execution_status,termination_reason,stage,category,classification,analyzer_propagated,event_count,message_evidence
+0e156ddb-926e-47b0-aabe-f330b19e94b2,qwen/qwen3-32b,44,aggressive,2,attempt,failed,invalid_response,simplifier,invalid_response,heuristic,0,1,1
+0e156ddb-926e-47b0-aabe-f330b19e94b2,qwen/qwen3-32b,44,aggressive,,branch_final,failed,invalid_response,simplifier,invalid_response,heuristic,0,0,1

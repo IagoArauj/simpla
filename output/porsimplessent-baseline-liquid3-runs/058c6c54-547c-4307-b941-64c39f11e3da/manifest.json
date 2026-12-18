@@ -1,0 +1,85 @@
+{
+  "manifest_version": "1.0",
+  "run_id": "058c6c54-547c-4307-b941-64c39f11e3da",
+  "created_at": "2026-11-30T19:05:51.184546+00:00",
+  "config_source": "/Users/iagoao/projects/linguagem-simples-graph/configs/baseline_porsimplessent_liquid.yaml",
+  "effective_config": {
+    "schema_version": "1.0",
+    "corpus": {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+      "id_field": "production_id",
+      "text_field": "original_text"
+    },
+    "execution": {
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-baseline-liquid3-runs",
+      "results_filename": "results.jsonl",
+      "metadata_filename": "metadata_per_text.csv"
+    },
+    "workflow": {
+      "type": "singleagent",
+      "analyzer_enabled": false,
+      "evaluator_enabled": false,
+      "max_revisions": 3,
+      "branches": [
+        {
+          "schema_version": "1.0",
+          "branch_id": "aggressive",
+          "target_audience": "Público geral",
+          "intensity": "strong"
+        }
+      ]
+    },
+    "prompts": {
+      "schema_version": "1.0",
+      "analyzer": null,
+      "simplifier": "/Users/iagoao/projects/linguagem-simples-graph/prompts/simplificador_single_agent.txt",
+      "evaluator": null
+    },
+    "models": {
+      "schema_version": "1.0",
+      "analyzer": null,
+      "simplifier": {
+        "schema_version": "1.0",
+        "name": "liquid/lfm-3-1.7b:free",
+        "provider": "openrouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "request_timeout_seconds": 60.0,
+        "technical_retries": 2,
+        "retry_backoff_seconds": 60.0,
+        "temperature": 0.1,
+        "max_tokens": 8192,
+        "top_p": null,
+        "reasoning_effort": null,
+        "supports_structured_output": false
+      },
+      "evaluator": null
+    }
+  },
+  "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a",
+  "prompt_hashes": {
+    "simplifier": "d40734f69607a485acdfd0e3296cad95f79a4d2d141d77306f4ba87d964065d6"
+  },
+  "schema_versions": {
+    "config": "1.0",
+    "contracts": "1.0"
+  },
+  "compatibility_hash": "2c150ef1eb55ec8f2e1859e46e5ca49016bcaceebac0ab9fc547f83117962d06",
+  "git": {
+    "commit": "55d47bf0e78b631cbd2e10690a4e8fd28ea27448",
+    "dirty": false,
+    "changed_files": []
+  },
+  "dependencies": {
+    "python": "3.12.13",
+    "ipython": "9.15.0",
+    "langchain": "1.3.12",
+    "langchain-openai": "1.3.4",
+    "langchain-openrouter": "0.2.6",
+    "langgraph": "1.2.8",
+    "nltk": "3.10.0",
+    "pydantic": "2.12.5",
+    "PyYAML": "6.0.3",
+    "tqdm": "4.68.4"
+  }
+}

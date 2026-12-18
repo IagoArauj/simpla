@@ -1,0 +1,5 @@
+run_id,run_name,branch_id,observed,expected,missing,completed,failed,partial,cancelled,unknown,quality_approved,quality_rejected,quality_not_evaluated,quality_unknown,revision_limit,own_errors,own_error_rate,propagated_errors,propagated_error_rate,attempt_failures,final_operational_errors
+893e6690-5a8f-49a1-a9eb-5b6c83309442,nvidia/nemotron-3-nano-30b-a3b [893e6690-5a8f-49a1-a9eb-5b6c83309442],aggressive,154,154,0,154,0,0,0,0,0,0,154,0,0,0,0.0,0,0.0,0,0
+796be74a-fbd6-4daf-9e4f-a0ec8185da19,nvidia/nemotron-3-nano-30b-a3b [796be74a-fbd6-4daf-9e4f-a0ec8185da19],aggressive,154,154,0,154,0,0,0,0,0,0,154,0,154,0,0.0,0,0.0,0,0
+855bd403-9275-4898-9876-fe3a89a34e61,nvidia/nemotron-3-nano-30b-a3b [855bd403-9275-4898-9876-fe3a89a34e61],aggressive,154,154,0,149,5,0,0,0,0,0,154,0,0,0,0.0,5,0.032467532467532464,0,5
+de32df6b-3a3b-41a8-934f-944318f85842,nvidia/nemotron-3-nano-30b-a3b [de32df6b-3a3b-41a8-934f-944318f85842],aggressive,154,154,0,154,0,0,0,0,88,66,0,0,66,0,0.0,0,0.0,0,0

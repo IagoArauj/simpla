@@ -1,0 +1,112 @@
+{
+  "manifest_version": "1.0",
+  "run_id": "ed72cae3-b8a6-4cd4-91bc-43e48a9d25ce",
+  "created_at": "2026-12-07T15:43:20.951488+00:00",
+  "config_source": "/Users/iagoao/projects/linguagem-simples-graph/configs/ablation_porsimplessent_gptoss_no_evaluator.yaml",
+  "effective_config": {
+    "schema_version": "1.0",
+    "corpus": {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+      "id_field": "production_id",
+      "text_field": "original_text"
+    },
+    "execution": {
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-gpt120-no-evaluator-runs",
+      "results_filename": "results.jsonl",
+      "metadata_filename": "metadata_per_text.csv"
+    },
+    "workflow": {
+      "type": "multiagent",
+      "analyzer_enabled": true,
+      "evaluator_enabled": false,
+      "max_revisions": 3,
+      "branches": [
+        {
+          "schema_version": "1.0",
+          "branch_id": "aggressive",
+          "target_audience": "Público geral",
+          "intensity": "strong"
+        }
+      ]
+    },
+    "prompts": {
+      "schema_version": "1.0",
+      "analyzer": "/Users/iagoao/projects/linguagem-simples-graph/prompts/analisador.txt",
+      "simplifier": "/Users/iagoao/projects/linguagem-simples-graph/prompts/simplificador.txt",
+      "evaluator": null
+    },
+    "models": {
+      "schema_version": "1.0",
+      "analyzer": {
+        "schema_version": "1.0",
+        "name": "openai/gpt-oss-120b",
+        "provider": "openrouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "request_timeout_seconds": 60.0,
+        "technical_retries": 2,
+        "retry_backoff_seconds": 60.0,
+        "temperature": 0.1,
+        "max_tokens": 4096,
+        "top_p": null,
+        "reasoning_effort": null,
+        "supports_structured_output": true
+      },
+      "simplifier": {
+        "schema_version": "1.0",
+        "name": "openai/gpt-oss-120b",
+        "provider": "openrouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "request_timeout_seconds": 60.0,
+        "technical_retries": 2,
+        "retry_backoff_seconds": 60.0,
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "top_p": null,
+        "reasoning_effort": null,
+        "supports_structured_output": false
+      },
+      "evaluator": null
+    }
+  },
+  "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a",
+  "prompt_hashes": {
+    "analyzer": "d4cdf130bf05530ce0100210a0beb0d27b5d483ad23f9d953f05019f2023f559",
+    "simplifier": "9ceb8fa701270d7c99dded2d3a12a85aa1f4ceb101a235be01a83c2fa7dbc0da"
+  },
+  "schema_versions": {
+    "config": "1.0",
+    "contracts": "1.0"
+  },
+  "compatibility_hash": "858c0fac25a986bea98bba6eb8ea38f11f97accb4cd038984fa8e6c920813ad7",
+  "git": {
+    "commit": "e4a76f542a9f79deeb7eec9ccffbe98505adba77",
+    "dirty": true,
+    "changed_files": [
+      "MM configs/openrouter_porsimplessent_liquid3.yaml",
+      " M input/PorSimplesSent/bertscore_cache.sqlite3",
+      "?? configs/ablation_porsimplessent_gptoss_no_analyzer.yaml",
+      "?? configs/ablation_porsimplessent_gptoss_no_evaluator.yaml",
+      "?? configs/ablation_porsimplessent_gptoss_simplifier_only.yaml",
+      "?? configs/ablation_porsimplessent_liquid3_no_analyzer.yaml",
+      "?? configs/ablation_porsimplessent_liquid3_no_evaluator.yaml",
+      "?? configs/ablation_porsimplessent_qwen_no_analyzer.yaml",
+      "?? configs/ablation_porsimplessent_qwen_no_evaluator.yaml",
+      "?? configs/baseline_porsimplessent_gptoss.yaml",
+      "?? run_metrics.sh"
+    ]
+  },
+  "dependencies": {
+    "python": "3.12.13",
+    "ipython": "9.15.0",
+    "langchain": "1.3.12",
+    "langchain-openai": "1.3.4",
+    "langchain-openrouter": "0.2.6",
+    "langgraph": "1.2.8",
+    "nltk": "3.10.0",
+    "pydantic": "2.12.5",
+    "PyYAML": "6.0.3",
+    "tqdm": "4.68.4"
+  }
+}

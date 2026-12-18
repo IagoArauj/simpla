@@ -1,0 +1,313 @@
+{
+  "analysis_schema_version": "1.0",
+  "created_at": "2026-12-06T23:22:17.306533+00:00",
+  "status": "completed",
+  "runs": [
+    {
+      "run_id": "c6cc4a3b-016a-4225-a066-027ad514865e",
+      "run_name": "qwen/qwen3-32b",
+      "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e",
+      "models": {
+        "schema_version": "1.0",
+        "analyzer": null,
+        "simplifier": {
+          "schema_version": "1.0",
+          "name": "qwen/qwen3-32b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "reasoning_effort": null,
+          "supports_structured_output": false
+        },
+        "evaluator": {
+          "schema_version": "1.0",
+          "name": "qwen/qwen3-32b",
+          "provider": "openrouter",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "request_timeout_seconds": 60.0,
+          "technical_retries": 2,
+          "retry_backoff_seconds": 0.5,
+          "temperature": 0.0,
+          "max_tokens": 4096,
+          "top_p": 1.0,
+          "reasoning_effort": null,
+          "supports_structured_output": true
+        }
+      },
+      "workflow": {
+        "type": "multiagent",
+        "analyzer_enabled": false,
+        "evaluator_enabled": true,
+        "max_revisions": 3,
+        "branches": [
+          {
+            "schema_version": "1.0",
+            "branch_id": "aggressive",
+            "target_audience": "Público geral",
+            "intensity": "strong"
+          }
+        ]
+      },
+      "branches": [
+        "aggressive"
+      ],
+      "plots_directory": "runs/001"
+    }
+  ],
+  "corpus": {
+    "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+    "hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+  },
+  "source_files": [
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e/manifest.json",
+      "sha256": "8ceead3b19202c52ac325519321e3646d878b6b5c7d67f292aa1a8a069cfc529"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/corpus.jsonl",
+      "sha256": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e/results.jsonl",
+      "sha256": "a2fa9abfdc2353366fdd752f2fa4e1cd42f8721deb4f065160a8bbdf89d82fa4"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/metrics.jsonl",
+      "sha256": "c9b3d59d3be18a56654482544b6c7d7e43a699c0ba8c63f4452cd4bb32befd53"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/input/PorSimplesSent/human_bertscore.csv",
+      "sha256": "dd931261431120c651d1166929317b3c9b3c572c8f1e574b336467817ecbf77c"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e/metrics.jsonl",
+      "sha256": "758b61d24c8e031224c8afbb569fd18d2aaa2baaf8ef0043d7107d3879ff4c49"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e/semantic_metrics.csv",
+      "sha256": "9584cd9481536dde75f3b536aa5984de7ef3b903661487ff745e9586c89489db"
+    },
+    {
+      "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e/metadata_per_text.csv",
+      "sha256": "65b933fffaf277ce3fdf578da948bf4fd5c70fdf71760d8f56936ec5eb6849cf"
+    }
+  ],
+  "warnings": [],
+  "scorer_config": {
+    "bert_score_version": "0.3.13",
+    "device": "cpu",
+    "idf": false,
+    "lang": "pt",
+    "metrics_version": "1.0",
+    "model": "xlm-roberta-base",
+    "num_layers": 9,
+    "rescale_with_baseline": false,
+    "torch_version": "2.2.2",
+    "transformers_version": "4.44.2"
+  },
+  "options": {
+    "approved_only": false,
+    "plots": true,
+    "execution_report": true,
+    "execution_all_outcomes": true
+  },
+  "aggregation": "available finite observations; means per run/version/metric; paired deltas by document_id",
+  "statistical_policy": "Friedman on complete IDs across original and configured levels (>=3 versions), flesch/gunning_fox; Wilcoxon after p<0.05; Holm per run/metric; exploratory",
+  "direction_hypotheses": {
+    "simple_word_ratio": 1,
+    "flesch": 1,
+    "lsa_adj_mean": 1,
+    "lsa_givenness_mean": 1,
+    "hard_conjunctions_ratio": -1,
+    "long_sentence_ratio": -1,
+    "medium_long_sentence_ratio": -1,
+    "lsa_adj_std": -1,
+    "lsa_givenness_std": -1,
+    "cross_entropy": -1,
+    "dalechall_adapted": -1,
+    "gunning_fox": -1
+  },
+  "dependencies": {
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "matplotlib": "3.11.2",
+    "scipy": "1.17.1"
+  },
+  "analysis_code": {
+    "analyze.py": "58307110fc9492b107284cc842f3d817bdd4d11071308b67a0e80c9e209ef56a",
+    "analysis_data.py": "ae847a2f29cb3271a4f104533bfca65df0cc92367392b444bf957380193ee445",
+    "analysis_plots.py": "3157d759cf43af9f970732b71c42a85422019d034fbea320d8600c489dcaf4c7",
+    "execution_report.py": "987978c62b557be9688722522770d6880afcf11ef41d2e62fe56e13db09060c7",
+    "workflow_metadata.py": "6374445cd90e24350d0bc709acc68f2d633b3c4b2bbc900b996eea876fcfd3e5"
+  },
+  "execution_report": {
+    "runs": [
+      {
+        "run_id": "c6cc4a3b-016a-4225-a066-027ad514865e",
+        "run_name": "qwen/qwen3-32b",
+        "directory": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e",
+        "models": {
+          "schema_version": "1.0",
+          "analyzer": null,
+          "simplifier": {
+            "schema_version": "1.0",
+            "name": "qwen/qwen3-32b",
+            "provider": "openrouter",
+            "base_url": "https://openrouter.ai/api/v1",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "request_timeout_seconds": 60.0,
+            "technical_retries": 2,
+            "retry_backoff_seconds": 0.5,
+            "temperature": 0.3,
+            "max_tokens": 4096,
+            "top_p": 1.0,
+            "reasoning_effort": null,
+            "supports_structured_output": false
+          },
+          "evaluator": {
+            "schema_version": "1.0",
+            "name": "qwen/qwen3-32b",
+            "provider": "openrouter",
+            "base_url": "https://openrouter.ai/api/v1",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "request_timeout_seconds": 60.0,
+            "technical_retries": 2,
+            "retry_backoff_seconds": 0.5,
+            "temperature": 0.0,
+            "max_tokens": 4096,
+            "top_p": 1.0,
+            "reasoning_effort": null,
+            "supports_structured_output": true
+          }
+        },
+        "workflow": {
+          "type": "multiagent",
+          "analyzer_enabled": false,
+          "evaluator_enabled": true,
+          "max_revisions": 3,
+          "branches": [
+            {
+              "schema_version": "1.0",
+              "branch_id": "aggressive",
+              "target_audience": "Público geral",
+              "intensity": "strong"
+            }
+          ]
+        },
+        "branches": [
+          "aggressive"
+        ],
+        "max_revisions": 3,
+        "corpus_hash": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a"
+      }
+    ],
+    "source_files": [
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e/manifest.json",
+        "sha256": "8ceead3b19202c52ac325519321e3646d878b6b5c7d67f292aa1a8a069cfc529"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e/results.jsonl",
+        "sha256": "a2fa9abfdc2353366fdd752f2fa4e1cd42f8721deb4f065160a8bbdf89d82fa4"
+      },
+      {
+        "path": "/Users/iagoao/projects/linguagem-simples-graph/output/porsimplessent-qwen-no-analyzer-runs/c6cc4a3b-016a-4225-a066-027ad514865e/metadata_per_text.csv",
+        "sha256": "65b933fffaf277ce3fdf578da948bf4fd5c70fdf71760d8f56936ec5eb6849cf"
+      }
+    ],
+    "warnings": []
+  },
+  "finished_at": "2026-12-06T23:23:15.918348+00:00",
+  "artifacts": [
+    "combined/deltas_lengths_box_01.png",
+    "combined/deltas_nilc_box_01.png",
+    "combined/deltas_nilc_box_02.png",
+    "combined/deltas_nilc_box_03.png",
+    "combined/deltas_nilc_violin_01.png",
+    "combined/deltas_nilc_violin_02.png",
+    "combined/deltas_nilc_violin_03.png",
+    "combined/radar_nilc_iqr_001.png",
+    "combined/radar_nilc_iqr_002.png",
+    "combined/radar_nilc_iqr_003.png",
+    "combined/radar_nilc_iqr_004.png",
+    "combined/radar_nilc_median.png",
+    "combined/radar_semantic_other_iqr_001.png",
+    "combined/radar_semantic_other_iqr_002.png",
+    "combined/radar_semantic_other_iqr_003.png",
+    "combined/radar_semantic_other_median.png",
+    "combined/scatter_delta_flesch_vs_lsa_adj_mean.png",
+    "combined/scatter_delta_gunning_fox_vs_lsa_adj_mean.png",
+    "combined/trajectories_lengths_01.png",
+    "combined/trajectories_nilc_01.png",
+    "combined/trajectories_nilc_02.png",
+    "combined/trajectories_nilc_03.png",
+    "combined/values_lengths_box_01.png",
+    "combined/values_nilc_box_01.png",
+    "combined/values_nilc_box_02.png",
+    "combined/values_nilc_box_03.png",
+    "combined/values_nilc_violin_01.png",
+    "combined/values_nilc_violin_02.png",
+    "combined/values_nilc_violin_03.png",
+    "combined/values_semantic_other_box_01.png",
+    "combined/values_semantic_other_box_02.png",
+    "combined/values_semantic_other_violin_01.png",
+    "combined/values_semantic_other_violin_02.png",
+    "consistency.csv",
+    "deltas.csv",
+    "execution_branch_reasons.csv",
+    "execution_branch_summary.csv",
+    "execution_branches.csv",
+    "execution_document_summary.csv",
+    "execution_documents.csv",
+    "execution_failure_summary.csv",
+    "execution_failures.csv",
+    "execution_report.md",
+    "execution_resource_summary.csv",
+    "execution_resources.csv",
+    "friedman.csv",
+    "means.csv",
+    "means.md",
+    "runs/001/deltas_lengths_box_01.png",
+    "runs/001/deltas_nilc_box_01.png",
+    "runs/001/deltas_nilc_box_02.png",
+    "runs/001/deltas_nilc_box_03.png",
+    "runs/001/deltas_nilc_violin_01.png",
+    "runs/001/deltas_nilc_violin_02.png",
+    "runs/001/deltas_nilc_violin_03.png",
+    "runs/001/radar_nilc_iqr_001.png",
+    "runs/001/radar_nilc_iqr_002.png",
+    "runs/001/radar_nilc_iqr_003.png",
+    "runs/001/radar_nilc_iqr_004.png",
+    "runs/001/radar_nilc_median.png",
+    "runs/001/radar_semantic_other_iqr_001.png",
+    "runs/001/radar_semantic_other_iqr_002.png",
+    "runs/001/radar_semantic_other_iqr_003.png",
+    "runs/001/radar_semantic_other_median.png",
+    "runs/001/scatter_delta_flesch_vs_lsa_adj_mean.png",
+    "runs/001/scatter_delta_gunning_fox_vs_lsa_adj_mean.png",
+    "runs/001/trajectories_lengths_01.png",
+    "runs/001/trajectories_nilc_01.png",
+    "runs/001/trajectories_nilc_02.png",
+    "runs/001/trajectories_nilc_03.png",
+    "runs/001/values_lengths_box_01.png",
+    "runs/001/values_nilc_box_01.png",
+    "runs/001/values_nilc_box_02.png",
+    "runs/001/values_nilc_box_03.png",
+    "runs/001/values_nilc_violin_01.png",
+    "runs/001/values_nilc_violin_02.png",
+    "runs/001/values_nilc_violin_03.png",
+    "runs/001/values_semantic_other_box_01.png",
+    "runs/001/values_semantic_other_box_02.png",
+    "runs/001/values_semantic_other_violin_01.png",
+    "runs/001/values_semantic_other_violin_02.png",
+    "values.csv",
+    "wilcoxon_holm.csv"
+  ]
+}

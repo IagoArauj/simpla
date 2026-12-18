@@ -1,0 +1,8 @@
+run_id,run_name,resource,mean,n,total_documents,missing,coverage,known_sum,complete
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,llm_calls,1.0,154,154,0,1.0,154.0,1
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,input_tokens,1365.577922077922,154,154,0,1.0,210299.0,1
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,output_tokens,1020.8051948051948,154,154,0,1.0,157204.0,1
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,total_tokens,2386.383116883117,154,154,0,1.0,367503.0,1
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,elapsed_time,27.392316883116884,154,154,0,1.0,4218.4168,1
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,retry_wait_seconds,0.0,154,154,0,1.0,0.0,1
+4e95b0c1-9c95-4cac-9b04-74402060c2cb,qwen/qwen3-32b,elapsed_without_backoff,27.392316883116884,154,154,0,1.0,4218.4168,1
