@@ -1,0 +1,15 @@
+{
+  "run_id": "3576cb20-e3d6-4298-a352-4913cb30ffd4",
+  "model": "mistralai/mistral-nemo",
+  "planned": 655,
+  "recorded": 655,
+  "pending": 0,
+  "approved": 365,
+  "rejected": 289,
+  "failed": 1,
+  "technical_coverage": 0.9984732824427481,
+  "llm_calls": 655,
+  "errors": {
+    "InvalidResponseError": 1
+  }
+}

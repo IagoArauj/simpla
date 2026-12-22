@@ -69,6 +69,27 @@ def _validated_response(
         ) from exc
 
 
+def format_branch_request(original: str, branch: BranchConfig, analysis: dict | None = None) -> str:
+    context = (
+        f"Análise do texto original: {json.dumps(analysis, ensure_ascii=False)}\n"
+        if analysis is not None else ""
+    )
+    return (
+        f"\n{context}"
+        f"Público-alvo: {branch.target_audience.value}\n"
+        f"Intensidade da simplificação: {branch.intensity.value}\n"
+        f"Texto original: {original}\n"
+    )
+
+
+def invoke_evaluator(client: ModelClient, prompt: str, request: str, candidate: str) -> tuple[ModelResponse, EvaluationResult]:
+    response = client.invoke(
+        [SystemMessage(content=prompt), HumanMessage(content=request + f"Texto simplificado: {candidate}\n")],
+        response_schema=EvaluationResult,
+    )
+    return response, cast(EvaluationResult, _validated_response(response, EvaluationResult))
+
+
 def _usage_updates(response: ModelResponse) -> dict[str, int]:
     usage = response.usage
     input_tokens = usage.input_tokens if usage is not None else None
@@ -171,18 +192,7 @@ class LinguagemSimplesGraph:
             active_clients[role] = client
 
         def branch_request(state: WorkflowState, branch: BranchConfig) -> str:
-            analysis_context = (
-                "Análise do texto original: "
-                f"{json.dumps(state['analysis'], ensure_ascii=False)}\n"
-                if analyzer_enabled
-                else ""
-            )
-            return (
-                f"\n{analysis_context}"
-                f"Público-alvo: {branch.target_audience.value}\n"
-                f"Intensidade da simplificação: {branch.intensity.value}\n"
-                f"Texto original: {state['text']}\n"
-            )
+            return format_branch_request(state['text'], branch, state['analysis'] if analyzer_enabled else None)
 
         def llm_analisador_node(state: WorkflowState) -> dict[str, Any]:
             prompt = LinguagemSimplesGraph._load_prompt(
@@ -386,22 +396,11 @@ class LinguagemSimplesGraph:
                 prompt = LinguagemSimplesGraph._load_prompt(
                     validated_config.prompts.for_role(ModelRole.EVALUATOR)
                 )
-                request = (
-                    branch_request(state, branch_config)
-                    + f"Texto simplificado: {state[text_key]}\n"
-                )
+                request = branch_request(state, branch_config)
                 evaluation_call_id = uuid4()
                 try:
-                    response = active_clients[ModelRole.EVALUATOR].invoke(
-                        [
-                            SystemMessage(content=prompt),
-                            HumanMessage(content=request),
-                        ],
-                        response_schema=EvaluationResult,
-                    )
-                    evaluation = cast(
-                        EvaluationResult,
-                        _validated_response(response, EvaluationResult),
+                    response, evaluation = invoke_evaluator(
+                        active_clients[ModelRole.EVALUATOR], prompt, request, state[text_key]
                     )
                 except InvalidResponseError as exc:
                     return finish_failed_evaluation(

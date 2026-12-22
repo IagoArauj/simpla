@@ -69,7 +69,7 @@ fi
 runner=(uv run --python 3.12 --extra metrics --extra analysis python)
 for input in "${inputs[@]}"; do
     "${runner[@]}" compute_metrics.py --nilc-metrix-folder ../nilcmetrix \
-        --input "$input/results.jsonl" --resume --workers 4 "${nilc_options[@]}"
+        --input "$input/results.jsonl"  --workers 4 "${nilc_options[@]}"
 done
 "${runner[@]}" -m metrics.semantic --run-dir "${inputs[@]}"
-#"${runner[@]}" -m metrics.analyze --run-dir "${inputs[@]}"
+"${runner[@]}" -m metrics.analyze --run-dir "${inputs[@]}"

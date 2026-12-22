@@ -1,0 +1,23 @@
+{
+  "input": "494468733968c242b3a9a5436980997c710a12c1a9e1ba78db0905c88e089459",
+  "corpus": "7c0dee939979842cb9174c0c032b260421ed41056cded2c93436cfa37b819a2a",
+  "bertscore": {
+    "model": "xlm-roberta-base",
+    "num_layers": 9,
+    "lang": "pt",
+    "device": "cpu",
+    "idf": false,
+    "rescale_with_baseline": false,
+    "bert_score_version": "0.3.13",
+    "transformers_version": "4.57.6",
+    "torch_version": "2.14.0",
+    "metrics_version": "1.0"
+  },
+  "nilc": {
+    "script": "ec74ecf2738cd8be6d47741d31e752b7794ce7a6465cd99a906afd3396765c36",
+    "run_min.py": "4d30fc6cb1d4578b0d3b928e003dc48f767fa29b77aaf9b3359878d16aa32f8d",
+    "workers": 4
+  },
+  "status": "completed",
+  "token_limit": 512
+}

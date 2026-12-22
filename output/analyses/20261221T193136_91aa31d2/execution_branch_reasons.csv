@@ -1,0 +1,10 @@
+run_id,run_name,branch_id,termination_reason,n,observed,known_reasons,coverage
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,approval,127,154,154,1.0
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,revision_limit,9,154,154,1.0
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,no_evaluation,0,154,154,1.0
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,budget,0,154,154,1.0
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,technical_error,9,154,154,1.0
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,invalid_response,9,154,154,1.0
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,cancellation,0,154,154,1.0
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,content_policy,0,154,154,1.0
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,aggressive,unknown,0,154,154,1.0

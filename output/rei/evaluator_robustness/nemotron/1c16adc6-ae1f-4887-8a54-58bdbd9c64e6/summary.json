@@ -1,0 +1,15 @@
+{
+  "run_id": "1c16adc6-ae1f-4887-8a54-58bdbd9c64e6",
+  "model": "nvidia/nemotron-3-nano-30b-a3b",
+  "planned": 655,
+  "recorded": 655,
+  "pending": 0,
+  "approved": 0,
+  "rejected": 0,
+  "failed": 655,
+  "technical_coverage": 0.0,
+  "llm_calls": 655,
+  "errors": {
+    "InvalidResponseError": 655
+  }
+}

@@ -1,0 +1,8 @@
+schema_version: "1.0"
+experiment: evaluator_robustness
+input: output/rei/variantes_completas.csv
+a2_config: configs/ablation_porsimplessent_nemotron_no_analyzer.yaml
+execution:
+  directory: output/rei/evaluator_robustness/nemotron
+  workers: 1
+  shuffle_seed: 42

@@ -1,0 +1,4 @@
+run_id,run_name,scope,stage,category,classification,events,total_documents
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,attempt,evaluator,invalid_response,heuristic,9,154
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,attempt,evaluator,rate_limit,heuristic,6,154
+9f9ceb37-a0b8-44a1-8624-0511d8fd2f0b,qwen/qwen3-32b,attempt,evaluator,timeout,heuristic,3,154

@@ -1,0 +1,15 @@
+{
+  "run_id": "85a62e35-2128-4a3d-90ec-acc727e57bc6",
+  "model": "qwen/qwen3-32b",
+  "planned": 655,
+  "recorded": 655,
+  "pending": 0,
+  "approved": 47,
+  "rejected": 582,
+  "failed": 26,
+  "technical_coverage": 0.9603053435114504,
+  "llm_calls": 655,
+  "errors": {
+    "InvalidResponseError": 26
+  }
+}

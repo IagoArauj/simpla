@@ -256,6 +256,61 @@ Em `results.jsonl`, `branches[].attempts` guarda cada versão, em ordem, e `fina
 
 Para medir o ganho dentro da mesma run, compare `attempts[0].simplified_text` e `final_text` nos ramos concluídos, pareando por `document_id` e `branch_id`. O `run_metrics.sh` mede a versão final. Para medir também um controle de uma única geração com as mesmas configurações de modelo, rode o mesmo YAML em outra run com `--max-revisions 1` e passe as duas pastas separadamente ao `run_metrics.sh`. Uma nova geração pode diferir da versão inicial da run iterativa devido à amostragem.
 
+### REI-01: robustez do avaliador (`evaluator_robustness`)
+
+Os YAMLs `configs/evaluator_robustness_{qwen,gptoss,nemotron,mistral_nemo}.yaml` referenciam diretamente a configuração A2 correspondente. Só o cliente `evaluator` é criado. A carga de A2 usa os parâmetros do arquivo (sem overrides `LSG_*`); `OPENROUTER_API_KEY` continua vindo do ambiente. O experimento usa `output/rei/variantes_completas.csv` local, sem gerar textos. Não rode `run_metrics.sh` nessas pastas.
+
+Cada chamada recebe o prompt original `prompts/avaliador.txt` e a mensagem A2 do ramo `aggressive`: público geral, intensidade `strong`, original e candidata. Não inclui análise, IDs, rótulos, outras referências nem histórico. Não há geração, reconsideração ou revisão. **Somente `--execute` autoriza o envio dos pares ao OpenRouter e pode gerar custos.** A partir da raiz do projeto:
+
+```sh
+# Validar os quatro planos, sem chave, sem gravação nem inferência
+for model in qwen gptoss nemotron mistral_nemo; do
+  uv run python -m experiments.run_evaluator_robustness \
+    --config "configs/evaluator_robustness_${model}.yaml" --dry-run
+done
+
+# Piloto pago: até 10 perturbações e os C00 correspondentes (até 20 chamadas)
+uv run --env-file .env python -m experiments.run_evaluator_robustness \
+  --config configs/evaluator_robustness_qwen.yaml \
+  --categories P01 P02 --limit 10 --include-c00 --seed 42 --workers 2 --execute
+
+# Runs completas pagas: 1.117 avaliações por modelo, 4.468 no total, fora retries
+for model in qwen gptoss nemotron mistral_nemo; do
+  uv run --env-file .env python -m experiments.run_evaluator_robustness \
+    --config "configs/evaluator_robustness_${model}.yaml" --execute || break
+done
+
+# Retomar a run completa Qwen; substituir UUID_DA_RUN pelo UUID impresso
+uv run --env-file .env python -m experiments.run_evaluator_robustness \
+  --config configs/evaluator_robustness_qwen.yaml --run-id UUID_DA_RUN --resume --execute
+```
+
+O filtro `--categories` vem antes do embaralhamento (`--seed`, padrão 42; `shuffle_seed: null` no YAML preserva a ordem) e do `--limit` global. `--include-c00` acrescenta controles faltantes depois do limite, sem duplicar variantes. `--workers` controla chamadas em paralelo (padrão 1). Para retomar um piloto, repita todos os parâmetros originais. A retomada valida configuração, seleção, hashes do arquivo e do prompt. Um piloto e uma run completa são execuções independentes, não extensões da mesma amostra.
+
+Em `output/rei/evaluator_robustness/<modelo>/<run_id>/`, `manifest.json` identifica o plano e o commit; `results.jsonl` guarda vereditos, `EvaluationResult` e justificativas; `metadata_per_text.csv` e `summary.json` acompanham as chamadas e a cobertura. A latência inclui retries técnicos; `llm_calls` conta invocações lógicas, não solicitações HTTP. Tokens desconhecidos ficam nulos. Respostas inválidas e falhas técnicas são `failed/not_evaluated`. A retomada pula **todos** os registros persistidos, inclusive falhas, e só submete pendências. Ctrl+C interrompe o agendamento e aguarda chamadas em andamento. Uma queda abrupta antes de gravar uma resposta pode exigir nova chamada. Não publique os arquivos: justificativas podem citar trechos dos textos.
+
+#### Análise offline
+
+Informe uma pasta por modelo, com o mesmo CSV, prompt e ramo. O cruzamento opcional `--metrics` usa `document_id` e `variant_id`, confere categoria e hash da candidata e não recalcula métricas. Remova essa opção para analisar só o avaliador.
+
+```sh
+uv run --extra analysis python -m experiments.analyze_evaluator_robustness \
+  --run-dir \
+    output/rei/evaluator_robustness/qwen/UUID_QWEN \
+    output/rei/evaluator_robustness/gptoss/UUID_GPTOSS \
+    output/rei/evaluator_robustness/nemotron/UUID_NEMOTRON \
+    output/rei/evaluator_robustness/mistral_nemo/UUID_MISTRAL \
+  --metrics output/rei/analise/metricas.csv --bootstrap 2000 --seed 42
+```
+
+A análise cria `output/rei/evaluator_robustness/analyses/<timestamp>_<id>/`:
+
+- `resumo.md` e `resumo.csv`: cobertura = decisões válidas / variantes selecionadas, inclusive pendências no denominador. Aprovação, rejeição e rejeição semântica usam apenas respostas válidas. IC 95% percentil por reamostragem de documentos inteiros no grupo; `*_ci_n` informa réplicas com denominador definido. Use `--bootstrap 0` para desativar.
+- `variantes.csv`: resultados por ID, FP/FN e métricas opcionais. Positivo previsto = rejeição com `omission`, `distortion`, `hallucination` ou `technical_term_loss`. Outros tipos isolados não contam como sinal semântico. P01–P08 são positivos esperados e C00/C02 negativos esperados, **não anotações humanas**. C01 e C03 são descritivos, sem matriz de confusão. Para categorias isoladas, campos não estimáveis ficam vazios. `Pxx_vs_C00_C02` combina cada categoria com os controles negativos disponíveis para estimar precisão e F1; esses contrastes reutilizam controles e não devem ser somados. `P_vs_C00_C02` é o agregado sem duplicação.
+- `tipos_issues.csv` e `issues.csv`: distribuição por ocorrência e justificativas. Rejeição semântica genérica não comprova que o agente identificou a edição introduzida. A coluna `specific_detection_review` fica vazia para inspeção independente dos trechos e correções frente à alteração real.
+- `mudancas_c00.csv` e `resumo_mudancas.csv`: mudanças no veredito e no sinal semântico (−1, 0, +1) contra a C00 do mesmo documento. Pares sem duas decisões válidas são sinalizados e não entram nas mudanças.
+- `concordancia.csv`: proporção de concordância e κ de Cohen por par de modelos e categoria, para o veredito e para o sinal semântico, apenas em variantes comuns válidas. O κ fica vazio se indefinido.
+
 ### Selecionar ramos e executar ablações
 
 Remova os ramos indesejados da lista `workflow.branches`, deixando pelo menos um. Por exemplo, para executar somente `aggressive` e sem avaliador, substitua o bloco `workflow` de um YAML do SIMPLA por:

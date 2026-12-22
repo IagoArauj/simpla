@@ -1,0 +1,15 @@
+{
+  "run_id": "712f9a87-dfb3-485d-a7ae-02095dd56616",
+  "model": "openai/gpt-oss-120b",
+  "planned": 655,
+  "recorded": 655,
+  "pending": 0,
+  "approved": 49,
+  "rejected": 598,
+  "failed": 8,
+  "technical_coverage": 0.9877862595419847,
+  "llm_calls": 655,
+  "errors": {
+    "InvalidResponseError": 8
+  }
+}
